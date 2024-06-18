@@ -6,10 +6,11 @@ authors = [{name = "Paras Boruah"}]
 requires-python = "<3.12"
 dependencies = [
     "ase",
-    "numpy",
+    "numpy<2",
     "openbabel-wheel",
     "pyGSM @ git+https://github.com/ZimmermanGroup/pyGSM.git",
     "rdkit",
+    "setuptools", # necessary for pyGSM to run on python 3.11
     "stk",
 ]
 
