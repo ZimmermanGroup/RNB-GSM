@@ -1,0 +1,30 @@
+[project]
+name = "Atmospheric-Reactions"
+version = "0.1.0"
+description = "Add a short description here"
+authors = [{name = "Paras Boruah"}]
+requires-python = "<3.12"
+dependencies = [
+    "ase",
+    "numpy",
+    "openbabel-wheel",
+    "pyGSM @ git+https://github.com/ZimmermanGroup/pyGSM.git",
+    "rdkit",
+    "stk",
+]
+
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[tool.pixi.project]
+channels = ["conda-forge"]
+platforms = ["linux-64"]
+
+[tool.pixi.pypi-dependencies]
+Atmospheric-Reactions = { path = ".", editable = true }
+
+[tool.pixi.system-requirements]
+linux = "3.10"
+
+[tool.pixi.tasks]
