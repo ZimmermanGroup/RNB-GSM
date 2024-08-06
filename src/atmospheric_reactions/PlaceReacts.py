@@ -72,20 +72,20 @@ def place_molecules(mol1, index1 , mol2, index2, distance):
 
     print("XYZ file written successfully as 'molecules_at_distance.xyz'")
 
-# SMILES for n-pentane and chlorine radical
-react1_smiles = 'CCCCCO[O]' #react1
-react2_smiles = 'N=O' #react2
+if __name__ == "__main__":
+    # SMILES for n-pentane and chlorine radical
+    react1_smiles = "CCCCCO[O]"  # react1
+    react2_smiles = "N=O"  # react2
 
-# Convert SMILES to RDKit molecule objects and add hydrogens
-react1_mol = Chem.AddHs(Chem.MolFromSmiles(react1_smiles))
-react2_mol = Chem.MolFromSmiles(react2_smiles)
+    # Convert SMILES to RDKit molecule objects and add hydrogens
+    react1_mol = Chem.AddHs(Chem.MolFromSmiles(react1_smiles))
+    react2_mol = Chem.MolFromSmiles(react2_smiles)
 
+    # Generate 3D coordinates for the molecules
+    AllChem.EmbedMolecule(react1_mol, AllChem.ETKDG())
+    AllChem.EmbedMolecule(react2_mol, AllChem.ETKDG())
 
-# Generate 3D coordinates for the molecules
-AllChem.EmbedMolecule(react1_mol, AllChem.ETKDG())
-AllChem.EmbedMolecule(react2_mol, AllChem.ETKDG())
-
-index1=6
-index2=0#7th atom
-desired_distance = 3 # Desired distance between centroids in Angstroms
-place_molecules(react1_mol, index1, react2_mol, index2,desired_distance)
+    index1 = 6
+    index2 = 0  # 7th atom
+    desired_distance = 3  # Desired distance between centroids in Angstroms
+    place_molecules(react1_mol, index1, react2_mol, index2, desired_distance)
