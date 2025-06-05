@@ -1,7 +1,7 @@
 from rdkit import Chem
 from rdkit.Chem import AllChem
 from rdkit.Chem.rdmolfiles import MolToXYZBlock
-from atmospheric_reactions.gsm import stk_se_gsm
+# from atmospheric_reactions.gsm import stk_se_gsm
 from atmospheric_reactions.utils import (
     load_stk_mol,
     load_stk_mol_list,
@@ -179,6 +179,9 @@ def generalOptXTB(molecule, multiplicity):
     stk_mol_opt = molecule.with_position_matrix(optimizer.atoms.get_positions())
     rdkit_mol = molecule.to_rdkit_mol()
     with open("initial_Conf.xyz", "w") as file:
+        rdkit_mol = molecule.to_rdkit_mol()
+        file.write(MolToXYZBlock(rdkit_mol))
+    with open("opt_bond.xyz", "w") as file:
         rdkit_mol = molecule.to_rdkit_mol()
         file.write(MolToXYZBlock(rdkit_mol))
 

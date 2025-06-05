@@ -2,14 +2,14 @@ from rdkit import Chem
 
 class Molecule():
     def __init__(self,molecule,Ea=None,deltaE=None,rds=None):
-        self.smile=Chem.MolToSmiles(molecule)
+        self.smile=Chem.MolToSmiles(molecule,canonical=True)
         self.molecule=Chem.AddHs(Chem.MolFromSmiles(self.smile))
         self.parents=[] 
-        if Ea!=None:
+        if Ea!=None and Ea != 'N/A':
             self.Ea=round(Ea,2)
         else:
             self.Ea=Ea
-        if deltaE!=None:
+        if deltaE!=None and deltaE != 'N/A':
             self.deltaE=round(deltaE,2)
         else:
             self.deltaE=deltaE

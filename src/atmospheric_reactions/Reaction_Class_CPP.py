@@ -110,8 +110,9 @@ class Reaction:
             self.offset=[]
         
         elif self.reaction_type==GLOBAL_VAR.REACTION_4c:
-            self.mol1=prepareProducts(initialMol=self.molecule,fragmentMol=GLOBAL_VAR.O,atom_index=self.indexToAttack)
-            mol0=Molecule(self.mol1)
+            mol0=prepareProducts(initialMol=self.molecule,fragmentMol=GLOBAL_VAR.O,atom_index=self.indexToAttack)
+            mol0=Molecule(mol0)
+            self.mol1=mol0.molecule
             self.multiplicity=GLOBAL_VAR.DOUBLET
             self.mol2=GLOBAL_VAR.O2
             self.offset=[]
@@ -432,7 +433,8 @@ class Reaction:
             # complex_opt=constrained_opt_bond(molecule=complex,atm_ind1=atm1,
             #                                      atm_ind2=atm2,distance=self.distance,multiplicity=self.multiplicity)
 
-            newDir=Path('conf')
+            newDir=os.path.join(ssmPath,'conf')
+            newDir=Path(newDir)
             newDir.mkdir(parents=True,exist_ok=True)
             os.chdir(newDir)
 
@@ -462,10 +464,6 @@ class Reaction:
             mol=string[0].to_rdkit_mol()
             AllChem.EmbedMolecule(mol, AllChem.ETKDG())
             os.chdir('../')
-
-
-           
-            
 
             qstartFileName = "qstart"
             qstartFilePath = os.path.join(ssmPath, qstartFileName)
@@ -725,8 +723,7 @@ class Reaction:
 
             # complex_opt=generalOpt(molecule=mol,multiplicity=self.multiplicity)
 
-            complex_opt=generalOpt(molecule=self.mol1,multiplicity=self.multiplicity)
-
+            
             qstartFileName = "qstart"
             qstartFilePath = os.path.join(ssmPath, qstartFileName)
 
@@ -773,6 +770,10 @@ class Reaction:
                     fh.writelines("NEW\n")
                     fh.writelines(f"BREAK {atm1+1} {atm2+1}\n")
 
+                complex_opt=generalOpt(molecule=self.mol1,multiplicity=self.multiplicity)
+                # complex_opt=generalOptXTB(molecule=self.mol1,multiplicity=self.multiplicity)
+
+
                 src_file=os.path.join('./', 'opt_bond.xyz')
                 dest_file = os.path.join('./scratch', f'initial000{i}.xyz')
             
@@ -788,68 +789,78 @@ class Reaction:
             subprocess.run(['sbatch', './scratch/slurm.sbatch'])
         
         elif self.reaction_type==GLOBAL_VAR.REACTION_4c:
-            complex, HIndex = getConf4c(mol=self.mol1,multiplicity=2,attackIndex=self.indexToAttack,cutOffDis=3.5)
 
-            if complex==-1:
-                print("No Eligible conformer found for 4c")
-            else:
-                atm1=atm_idx1 #O atom
-                atm2=HIndex # H to extract
-                atm3=getFirstNeighbour(complex,index=HIndex,target_atom='C') #carbon attached to H
-
-                
-                qstartFileName = "qstart"
-                qstartFilePath = os.path.join(ssmPath, qstartFileName)
-
-                with open(qstartFilePath, 'w') as fh:
-                    fh.writelines("$rem\n")
-                    fh.writelines("JOBTYPE FORCE\n")
-                    fh.writelines("EXCHANGE B3LYP\n")
-                    fh.writelines("BASIS 6-31G**\n")
-                    fh.writelines("\n")
-                    fh.writelines("\n")
-                    fh.writelines("SCF_ALGORITHM ADIIS\n")
-                    fh.writelines("SCF_MAX_CYCLES 800\n")
-                    fh.writelines('SCF_CONVERGENCE 6\n')
-                    fh.writelines("\n")
-                    fh.writelines("UNRESTRICTED TRUE\n")
-                    fh.writelines("SYM_IGNORE TRUE\n")
-                    fh.writelines('SYMMETRY   FALSE\n')
-                    fh.writelines("\n")
-                    # fh.writelines("INTERNAL_STABILITY TRUE\n")
-                    # fh.writelines("INTERNAL_STABILITY_ITER 8\n")
-                    fh.writelines("\n")
-                    fh.writelines("XC_GRID 1\n")
-                    fh.writelines("$end\n")
-                    fh.writelines("\n")
-                    fh.writelines("\n")
-                    fh.writelines("$molecule\n")
-
-                    fh.writelines(f"0 {self.multiplicity}\n")
-
-                isomerFileName = "ISOMERS0001"
-                isomerFilePath = os.path.join(ssmPath, isomerFileName)
-
-                with open(isomerFilePath, 'w') as fh:
-                    fh.writelines("\n")
-                    fh.writelines("NEW\n")
-                    fh.writelines(f"ADD {atm1+1} {atm2+1}\n")
-                    fh.writelines(f"BREAK {atm2+1} {atm3+1}")
-                
-                complex_opt=generalOpt(molecule=complex,multiplicity=self.multiplicity)
-
-                src_file=os.path.join('./', 'opt_bond.xyz')
-                dest_file = os.path.join('./scratch', 'initial0001.xyz')
+            atm1=self.indexToAttack
+            print(f"molecule: {Chem.MolToSmiles(self.mol1)}")
             
-                try:
-            # Use cp command to copy and rename the file
-                    subprocess.run(['cp', src_file, dest_file], check=True)
-            #   print(f"File {src_file} copied to {dest_file} and renamed to {new_name}")
-                except subprocess.CalledProcessError as e:
-                    print(f"An error occurred while copying: {e}")
+             # Check if atom at atm1 is oxygen
+            atom = self.mol1.GetAtomWithIdx(atm1)
+            if atom.GetSymbol() != 'O':
+                print(f"Error: Atom at index {atm1} is {atom.GetSymbol()}, not oxygen (O).")
+                print("Reaction 4c requires an oxygen atom for the reaction mechanism.")
+            else:
+                complex, HIndex = getConf4c(mol=self.mol1,multiplicity=2,attackIndex=atm1,cutOffDis=3.5)
+
+                if complex==-1:
+                    print("No Eligible conformer found for 4c")
+                else:
+                    # atm1=atm_idx1 #O atom
+                    atm2=HIndex # H to extract
+                    atm3=getFirstNeighbour(complex,index=HIndex,target_atom='C') #carbon attached to H
 
                 
-                subprocess.run(['sbatch', './scratch/slurm.sbatch'])
+                    qstartFileName = "qstart"
+                    qstartFilePath = os.path.join(ssmPath, qstartFileName)
+
+                    with open(qstartFilePath, 'w') as fh:
+                        fh.writelines("$rem\n")
+                        fh.writelines("JOBTYPE FORCE\n")
+                        fh.writelines("EXCHANGE B3LYP\n")
+                        fh.writelines("BASIS 6-31G**\n")
+                        fh.writelines("\n")
+                        fh.writelines("\n")
+                        fh.writelines("SCF_ALGORITHM ADIIS\n")
+                        fh.writelines("SCF_MAX_CYCLES 800\n")
+                        fh.writelines('SCF_CONVERGENCE 6\n')
+                        fh.writelines("\n")
+                        fh.writelines("UNRESTRICTED TRUE\n")
+                        fh.writelines("SYM_IGNORE TRUE\n")
+                        fh.writelines('SYMMETRY   FALSE\n')
+                        fh.writelines("\n")
+                        # fh.writelines("INTERNAL_STABILITY TRUE\n")
+                        # fh.writelines("INTERNAL_STABILITY_ITER 8\n")
+                        fh.writelines("\n")
+                        fh.writelines("XC_GRID 1\n")
+                        fh.writelines("$end\n")
+                        fh.writelines("\n")
+                        fh.writelines("\n")
+                        fh.writelines("$molecule\n")
+
+                        fh.writelines(f"0 {self.multiplicity}\n")
+
+                    isomerFileName = "ISOMERS0001"
+                    isomerFilePath = os.path.join(ssmPath, isomerFileName)
+
+                    with open(isomerFilePath, 'w') as fh:
+                        fh.writelines("\n")
+                        fh.writelines("NEW\n")
+                        fh.writelines(f"ADD {atm1+1} {atm2+1}\n")
+                        fh.writelines(f"BREAK {atm2+1} {atm3+1}")
+                    
+                    complex_opt=generalOpt(molecule=complex,multiplicity=self.multiplicity)
+
+                    src_file=os.path.join('./', 'opt_bond.xyz')
+                    dest_file = os.path.join('./scratch', 'initial0001.xyz')
+                
+                    try:
+                # Use cp command to copy and rename the file
+                        subprocess.run(['cp', src_file, dest_file], check=True)
+                #   print(f"File {src_file} copied to {dest_file} and renamed to {new_name}")
+                    except subprocess.CalledProcessError as e:
+                        print(f"An error occurred while copying: {e}")
+
+                    
+                    subprocess.run(['sbatch', './scratch/slurm.sbatch'])
 
 
                                               
