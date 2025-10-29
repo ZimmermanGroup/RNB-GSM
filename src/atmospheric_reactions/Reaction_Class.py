@@ -3,8 +3,8 @@ from pathlib import Path
 from atmospheric_reactions import GLOBAL_VAR
 from atmospheric_reactions.PlaceReacts_1 import place_molecules, place_molecules_vec, place_molecules_rad
 from atmospheric_reactions.findNeighbour import getFirstNeighbour, getAllNeighbour
-from atmospheric_reactions.Constrained_opt import constrained_opt_angle,constrained_opt_bond
-from atmospheric_reactions.prepareProduct import prepareProducts
+from atmospheric_reactions.optimizeStructure import constrained_opt_angle,constrained_opt_bond
+from atmospheric_reactions.prepareReactant import prepareProducts
 from atmospheric_reactions.removeOneH import removeOneH
 from atmospheric_reactions.gsm import stk_se_gsm
 from atmospheric_reactions.gsmDE import stk_se_de_gsm

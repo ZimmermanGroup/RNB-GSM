@@ -4,9 +4,9 @@ import os
 from atmospheric_reactions import GLOBAL_VAR
 from rdkit.Chem.rdmolfiles import MolToXYZBlock
 from atmospheric_reactions.utils import load_stk_mol_list
-from atmospheric_reactions.Constrained_opt import generalOptXTB
+from atmospheric_reactions.optimizeStructure import generalOptXTB
 from atmospheric_reactions.PlaceReacts import place_molecules_vec,place_molecules_rad,place_molecules,place_molecules_vec_dih
-from atmospheric_reactions.prepareProduct import prepareProducts
+from atmospheric_reactions.prepareReactant import prepareProducts
 from atmospheric_reactions.MoleculeClass import Molecule
 import numpy as np
 from rdkit.Chem import AllChem

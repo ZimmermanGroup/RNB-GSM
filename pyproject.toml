@@ -18,7 +18,8 @@ dependencies = [
     "cantera>=3.1.0,<4",
     "rnets>=24.6,<25",
     "graphviz",
-    "pydot"
+    "pydot",
+    "xtb"
     
 ]
 

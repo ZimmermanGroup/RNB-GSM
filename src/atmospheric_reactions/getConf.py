@@ -1,18 +1,41 @@
 import subprocess
-from rdkit import Chem
+import shutil
 import os
+from rdkit import Chem
 from atmospheric_reactions import GLOBAL_VAR
 from rdkit.Chem.rdmolfiles import MolToXYZBlock
 from atmospheric_reactions.utils import load_stk_mol_list
-from atmospheric_reactions.Constrained_opt import generalOptXTB
+from atmospheric_reactions.optimizeStructure import generalOptXTB
 from atmospheric_reactions.PlaceReacts import place_molecules_vec,place_molecules_rad,place_molecules,place_molecules_vec_dih
-from atmospheric_reactions.prepareProduct import prepareProducts
+from atmospheric_reactions.prepareReactant import prepareProducts
 from atmospheric_reactions.MoleculeClass import Molecule
 import numpy as np
 from rdkit.Chem import AllChem
 from pathlib import Path
 from rdkit.Chem import Draw
 
+
+def find_crest_executable():
+    """Find the full path to crest executable"""
+    # First try shutil.which()
+    crest_path = shutil.which("crest")
+    if crest_path:
+        return crest_path
+    
+    # If not found, try common conda environment paths
+    conda_prefix = os.environ.get('CONDA_PREFIX')
+    if conda_prefix:
+        potential_path = os.path.join(conda_prefix, 'bin', 'crest')
+        if os.path.exists(potential_path):
+            return potential_path
+    
+    # Try to find in PATH manually
+    for path in os.environ.get("PATH", "").split(":"):
+        potential_path = os.path.join(path, "crest")
+        if os.path.exists(potential_path):
+            return potential_path
+    
+    raise FileNotFoundError("crest executable not found. Make sure it's installed and your conda environment is activated.")
 
 def getConf(mol, multiplicity, indexToAttack, reactionType, distance, index2, mol2):
     newDir = Path('conf')
@@ -25,7 +48,18 @@ def getConf(mol, multiplicity, indexToAttack, reactionType, distance, index2, mo
         file.write(MolToXYZBlock(inConf))
     file.close()
 
-    command = ["crest", "optStruc.xyz", "--gfn2", "-T", "8", "-ewin", "5", "--noreftopo"]
+    # Use the specific conda environment path
+    conda_env_path = "/export/zimmerman/paraspb/Atmospheric/Atmospheric-Reactions/.conda"
+    crest_path = os.path.join(conda_env_path, "bin", "crest")
+    
+    # Check if crest exists in the specified path
+    if not os.path.exists(crest_path):
+        raise FileNotFoundError(f"crest executable not found at {crest_path}")
+    
+    print(f"Using crest from: {crest_path}")
+    
+    # Use the full path to crest
+    command = [crest_path, "optStruc.xyz", "--gfn2", "-T", "8", "-ewin", "5", "--noreftopo"]
     
     result = subprocess.run(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
 
@@ -173,7 +207,17 @@ def getConf4c(mol, multiplicity, attackIndex, cutOffDis=3.5):
     with open("optStruc.xyz", "w") as file:
         file.write(MolToXYZBlock(inConf))
 
-    command = ["crest", "optStruc.xyz", "--gfn2", "-T", "8", "-ewin", "5"]
+    # Use the specific conda environment path
+    conda_env_path = "/export/zimmerman/paraspb/Atmospheric/Atmospheric-Reactions/.conda"
+    crest_path = os.path.join(conda_env_path, "bin", "crest")
+    
+    # Check if crest exists in the specified path
+    if not os.path.exists(crest_path):
+        raise FileNotFoundError(f"crest executable not found at {crest_path}")
+    
+    print(f"Using crest from: {crest_path}")
+
+    command = [crest_path, "optStruc.xyz", "--gfn2", "-T", "8", "-ewin", "5"]
     result = subprocess.run(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
 
     if result.returncode == 0:

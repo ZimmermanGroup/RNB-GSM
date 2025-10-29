@@ -28,6 +28,7 @@ NO=Chem.MolFromSmiles("O=N")
 no=Chem.MolFromSmiles("N=O")
 O=Chem.MolFromSmiles("[O]")
 HO2=Chem.MolFromSmiles("O[O]")
+OH=Chem.AddHs(Chem.MolFromSmiles("[OH]"))
 
 DISTANCE_1=2.5
 DISTANCE_2=3
@@ -36,5 +37,5 @@ DISTANCE_3s=2.5
 DISTANCE_3b=2.3
 DISTANCE_3c=3
 DISTANCE_4a=3.8
-# img=Draw.MolToImage(O2)
-# img.show()
+img=Draw.MolToImage(OH)
+img.show()

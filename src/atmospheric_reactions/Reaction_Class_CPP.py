@@ -3,18 +3,19 @@ from pathlib import Path
 from atmospheric_reactions import GLOBAL_VAR
 from atmospheric_reactions.PlaceReacts import place_molecules, place_molecules_vec, place_molecules_rad, place_molecules_vec_dih
 from atmospheric_reactions.findNeighbour import getFirstNeighbour, getAllNeighbour
-from atmospheric_reactions.Constrained_opt import constrained_opt_angle,constrained_opt_bond, generalOpt, constrained_opt_dih_BL, generalOptXTB
-from atmospheric_reactions.prepareProduct import prepareProducts
+from atmospheric_reactions.optimizeStructure import constrained_opt_angle,constrained_opt_bond, generalOpt, constrained_opt_dih_BL, generalOptXTB
+from atmospheric_reactions.prepareReactant import prepareProducts
 from atmospheric_reactions.removeOneH import removeOneH
-from atmospheric_reactions.gsm import stk_se_gsm
-from atmospheric_reactions.gsmDE import stk_se_de_gsm
+# from atmospheric_reactions.gsm import stk_se_gsm
+# from atmospheric_reactions.gsmDE import stk_se_de_gsm
 from atmospheric_reactions.MoleculeClass import Molecule
 from atmospheric_reactions.utils import rdkit_mol_to_stk_mol,load_stk_mol_list
 from atmospheric_reactions.getConf import getConf, getConf4c    
 from rdkit.Chem.rdmolfiles import MolToXYZBlock    
 from rdkit import Chem
 from rdkit.Chem import AllChem, rdMolTransforms
-from xtb.ase import calculator
+# from xtb.ase import calculator
+from tblite.ase import TBLite
 from ase.calculators.qchem import QChem
 import subprocess
 
@@ -28,7 +29,8 @@ class Reaction:
         if self.reaction_type==GLOBAL_VAR.REACTION_1:
             self.mol1=self.molecule
             self.distance=GLOBAL_VAR.DISTANCE_1
-            self.mol2=GLOBAL_VAR.CLORINE
+            # self.mol2=GLOBAL_VAR.CLORINE
+            self.mol2=GLOBAL_VAR.OH
             self.index2=0
             self.multiplicity=GLOBAL_VAR.DOUBLET
        
@@ -444,7 +446,17 @@ class Reaction:
                 file.write(MolToXYZBlock(inConf))
             file.close()
 
-            command = ["crest", "optStruc.xyz", "--gfn2", "-T", "8", "-ewin", "5"]
+            conda_env_path = "/export/zimmerman/paraspb/Atmospheric/Atmospheric-Reactions/.conda"
+            crest_path = os.path.join(conda_env_path, "bin", "crest")
+            
+            # Check if crest exists in the specified path
+            if not os.path.exists(crest_path):
+                raise FileNotFoundError(f"crest executable not found at {crest_path}")
+            
+            print(f"Using crest from: {crest_path}")
+
+
+            command = [crest_path, "optStruc.xyz", "--gfn2", "-T", "8", "-ewin", "5"]
 
             # Execute the command
             result = subprocess.run(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
@@ -459,6 +471,7 @@ class Reaction:
 
             dir=Path.cwd()
             file=os.path.join(dir,"crest_conformers.xyz")
+            # file=os.path.join(dir,"optStruc.xyz")
 
             string=load_stk_mol_list(file) 
             mol=string[0].to_rdkit_mol()

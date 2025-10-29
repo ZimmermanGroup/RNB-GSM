@@ -8,7 +8,8 @@ from atmospheric_reactions.utils import (
     stk_mol_to_ase_atoms,
     rdkit_mol_to_stk_mol,
 )
-from xtb.ase.calculator import XTB
+# from xtb.ase.calculator import XTB
+from tblite.ase import TBLite as XTB
 from ase.calculators.qchem import QChem
 from ase.optimize import BFGS
 from ase.constraints import FixInternals
@@ -48,9 +49,9 @@ def constrained_opt_bond(molecule, atm_ind1, atm_ind2, distance, multiplicity):
             #    use calculator accordingly
     # ase_atoms.calc=XTB(method='GFN2-xTB', uhf=(multiplicity -1),max_iterations=500,keywords=['--opt', 'loose'])
 
-    optimizer = BFGS(ase_atoms)
-    optimizer.run(steps=500,fmax=0.05)
-    stk_mol_opt = molecule.with_position_matrix(optimizer.atoms.get_positions())
+    # optimizer = BFGS(ase_atoms)
+    # optimizer.run(steps=500,fmax=0.05)
+    #  stk_mol_opt = molecule.with_position_matrix(optimizer.atoms.get_positions())
     rdkit_mol = molecule.to_rdkit_mol()
     with open("opt_bond.xyz", "w") as file:
         rdkit_mol = molecule.to_rdkit_mol()
@@ -172,7 +173,8 @@ def generalOptXTB(molecule, multiplicity):
     #           SCF_ALGORITHM='RCA_DIIS',
     #           UNRESTRICTED='TRUE')
                #use calculator accordingly
-    ase_atoms.calc=XTB(method='GFN2-xTB', uhf=(multiplicity -1),max_iterations=500)
+    # ase_atoms.calc=XTB(method='GFN2-xTB', uhf=(multiplicity -1),max_iterations=500)
+    ase_atoms.calc=XTB(method='GFN2-xTB', multiplicity=multiplicity, max_iterations=500)
 
     optimizer = BFGS(ase_atoms)
     optimizer.run(steps=500,fmax=0.05)
