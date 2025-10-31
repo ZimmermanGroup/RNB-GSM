@@ -16,7 +16,7 @@ from GraphAnalysis import save_laplacian_matrix, save_centrality_visualizations,
 from ExportGraphasPickle import export_graph_to_iteration_pickles,test_exported_pickle_files
 
 
-def load_molecules_from_pickle(pickle_path: str, ea_cutoff: float = None, mass_cutoff: float = None) -> List[Any]:
+def load_molecules_from_pickle(pickle_path: str, ea_cutoff: float = None, mass_cutoff: float = None, verbose: bool = False) -> List[Any]:
     """
     Load molecule objects from a pickle file with optional filtering.
     Handles both single molecule and list of molecules stored in pickle file.
@@ -25,6 +25,7 @@ def load_molecules_from_pickle(pickle_path: str, ea_cutoff: float = None, mass_c
         pickle_path (str): Path to the pickle file
         ea_cutoff (float, optional): Maximum Ea value to include (molecules with Ea <= cutoff)
         mass_cutoff (float, optional): Minimum molecular mass to include (molecules with mass >= cutoff)
+        verbose (bool): Whether to print detailed loading information
         
     Returns:
         List[Any]: List of filtered molecule objects
@@ -42,8 +43,6 @@ def load_molecules_from_pickle(pickle_path: str, ea_cutoff: float = None, mass_c
                 except EOFError:
                     break
         
-        print(f"DEBUG: Loaded {len(data)} objects from pickle file")
-        
         # ✅ FIX: Handle the data structure properly
         molecules = []
         for item in data:
@@ -54,29 +53,9 @@ def load_molecules_from_pickle(pickle_path: str, ea_cutoff: float = None, mass_c
             else:
                 molecules.append(item)  # Append single molecule
         
-        print(f"DEBUG: Extracted {len(molecules)} molecules total")
-        print(f"Loaded {len(molecules)} molecules from {pickle_path}")
-        
-        # ✅ ALWAYS print basic stats before filtering
-        if molecules:
-            print(f"Sample molecule attributes:")
-            sample_mol = molecules[0]
-            attrs = [attr for attr in dir(sample_mol) if not attr.startswith('_')]
-            print(f"  Available attributes: {attrs[:10]}...")  # Show first 10
-            
-            if hasattr(sample_mol, 'Ea'):
-                print(f"  Sample Ea: {sample_mol.Ea}")
-            if hasattr(sample_mol, 'smile'):
-                print(f"  Sample SMILES: {sample_mol.smile}")
-        
         # Apply filtering if cutoffs are specified
+        original_count = len(molecules)
         if ea_cutoff is not None or mass_cutoff is not None:
-            print(f"\n🔍 APPLYING FILTERS:")
-            if ea_cutoff is not None:
-                print(f"  Ea cutoff: <= {ea_cutoff} kcal/mol")
-            if mass_cutoff is not None:
-                print(f"  Mass cutoff: >= {mass_cutoff} Da")
-                
             filtered_molecules = []
             ea_filtered_count = 0
             mass_filtered_count = 0
@@ -112,11 +91,13 @@ def load_molecules_from_pickle(pickle_path: str, ea_cutoff: float = None, mass_c
                             if not mass_valid:
                                 mass_filtered_count += 1
                         else:
-                            print(f"Warning: Could not calculate mass for molecule {getattr(mol, 'smile', 'unknown')}")
+                            if verbose:
+                                print(f"Warning: Could not calculate mass for molecule {getattr(mol, 'smile', 'unknown')}")
                             mass_valid = False
                             mass_filtered_count += 1
                     except Exception as e:
-                        print(f"Warning: Error calculating mass for molecule {i}: {e}")
+                        if verbose:
+                            print(f"Warning: Error calculating mass for molecule {i}: {e}")
                         mass_valid = False
                         mass_filtered_count += 1
                 
@@ -128,78 +109,34 @@ def load_molecules_from_pickle(pickle_path: str, ea_cutoff: float = None, mass_c
                 if ea_valid and mass_valid:
                     filtered_molecules.append(mol)
             
-            # ✅ ALWAYS print filtering statistics
-            original_count = len(molecules)
             filtered_count = len(filtered_molecules)
-            
-            print(f"\n📊 FILTERING RESULTS:")
-            print(f"  Before filtering: {original_count} molecules")
-            print(f"  After filtering: {filtered_count} molecules")
-            print(f"  Removed total: {original_count - filtered_count} molecules")
-            
-            if ea_cutoff is not None:
-                print(f"  Removed by Ea filter (>{ea_cutoff}): {ea_filtered_count} molecules")
-            if mass_cutoff is not None:
-                print(f"  Removed by mass filter (<{mass_cutoff}): {mass_filtered_count} molecules")
-            if ea_cutoff is not None and mass_cutoff is not None:
-                print(f"  Removed by both filters: {both_filtered_count} molecules")
-            
             molecules = filtered_molecules
-        else:
-            print("🔍 No filtering applied (cutoffs not specified)")
-        
-        # ✅ ALWAYS print summary of loaded molecules
-        if molecules:
-            print(f"\n📋 FINAL SUMMARY:")
-            print(f"  Total molecules loaded: {len(molecules)}")
-            print(f"  First molecule SMILES: {molecules[0].smile}")
-            if len(molecules) > 1:
-                print(f"  Last molecule SMILES: {molecules[-1].smile}")
             
-            # Print statistics about the loaded molecules
-            has_parents = sum(1 for mol in molecules if hasattr(mol, 'parents') and mol.parents)
-            has_Ea = sum(1 for mol in molecules if hasattr(mol, 'Ea') and mol.Ea is not None)
-            has_deltaE = sum(1 for mol in molecules if hasattr(mol, 'deltaE') and mol.deltaE is not None)
-            
-            print(f"  Statistics:")
-            print(f"    Molecules with parents: {has_parents}")
-            print(f"    Molecules with Ea: {has_Ea}")
-            print(f"    Molecules with deltaE: {has_deltaE}")
-            
-            # Print Ea and mass statistics if available
-            if has_Ea > 0:
-                ea_values = [mol.Ea for mol in molecules if hasattr(mol, 'Ea') and mol.Ea is not None]
-                if ea_values:
-                    print(f"    Ea range: {min(ea_values):.2f} - {max(ea_values):.2f} kcal/mol")
-            
-            # Calculate mass statistics
-            masses = []
-            mass_calc_errors = 0
-            for mol in molecules:
-                try:
-                    if hasattr(mol, 'molecule'):
-                        rdkit_mol = mol.molecule
-                    else:
-                        rdkit_mol = Chem.MolFromSmiles(mol.smile)
-                    
-                    if rdkit_mol is not None:
-                        mass = rdMolDescriptors.CalcExactMolWt(rdkit_mol)
-                        masses.append(mass)
-                    else:
-                        mass_calc_errors += 1
-                except:
-                    mass_calc_errors += 1
-                    continue
-            
-            if masses:
-                print(f"    Mass range: {min(masses):.2f} - {max(masses):.2f} Da")
-                print(f"    Mass calculation errors: {mass_calc_errors}")
+            # Return molecules and filtering statistics
+            if not verbose:
+                # Return tuple: (molecules, stats_dict) when filtering is applied
+                return molecules, {
+                    'original_count': original_count,
+                    'filtered_count': filtered_count,
+                    'ea_cutoff': ea_cutoff,
+                    'mass_cutoff': mass_cutoff,
+                    'ea_filtered': ea_filtered_count,
+                    'mass_filtered': mass_filtered_count
+                }
             else:
-                print(f"    Could not calculate masses for any molecules")
-        else:
-            print("⚠️  WARNING: No molecules found in file (or all filtered out)")
+                # Print detailed stats in verbose mode
+                print(f"\n📊 FILTERING RESULTS:")
+                print(f"  Before filtering: {original_count} molecules")
+                print(f"  After filtering: {filtered_count} molecules")
+                print(f"  Removed total: {original_count - filtered_count} molecules")
+                if ea_cutoff is not None:
+                    print(f"  Removed by Ea filter (>{ea_cutoff}): {ea_filtered_count} molecules")
+                if mass_cutoff is not None:
+                    print(f"  Removed by mass filter (<{mass_cutoff}): {mass_filtered_count} molecules")
+                return molecules, None
         
-        return molecules
+        # No filtering applied - return molecules and None for stats
+        return molecules, None
         
     except FileNotFoundError:
         print(f"❌ Error: Pickle file not found at {pickle_path}")
@@ -248,9 +185,6 @@ def find_optimal_parent(pathway: MoleculePathway, possible_parents: Set[Molecule
         if parent_Ea < min_Ea:
             min_Ea = parent_Ea
             optimal_parent = parent
-            
-    if optimal_parent:
-        print(f"Selected optimal parent for {pathway.smile}: {optimal_parent.smile} (Ea = {min_Ea if min_Ea != inf else 'None'})")
     
     return optimal_parent
 
@@ -286,8 +220,12 @@ def process_iterations(root_file: str, iteration_files: List[str], ea_cutoff: fl
         return unique_formula
     
     # Process root molecule(s) - iteration 0
-    print(f"\nProcessing root molecule file: {root_file}")
-    root_molecules = load_molecules_from_pickle(root_file, ea_cutoff, mass_cutoff)
+    result = load_molecules_from_pickle(root_file, ea_cutoff, mass_cutoff)
+    if isinstance(result, tuple):
+        root_molecules, _ = result
+    else:
+        root_molecules = result
+        
     for mol in root_molecules:
         pathway = MoleculePathway(mol, iteration=0)
         pathway.molFormula = get_unique_formula(mol, mol.smile)
@@ -296,8 +234,11 @@ def process_iterations(root_file: str, iteration_files: List[str], ea_cutoff: fl
     
     # Process each iteration file in order
     for iter_num, iter_file in enumerate(iteration_files, 1):
-        print(f"\nProcessing iteration {iter_num} file: {iter_file}")
-        iter_molecules = load_molecules_from_pickle(iter_file, ea_cutoff, mass_cutoff)
+        result = load_molecules_from_pickle(iter_file, ea_cutoff, mass_cutoff)
+        if isinstance(result, tuple):
+            iter_molecules, _ = result
+        else:
+            iter_molecules = result
         
         for mol in iter_molecules:
             # print(f"Processing molecule from iteration {iter_num}: {len(mol.parents)}")
@@ -355,12 +296,12 @@ def process_iterations(root_file: str, iteration_files: List[str], ea_cutoff: fl
     
     return ordered_pathways, smile_pathways, all_parent_connections
 
-def makeNetworkxGraph(ordered_pathways, smile_pathways, all_parent_connections):
+def makeNetworkxGraph(ordered_pathways, smile_pathways, all_parent_connections, verbose=False):
     G = nx.DiGraph()
     
     # Group pathways by SMILES
     for smile, pathways in smile_pathways.items():
-        if len(pathways) > 1:
+        if verbose and len(pathways) > 1:
             print(f"Multiple pathways for {smile}: {len(pathways)}")
         
         # Use the pathway with minimum iteration (closest to root)
@@ -416,13 +357,6 @@ def makeNetworkxGraph(ordered_pathways, smile_pathways, all_parent_connections):
     G.graph['description'] = 'Network of molecular reactions and pathways'
     G.graph['created'] = datetime.now().isoformat()
     
-    print(f"Created rich NetworkX graph with {len(G.nodes)} nodes and {len(G.edges)} edges")
-    
-    # Basic network analysis
-    print("\nGraph Analysis:")
-    print(f"Number of connected components: {nx.number_weakly_connected_components(G)}")
-    print(f"Graph density: {nx.density(G):.4f}")
-    
     # Create an undirected copy for some metrics
     G_undir = G.to_undirected() if not nx.is_directed(G) else G.to_undirected()
     
@@ -431,86 +365,108 @@ def makeNetworkxGraph(ordered_pathways, smile_pathways, all_parent_connections):
         try:
             # 1. Degree Centrality
             degree_centrality = nx.degree_centrality(G)
-            most_central_degree = sorted(degree_centrality.items(), key=lambda x: x[1], reverse=True)[:5]
-            print("\nMost central molecules (by degree centrality):")
-            for molecule, centrality in most_central_degree:
-                print(f"  {molecule}: {centrality:.4f} - Formula: {G.nodes[molecule]['molFormula']}")
-            
-            # Save degree centrality to nodes
             nx.set_node_attributes(G, degree_centrality, "degree_centrality")
+            if verbose:
+                most_central_degree = sorted(degree_centrality.items(), key=lambda x: x[1], reverse=True)[:5]
+                print("\nMost central molecules (by degree centrality):")
+                for molecule, centrality in most_central_degree:
+                    print(f"  {molecule}: {centrality:.4f} - Formula: {G.nodes[molecule]['molFormula']}")
         except Exception as e:
+            if verbose:
                 print(f"Could not calculate degree centrality: {e}")
             
-            # 2. Closeness Centrality (use undirected for disconnected graphs)
+        # 2. Closeness Centrality (use undirected for disconnected graphs)
         try:
             closeness_centrality = nx.closeness_centrality(G_undir)
-            most_central_closeness = sorted(closeness_centrality.items(), key=lambda x: x[1], reverse=True)[:5]
-            print("\nMost central molecules (by closeness centrality):")
-            for molecule, centrality in most_central_closeness:
-                print(f"  {molecule}: {centrality:.4f} - Formula: {G.nodes[molecule]['molFormula']}")
-            
-            # Save closeness centrality to nodes
             nx.set_node_attributes(G, closeness_centrality, "closeness_centrality")
+            if verbose:
+                most_central_closeness = sorted(closeness_centrality.items(), key=lambda x: x[1], reverse=True)[:5]
+                print("\nMost central molecules (by closeness centrality):")
+                for molecule, centrality in most_central_closeness:
+                    print(f"  {molecule}: {centrality:.4f} - Formula: {G.nodes[molecule]['molFormula']}")
         except Exception as e:
-            print(f"Could not calculate closeness centrality: {e}")
+            if verbose:
+                print(f"Could not calculate closeness centrality: {e}")
         
         # 3. Betweenness Centrality
         try:
             betweenness_centrality = nx.betweenness_centrality(G)
-            most_central_betweenness = sorted(betweenness_centrality.items(), key=lambda x: x[1], reverse=True)[:5]
-            print("\nMost central molecules (by betweenness centrality):")
-            for molecule, centrality in most_central_betweenness:
-                print(f"  {molecule}: {centrality:.4f} - Formula: {G.nodes[molecule]['molFormula']}")
-            
-            # Save betweenness centrality to nodes
             nx.set_node_attributes(G, betweenness_centrality, "betweenness_centrality")
+            if verbose:
+                most_central_betweenness = sorted(betweenness_centrality.items(), key=lambda x: x[1], reverse=True)[:5]
+                print("\nMost central molecules (by betweenness centrality):")
+                for molecule, centrality in most_central_betweenness:
+                    print(f"  {molecule}: {centrality:.4f} - Formula: {G.nodes[molecule]['molFormula']}")
         except Exception as e:
-            print(f"Could not calculate betweenness centrality: {e}")
+            if verbose:
+                print(f"Could not calculate betweenness centrality: {e}")
         
         # 4. Eigenvector Centrality
         try:
             eigenvector_centrality = nx.eigenvector_centrality_numpy(G_undir)
-            most_central_eigenvector = sorted(eigenvector_centrality.items(), key=lambda x: x[1], reverse=True)[:5]
-            print("\nMost central molecules (by eigenvector centrality):")
-            for molecule, centrality in most_central_eigenvector:
-                print(f"  {molecule}: {centrality:.4f} - Formula: {G.nodes[molecule]['molFormula']}")
-            
-            # Save eigenvector centrality to nodes
             nx.set_node_attributes(G, eigenvector_centrality, "eigenvector_centrality")
+            if verbose:
+                most_central_eigenvector = sorted(eigenvector_centrality.items(), key=lambda x: x[1], reverse=True)[:5]
+                print("\nMost central molecules (by eigenvector centrality):")
+                for molecule, centrality in most_central_eigenvector:
+                    print(f"  {molecule}: {centrality:.4f} - Formula: {G.nodes[molecule]['molFormula']}")
         except Exception as e:
-            print(f"Could not calculate eigenvector centrality: {e}")
+            if verbose:
+                print(f"Could not calculate eigenvector centrality: {e}")
         
         # 5. Page Rank
         try:
             pagerank = nx.pagerank(G)
-            most_central_pagerank = sorted(pagerank.items(), key=lambda x: x[1], reverse=True)[:5]
-            print("\nMost central molecules (by PageRank):")
-            for molecule, centrality in most_central_pagerank:
-                print(f"  {molecule}: {centrality:.4f} - Formula: {G.nodes[molecule]['molFormula']}")
-            
-            # Save PageRank to nodes
             nx.set_node_attributes(G, pagerank, "pagerank")
+            if verbose:
+                most_central_pagerank = sorted(pagerank.items(), key=lambda x: x[1], reverse=True)[:5]
+                print("\nMost central molecules (by PageRank):")
+                for molecule, centrality in most_central_pagerank:
+                    print(f"  {molecule}: {centrality:.4f} - Formula: {G.nodes[molecule]['molFormula']}")
         except Exception as e:
-            print(f"Could not calculate PageRank: {e}")
+            if verbose:
+                print(f"Could not calculate PageRank: {e}")
         
     return G
 
-def process_combined_graph(base_path, root_molecules, graphs_dir, timestamp, ea_cutoff=None, mass_cutoff=None):
+def process_combined_graph(base_path, root_molecules, graphs_dir, timestamp, ea_cutoff=None, mass_cutoff=None, verbose=False):
     """Process all root molecules together to create a combined graph with proper iteration control."""
-    print("Creating combined graph for all root molecules...")
+    
+    # Print selection parameters
+    print("\n" + "="*80)
+    print("GRAPH CREATION PARAMETERS")
+    print("="*80)
+    if ea_cutoff is not None:
+        print(f"  Activation Energy (Ea) cutoff: <= {ea_cutoff} kcal/mol")
+    else:
+        print(f"  Activation Energy (Ea) cutoff: None (all molecules included)")
+    if mass_cutoff is not None:
+        print(f"  Molecular Mass cutoff: >= {mass_cutoff} Da")
+    else:
+        print(f"  Molecular Mass cutoff: None (all molecules included)")
+    print("="*80 + "\n")
     
     # Initialize empty lists to collect all molecules
     all_root_molecules = []
+    all_filtering_stats = []
     # Group iteration files by their intended iteration level
     iteration_files_by_level = {1: [], 2: [], 3: []}
     
     # Combine all molecules from different root files
     for mol_data in root_molecules:
-        print(f"Loading root molecule: {mol_data['name']}")
-        
         # Load molecules from this root file with filtering
         root_file = mol_data["root_file"]
-        root_mols = load_molecules_from_pickle(root_file, ea_cutoff, mass_cutoff)
+        result = load_molecules_from_pickle(root_file, ea_cutoff, mass_cutoff, verbose=verbose)
+        
+        # Handle return value (could be tuple or just list)
+        if isinstance(result, tuple):
+            root_mols, filter_stats = result
+            if filter_stats:
+                filter_stats['source'] = mol_data['name']
+                filter_stats['file_type'] = 'root'
+                all_filtering_stats.append(filter_stats)
+        else:
+            root_mols = result
         
         # Add source info to each molecule
         for mol in root_mols:
@@ -531,46 +487,65 @@ def process_combined_graph(base_path, root_molecules, graphs_dir, timestamp, ea_
         for root in all_root_molecules:
             pickle.dump(root, f)
     
-    print(f"Combined {len(all_root_molecules)} root molecules from {len(root_molecules)} sources")
-    print(f"Iteration files by level: {[(k, len(v)) for k, v in iteration_files_by_level.items()]}")
-    
     # Process with controlled iteration assignment
-    ordered_pathways, smile_pathways, all_parent_connections = process_iterations_with_controlled_iterations(
-        str(combined_root_file), iteration_files_by_level, max_iterations=3, ea_cutoff=ea_cutoff, mass_cutoff=mass_cutoff
+    ordered_pathways, smile_pathways, all_parent_connections, iter_stats = process_iterations_with_controlled_iterations(
+        str(combined_root_file), iteration_files_by_level, max_iterations=3, ea_cutoff=ea_cutoff, mass_cutoff=mass_cutoff, verbose=verbose
     )
+    
+    # Combine all filtering statistics
+    all_filtering_stats.extend(iter_stats)
+    
+    # Print filtering summary if any filtering was applied
+    if all_filtering_stats and (ea_cutoff is not None or mass_cutoff is not None):
+        print("\n" + "="*80)
+        print("FILTERING SUMMARY")
+        print("="*80)
+        total_original = sum(s['original_count'] for s in all_filtering_stats)
+        total_filtered = sum(s['filtered_count'] for s in all_filtering_stats)
+        total_removed = total_original - total_filtered
+        
+        print(f"Total molecules before filtering: {total_original}")
+        print(f"Total molecules after filtering:  {total_filtered}")
+        print(f"Total molecules removed:          {total_removed} ({100*total_removed/total_original:.1f}%)")
+        
+        if ea_cutoff is not None:
+            total_ea_filtered = sum(s['ea_filtered'] for s in all_filtering_stats)
+            print(f"  Removed by Ea filter (>{ea_cutoff}): {total_ea_filtered}")
+        if mass_cutoff is not None:
+            total_mass_filtered = sum(s['mass_filtered'] for s in all_filtering_stats)
+            print(f"  Removed by mass filter (<{mass_cutoff}): {total_mass_filtered}")
+        print("="*80 + "\n")
 
     # Create the network graph
     nx_graph = makeNetworkxGraph(
-        ordered_pathways, smile_pathways, all_parent_connections
+        ordered_pathways, smile_pathways, all_parent_connections, verbose=verbose
     )
 
-    # Validate iteration levels
-    debug_iteration_levels(nx_graph, "combined")
+    # Validate iteration levels (silent unless verbose)
+    if verbose:
+        debug_iteration_levels(nx_graph, "combined")
 
     # Save graph to file formats
     combined_dir = graphs_dir / f"combined_{timestamp}"
     combined_dir.mkdir(exist_ok=True)
 
-    print("\nPerforming cross-metric analysis for combined graph...")
+    # Perform analysis silently
+    if verbose:
+        print("\nPerforming cross-metric analysis for combined graph...")
     cross_metric_dir = analyze_cross_metric_centrality(nx_graph, combined_dir, "combined")
-    print(f"Combined cross-metric analysis saved to {cross_metric_dir}")
     
     graph_file = combined_dir / f"reaction_network_combined.graphml"
     nx.write_graphml(nx_graph, str(graph_file))
-    print(f"Combined graph saved to {graph_file}")
     
     # Save Gephi compatible format
     gephi_file = combined_dir / f"reaction_network_combined.gexf"
     nx.write_gexf(nx_graph, str(gephi_file))
-    print(f"Combined graph saved in Gephi format to {gephi_file}")
 
     # Calculate and save Laplacian matrix
     laplacian_matrix = save_laplacian_matrix(nx_graph, combined_dir, "combined")
     
     # Save molecule images for centrality analysis
-    print("\nGenerating centrality visualizations for combined graph...")
     centrality_dir = save_centrality_visualizations(nx_graph, combined_dir, "combined")
-    print(f"Combined centrality visualizations saved to {centrality_dir}")
 
     # Clean up temporary file
     if combined_root_file.exists():
@@ -578,7 +553,7 @@ def process_combined_graph(base_path, root_molecules, graphs_dir, timestamp, ea_
         
     return nx_graph
 
-def process_iterations_with_controlled_iterations(root_file: str, iteration_files_by_level: dict, max_iterations: int = 3, ea_cutoff: float = None, mass_cutoff: float = None):
+def process_iterations_with_controlled_iterations(root_file: str, iteration_files_by_level: dict, max_iterations: int = 3, ea_cutoff: float = None, mass_cutoff: float = None, verbose: bool = False):
     """
     Process molecules with strict iteration level control and filtering.
     
@@ -586,6 +561,7 @@ def process_iterations_with_controlled_iterations(root_file: str, iteration_file
         root_file: Path to root molecules file
         iteration_files_by_level: Dict mapping iteration level to list of files
         max_iterations: Maximum iteration level allowed
+        verbose: Whether to print detailed processing information
         
     Returns:
         Tuple of (ordered_pathways, smile_pathways, all_parent_connections)
@@ -614,8 +590,17 @@ def process_iterations_with_controlled_iterations(root_file: str, iteration_file
         return unique_formula
     
     # Process root molecule(s) - iteration 0
-    print(f"\nProcessing root molecule file: {root_file}")
-    root_molecules = load_molecules_from_pickle(root_file, ea_cutoff, mass_cutoff)
+    all_filtering_stats = []
+    result = load_molecules_from_pickle(root_file, ea_cutoff, mass_cutoff, verbose=verbose)
+    if isinstance(result, tuple):
+        root_molecules, filter_stats = result
+        if filter_stats:
+            filter_stats['iteration'] = 0
+            filter_stats['file_type'] = 'root'
+            all_filtering_stats.append(filter_stats)
+    else:
+        root_molecules = result
+        
     for mol in root_molecules:
         pathway = MoleculePathway(mol, iteration=0)
         pathway.molFormula = get_unique_formula(mol, mol.smile)
@@ -625,17 +610,25 @@ def process_iterations_with_controlled_iterations(root_file: str, iteration_file
     # Process each iteration level separately
     for iteration_level in range(1, max_iterations + 1):
         if iteration_level not in iteration_files_by_level:
-            print(f"No files found for iteration level {iteration_level}")
+            if verbose:
+                print(f"No files found for iteration level {iteration_level}")
             continue
             
         files_for_this_level = iteration_files_by_level[iteration_level]
-        print(f"\nProcessing iteration level {iteration_level} with {len(files_for_this_level)} files")
         
         # Process all files for this iteration level
         for iter_file in files_for_this_level:
-            print(f"  Processing file: {iter_file}")
             try:
-                iter_molecules = load_molecules_from_pickle(iter_file, ea_cutoff, mass_cutoff)
+                result = load_molecules_from_pickle(iter_file, ea_cutoff, mass_cutoff, verbose=verbose)
+                if isinstance(result, tuple):
+                    iter_molecules, filter_stats = result
+                    if filter_stats:
+                        filter_stats['iteration'] = iteration_level
+                        filter_stats['file_type'] = 'iteration'
+                        filter_stats['file'] = iter_file
+                        all_filtering_stats.append(filter_stats)
+                else:
+                    iter_molecules = result
                 
                 for mol in iter_molecules:
                     # FORCE iteration to be the current level
@@ -677,8 +670,9 @@ def process_iterations_with_controlled_iterations(root_file: str, iteration_file
                 print(f"  Error processing file {iter_file}: {e}")
                 continue
     
-    # Final validation
-    print("\nFinal iteration validation:")
+    # Final validation (silent unless there are issues)
+    if verbose:
+        print("\nFinal iteration validation:")
     iteration_counts = defaultdict(int)
     invalid_pathways = []
     
@@ -687,13 +681,15 @@ def process_iterations_with_controlled_iterations(root_file: str, iteration_file
         if pathway.iteration > max_iterations:
             invalid_pathways.append(pathway)
     
-    for iteration in sorted(iteration_counts.keys()):
-        status = "✓" if iteration <= max_iterations else "❌"
-        print(f"  {status} Iteration {iteration}: {iteration_counts[iteration]} molecules")
+    if verbose:
+        for iteration in sorted(iteration_counts.keys()):
+            status = "✓" if iteration <= max_iterations else "❌"
+            print(f"  {status} Iteration {iteration}: {iteration_counts[iteration]} molecules")
     
     # Remove invalid pathways
     if invalid_pathways:
-        print(f"\n❌ REMOVING {len(invalid_pathways)} molecules with invalid iterations")
+        if verbose:
+            print(f"\n❌ REMOVING {len(invalid_pathways)} molecules with invalid iterations")
         ordered_pathways = [p for p in ordered_pathways if p.iteration <= max_iterations]
         
         # Rebuild dictionaries
@@ -709,9 +705,7 @@ def process_iterations_with_controlled_iterations(root_file: str, iteration_file
                         if hasattr(parent, 'smile') and parent.smile == parent_pathway.smile:
                             all_parent_connections[pathway.smile].add(parent_pathway)
     
-    print(f"\n✅ Final result: {len(ordered_pathways)} pathways with max iteration = {max([p.iteration for p in ordered_pathways])}")
-    
-    return ordered_pathways, smile_pathways, all_parent_connections
+    return ordered_pathways, smile_pathways, all_parent_connections, all_filtering_stats
 
 def debug_iteration_levels(nx_graph, mol_name):
     """Debug function to check iteration levels in graph"""
@@ -815,11 +809,13 @@ def process_integrated_graphs(base_path, root_molecules, graphs_dir, timestamp):
     
     # Combine all molecules from different root files
     for mol_data in root_molecules:
-        print(f"Loading root molecule: {mol_data['name']}")
-        
         # Load molecules from this root file
         root_file = mol_data["root_file"]
-        root_mols = load_molecules_from_pickle(root_file)
+        result = load_molecules_from_pickle(root_file)
+        if isinstance(result, tuple):
+            root_mols, _ = result
+        else:
+            root_mols = result
         
         # Add source info to each molecule
         for mol in root_mols:
@@ -1124,35 +1120,34 @@ def process_integrated_graphs(base_path, root_molecules, graphs_dir, timestamp):
         
     return integrated_graphs
 
-def extract_individual_graphs_from_combined(combined_graph, root_molecules, graphs_dir, timestamp):
-    print("\n=== Extracting Individual Graphs from Combined Graph ===")
+def extract_individual_graphs_from_combined(combined_graph, root_molecules, graphs_dir, timestamp, verbose=False):
+    print("\n" + "="*80)
+    print("EXTRACTING INDIVIDUAL GRAPHS FROM COMBINED NETWORK")
+    print("="*80)
     
     extracted_graphs = {}
+    summary_stats = []
     
     for mol_data in root_molecules:
         mol_name = mol_data["name"]
-        print(f"\nExtracting subgraph for {mol_name}...")
         
         # Find root nodes for this molecule
         root_nodes = []
         for node in combined_graph.nodes():
             node_data = combined_graph.nodes[node]
-            # ✅ FIX: Check both iteration and source_name correctly
             if (node_data.get('iteration', 0) == 0 and 
-                node_data.get('source_name') == mol_name):  # ✅ Fixed check
+                node_data.get('source_name') == mol_name):
                 root_nodes.append(node)
         
-        print(f"Found {len(root_nodes)} root nodes for {mol_name}")
-        
         if not root_nodes:
-            print(f"Warning: No root nodes found for {mol_name}")
-            # ✅ Debug: Show what source names exist
-            print("Available source names in iteration 0:")
-            for node in combined_graph.nodes():
-                node_data = combined_graph.nodes[node]
-                if node_data.get('iteration', 0) == 0:
-                    source = node_data.get('source_name', 'None')
-                    print(f"  Node: {node[:50]} -> Source: {source}")
+            print(f"⚠️  WARNING: No root nodes found for {mol_name}")
+            if verbose:
+                print("Available source names in iteration 0:")
+                for node in combined_graph.nodes():
+                    node_data = combined_graph.nodes[node]
+                    if node_data.get('iteration', 0) == 0:
+                        source = node_data.get('source_name', 'None')
+                        print(f"  Node: {node[:50]} -> Source: {source}")
             continue
         
         # Find all reachable nodes using graph traversal
@@ -1160,31 +1155,99 @@ def extract_individual_graphs_from_combined(combined_graph, root_molecules, grap
         for root_node in root_nodes:
             reachable_from_root = get_all_reachable_nodes(combined_graph, root_node)
             reachable_nodes.update(reachable_from_root)
-            print(f"  From root {root_node[:50]}: {len(reachable_from_root)} reachable nodes")
-        
-        print(f"Total reachable nodes for {mol_name}: {len(reachable_nodes)}")
         
         # Extract subgraph containing only reachable nodes
         individual_subgraph = combined_graph.subgraph(reachable_nodes).copy()
         
-        # ✅ ADD: Recalculate iterations relative to THIS graph's roots
-        recalculate_iterations_relative_to_roots(individual_subgraph, root_nodes, mol_name)
+        # Recalculate iterations relative to THIS graph's roots
+        recalculate_iterations_relative_to_roots(individual_subgraph, root_nodes, mol_name, verbose=verbose)
+        
+        # 🔥 RECALCULATE CENTRALITY METRICS FOR THE EXTRACTED GRAPH
+        # The centrality values from the combined graph are not valid for the extracted subgraph
+        if len(individual_subgraph) > 0:
+            try:
+                # Create undirected version for some metrics
+                G_undir = individual_subgraph.to_undirected()
+                
+                # Degree Centrality
+                degree_centrality = nx.degree_centrality(individual_subgraph)
+                nx.set_node_attributes(individual_subgraph, degree_centrality, "degree_centrality")
+                
+                # Closeness Centrality
+                closeness_centrality = nx.closeness_centrality(G_undir)
+                nx.set_node_attributes(individual_subgraph, closeness_centrality, "closeness_centrality")
+                
+                # Betweenness Centrality
+                betweenness_centrality = nx.betweenness_centrality(individual_subgraph)
+                nx.set_node_attributes(individual_subgraph, betweenness_centrality, "betweenness_centrality")
+                
+                # Eigenvector Centrality (may fail for some graphs)
+                try:
+                    eigenvector_centrality = nx.eigenvector_centrality(individual_subgraph, max_iter=1000)
+                    nx.set_node_attributes(individual_subgraph, eigenvector_centrality, "eigenvector_centrality")
+                except:
+                    pass
+                
+                # PageRank
+                try:
+                    pagerank = nx.pagerank(individual_subgraph)
+                    nx.set_node_attributes(individual_subgraph, pagerank, "pagerank")
+                except:
+                    pass
+                    
+                if verbose:
+                    print(f"✓ Recalculated centrality metrics for {mol_name} extracted graph")
+                    
+            except Exception as e:
+                print(f"⚠️  Warning: Could not recalculate some centrality metrics for {mol_name}: {e}")
         
         # Add metadata to track extraction source
         for node in individual_subgraph.nodes():
             individual_subgraph.nodes[node]['extracted_for'] = mol_name
             individual_subgraph.nodes[node]['extraction_method'] = 'reachability_from_combined'
 
-        savedFiles= export_graph_to_iteration_pickles(individual_subgraph,graphs_dir,mol_name=mol_name)
-        
-        # Analyze the extracted graph
-        analyze_extracted_graph(individual_subgraph, mol_name)
+        # Export to pickle files
+        savedFiles = export_graph_to_iteration_pickles(individual_subgraph, graphs_dir, mol_name=mol_name)
         
         # Save the extracted graph
         save_extracted_graph(individual_subgraph, mol_name, graphs_dir, timestamp)
         
-        test_exported_pickle_files(savedFiles,mol_name=mol_name)
+        # Collect statistics
+        num_nodes = len(individual_subgraph.nodes())
+        num_edges = len(individual_subgraph.edges())
+        
+        # Count nodes by iteration
+        iteration_counts = {}
+        for node in individual_subgraph.nodes():
+            iteration = individual_subgraph.nodes[node].get('iteration', 0)
+            iteration_counts[iteration] = iteration_counts.get(iteration, 0) + 1
+        
+        # Store stats
+        summary_stats.append({
+            'molecule': mol_name,
+            'roots': len(root_nodes),
+            'total_nodes': num_nodes,
+            'total_edges': num_edges,
+            'pathways': num_edges,  # Each edge is a reaction pathway
+            'iteration_distribution': iteration_counts
+        })
+        
         extracted_graphs[mol_name] = individual_subgraph
+    
+    # Print summary table
+    print("\n" + "="*80)
+    print("EXTRACTED GRAPH STATISTICS")
+    print("="*80)
+    print(f"{'Molecule':<20} {'Roots':<8} {'Nodes':<10} {'Pathways':<10} {'Iterations'}")
+    print("-"*80)
+    
+    for stats in summary_stats:
+        iter_str = ', '.join([f"Iter{k}:{v}" for k, v in sorted(stats['iteration_distribution'].items())])
+        print(f"{stats['molecule']:<20} {stats['roots']:<8} {stats['total_nodes']:<10} {stats['pathways']:<10} {iter_str}")
+    
+    print("="*80)
+    print(f"Total graphs extracted: {len(extracted_graphs)}")
+    print("="*80 + "\n")
     
     return extracted_graphs
 def get_all_reachable_nodes(graph, start_node, max_depth=None):
@@ -1270,13 +1333,11 @@ def save_extracted_graph(graph, mol_name, graphs_dir, timestamp):
     
     return mol_dir
 
-def recalculate_iterations_relative_to_roots(subgraph, root_nodes, mol_name):
+def recalculate_iterations_relative_to_roots(subgraph, root_nodes, mol_name, verbose=False):
     """
     Recalculate iteration levels relative to the extracted graph's root nodes.
     Non-root nodes get iterations based on their distance from the roots.
     """
-    print(f"  🔄 Recalculating iterations for {mol_name} (relative to its roots)...")
-    
     # Preserve original iterations for reference
     for node in subgraph.nodes():
         subgraph.nodes[node]['original_combined_iteration'] = subgraph.nodes[node].get('iteration', 0)
@@ -1325,9 +1386,8 @@ def recalculate_iterations_relative_to_roots(subgraph, root_nodes, mol_name):
             
             if old_iteration != new_iteration:
                 changes_made += 1
-                print(f"    Updated: {node[:30]} from iter {old_iteration} → {new_iteration}")
-    
-    print(f"    ✅ Recalculated {changes_made} node iterations for {mol_name}")
+                if verbose:
+                    print(f"    Updated: {node[:30]} from iter {old_iteration} → {new_iteration}")
 
 def debug_cross_connections(combined_graph, root_molecules):
     """Debug function to check for cross-root connections"""
