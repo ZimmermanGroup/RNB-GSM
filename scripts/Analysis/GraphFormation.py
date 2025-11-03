@@ -332,6 +332,15 @@ def makeNetworkxGraph(ordered_pathways, smile_pathways, all_parent_connections, 
         G.add_node(smile, **node_attrs)
     
     # Add edges with attributes
+    # Build a mapping of (parent_smile, child_smile) -> pathway with that specific parent-child relationship
+    parent_child_pathways = {}
+    for pathway in ordered_pathways:
+        if pathway.optimal_parent:
+            key = (pathway.optimal_parent.smile, pathway.smile)
+            # Store the pathway that has this specific parent as optimal parent
+            parent_child_pathways[key] = pathway
+    
+    # Now add edges with the correct Ea for each parent-child pair
     for pathway in ordered_pathways:
         if pathway.optimal_parent:
             edge_attrs = {
@@ -345,11 +354,26 @@ def makeNetworkxGraph(ordered_pathways, smile_pathways, all_parent_connections, 
         # Add all possible parent connections (not just optimal)
         for parent in all_parent_connections[pathway.smile]:
             if parent != pathway.optimal_parent:
-                alt_edge_attrs = {
-                    'reaction_type': 'alternative_pathway',
-                    'Ea': pathway.Ea if pathway.Ea is not None else 'N/A',
-                    'deltaE': pathway.deltaE if pathway.deltaE is not None else 'N/A'
-                }
+                # Find the pathway where this parent was the optimal parent
+                # This pathway will have the correct Ea for this parent-child relationship
+                key = (parent.smile, pathway.smile)
+                
+                if key in parent_child_pathways:
+                    # Use Ea from the pathway where this parent was optimal
+                    specific_pathway = parent_child_pathways[key]
+                    alt_edge_attrs = {
+                        'reaction_type': 'alternative_pathway',
+                        'Ea': specific_pathway.Ea if specific_pathway.Ea is not None else 'N/A',
+                        'deltaE': specific_pathway.deltaE if specific_pathway.deltaE is not None else 'N/A'
+                    }
+                else:
+                    # Fallback: use the current pathway's Ea (may not be accurate)
+                    alt_edge_attrs = {
+                        'reaction_type': 'alternative_pathway',
+                        'Ea': pathway.Ea if pathway.Ea is not None else 'N/A',
+                        'deltaE': pathway.deltaE if pathway.deltaE is not None else 'N/A'
+                    }
+                
                 G.add_edge(parent.smile, pathway.smile, **alt_edge_attrs)
     
     # Add graph metadata
