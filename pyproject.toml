@@ -5,21 +5,26 @@ description = "Add a short description here"
 authors = [{name = "Paras Boruah"}]
 requires-python = ">=3.12,<3.13"
 dependencies = [
-    "ase",
+    #"ase",
     "numpy<2",
-    "openbabel-wheel",
+    #"openbabel-wheel",
     # "pyGSM @ git+https://github.com/ZimmermanGroup/pyGSM.git",
     "rdkit",
-    "setuptools", # necessary for pyGSM to run on python 3.11
-    "stk",
-    "crest",
+    #"setuptools", # necessary for pyGSM to run on python 3.11
+    #"stk",
+    #"crest",
     "networkx",
     "matplotlib",
-    "cantera>=3.1.0,<4",
+    #"cantera>=3.1.0,<4",
     "rnets>=24.6,<25",
     "graphviz",
     "pydot",
-    "xtb"
+    "pandas",
+    #"xtb",
+    "requests",
+    "beautifulsoup4",
+    "lxml", 
+    "html5lib"
     
 ]
 
@@ -29,7 +34,7 @@ build-backend = "setuptools.build_meta"
 
 [tool.pixi.project]
 channels = ["conda-forge"]
-platforms = ["linux-64"]
+platforms = ["linux-64","osx-arm64"]
 
 [tool.pixi.pypi-dependencies]
 Atmospheric-Reactions = { path = ".", editable = true }

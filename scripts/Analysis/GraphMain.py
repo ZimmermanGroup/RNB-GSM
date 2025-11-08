@@ -212,7 +212,7 @@ if __name__ == '__main__':
     create_individual = False
     create_integrated = False
     extract_from_combined = True
-    perform_persistent = False
+    perform_persistent = True
     
     # ✅ ADD CUTOFF PARAMETERS
     ea_cutoff = 20        # Maximum Ea value (kcal/mol) - molecules with Ea <= 20
@@ -223,11 +223,11 @@ if __name__ == '__main__':
     # mass_cutoff = None
     
     # Define root molecules to process
-    # products_dir2='/home/paraspb/Atmospheric/Alkane_Oxidation_Process/Automated_Data/Graph_analysis/Alkane-combination/Products_new/n-Pentane/'
-    # products_dir3='/home/paraspb/Atmospheric/Alkane_Oxidation_Process/Automated_Data/Graph_analysis/Alkane-combination/Products_new/iso-Pentane/'
+    products_dir2='/Users/paras/Desktop/Atmospheric Project/Repository/Analysis/products/Cl_products/n-Pentane/'
+    products_dir3='/Users/paras/Desktop/Atmospheric Project/Repository/Analysis/products/Cl_products/iso-Pentane/'
 
-    products_dir2='/home/paraspb/Atmospheric/Alkane_Oxidation_Process/Automated_Data/Graph_analysis/Pentanes/Products/OH_products/n-Pentane/'
-    products_dir3='/home/paraspb/Atmospheric/Alkane_Oxidation_Process/Automated_Data/Graph_analysis/Pentanes/Products/OH_products/iso-Pentane/'
+    # products_dir2='/Users/paras/Desktop/Atmospheric Project/Repository/Analysis/products/OH_products/n-Pentane/'
+    # products_dir3='/Users/paras/Desktop/Atmospheric Project/Repository/Analysis/products/OH_products/iso-Pentane/'
 
     root_molecules = [
         {
@@ -252,7 +252,7 @@ if __name__ == '__main__':
     
     # Run main function with filtering parameters
     main(
-        base_path='/home/paraspb/Atmospheric/Alkane_Oxidation_Process/Automated_Data/Graph_analysis/Alkane-combination/iso-n-pentane/OH-Graphs',
+        base_path='/Users/paras/Desktop/Atmospheric Project/Repository/Analysis/iso-n-pentane/Cl-graph/',
         root_molecules=root_molecules,
         create_individual_graphs=create_individual,
         create_integrated_graphs=create_integrated,

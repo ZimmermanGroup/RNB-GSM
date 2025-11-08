@@ -12,6 +12,9 @@ from math import inf
 from rdkit.Chem import Draw, rdDepictor, rdMolDescriptors
 from PIL import Image
 from io import BytesIO
+import matplotlib.pyplot as plt
+import matplotlib
+matplotlib.use('Agg')  # Use non-interactive backend for saving figures
 
 
 
@@ -288,6 +291,307 @@ def save_centrality_visualizations(G: nx.Graph, output_dir: Path, timestamp: str
         print(f"Error creating HTML visualization: {str(e)}")
     
     return centrality_dir
+
+def create_degree_centrality_connections_bar_graph(G: nx.Graph, output_dir: Path, graph_name: str, top_n: int = 5):
+    """
+    Create a bar graph showing the top molecules by degree centrality with their actual number of connections.
+    
+    Args:
+        G (nx.Graph): The NetworkX graph
+        output_dir (Path): Directory to save the output
+        graph_name (str): Name of the graph (for labeling)
+        top_n (int): Number of top molecules to display (default: 5)
+        
+    Returns:
+        dict: Dictionary with molecule data for comparison graphs
+    """
+    print(f"\nCreating degree centrality connections bar graph for {graph_name} (top {top_n})...")
+    
+    try:
+        # Get degree centrality values from graph nodes
+        centrality = nx.get_node_attributes(G, 'degree_centrality')
+        
+        if not centrality:
+            print("No degree_centrality data found in graph.")
+            return None
+        
+        # Get total number of nodes
+        total_nodes = len(G.nodes())
+        
+        # Get top N molecules by degree centrality
+        top_molecules = sorted(centrality.items(), key=lambda x: x[1], reverse=True)[:top_n]
+        
+        # For each molecule, calculate actual number of connections
+        molecule_data = []
+        for smile, centrality_value in top_molecules:
+            # Calculate actual connections: degree_centrality * (N - 1)
+            actual_connections = centrality_value * (total_nodes - 1)
+            
+            # Get molecule information
+            mol_formula = G.nodes[smile].get('molFormula', 'Unknown')
+            iteration = G.nodes[smile].get('iteration', 'Unknown')
+            
+            # Also get in-degree and out-degree for reference
+            in_degree = G.in_degree(smile)
+            out_degree = G.out_degree(smile)
+            
+            molecule_data.append({
+                'smile': smile,
+                'formula': mol_formula,
+                'centrality': centrality_value,
+                'actual_connections': actual_connections,
+                'in_degree': in_degree,
+                'out_degree': out_degree,
+                'iteration': iteration,
+                'graph_name': graph_name
+            })
+            
+            print(f"  {mol_formula}: {actual_connections:.1f} total connections (in: {in_degree}, out: {out_degree}), centrality={centrality_value:.4f}")
+        
+        # Create the bar graph
+        fig, ax = plt.subplots(figsize=(12, 8))
+        
+        # Prepare data for plotting - use ranks instead of formulas
+        ranks = list(range(1, len(molecule_data) + 1))
+        connections = [d['actual_connections'] for d in molecule_data]
+        
+        # Create bar chart
+        bars = ax.bar(ranks, connections, color='steelblue', alpha=0.8, edgecolor='black', linewidth=1.5)
+        
+        # Customize the plot
+        ax.set_xlabel('Rank', fontsize=14, fontweight='bold')
+        ax.set_ylabel('Total Number of Connections', fontsize=14, fontweight='bold')
+        ax.set_title(f'Top {top_n} Molecules by Degree Centrality - {graph_name}\nTotal Number of Connections', 
+                     fontsize=16, fontweight='bold', pad=20)
+        
+        # Set x-axis labels (just numbers, no #)
+        ax.set_xticks(ranks)
+        ax.set_xticklabels(ranks, fontsize=12)
+        
+        # Add value labels on top of bars
+        for rank, bar, count in zip(ranks, bars, connections):
+            height = bar.get_height()
+            ax.text(bar.get_x() + bar.get_width()/2., height,
+                   f'{count:.1f}',
+                   ha='center', va='bottom', fontsize=11, fontweight='bold')
+        
+        # Add grid for better readability
+        ax.grid(axis='y', alpha=0.3, linestyle='--')
+        ax.set_axisbelow(True)
+        
+        # Adjust layout to prevent label cutoff
+        plt.tight_layout()
+        
+        # Save the figure
+        output_file = output_dir / f"degree_centrality_connections_{graph_name}.png"
+        plt.savefig(output_file, dpi=300, bbox_inches='tight')
+        print(f"Saved bar graph to {output_file}")
+        
+        # Also save as SVG for vector graphics
+        svg_file = output_dir / f"degree_centrality_connections_{graph_name}.svg"
+        plt.savefig(svg_file, format='svg', bbox_inches='tight')
+        print(f"Saved SVG version to {svg_file}")
+        
+        plt.close()
+        
+        # Save data to CSV
+        df = pd.DataFrame(molecule_data)
+        csv_file = output_dir / f"degree_centrality_connections_{graph_name}.csv"
+        df.to_csv(csv_file, index=False)
+        print(f"Saved connection data to {csv_file}")
+        
+        # Generate transparent molecule images
+        print(f"\nGenerating transparent molecule images...")
+        generate_transparent_molecule_images(molecule_data, output_dir, graph_name)
+        
+        return molecule_data
+        
+    except Exception as e:
+        print(f"Error creating degree centrality connections bar graph: {e}")
+        import traceback
+        traceback.print_exc()
+        return None
+
+def generate_transparent_molecule_images(molecule_data: List[Dict], output_dir: Path, graph_name: str):
+    """
+    Generate transparent SVG images for top central molecules.
+    
+    Args:
+        molecule_data (List[Dict]): List of molecule data dictionaries
+        output_dir (Path): Directory to save images
+        graph_name (str): Name of the graph for organizing images
+    """
+    try:
+        # Create subdirectory for transparent images
+        images_dir = output_dir / "transparent_molecules"
+        images_dir.mkdir(exist_ok=True)
+        
+        print(f"Saving transparent molecule images to {images_dir}")
+        
+        for i, mol_data in enumerate(molecule_data):
+            smile = mol_data['smile']
+            formula = mol_data['formula']
+            rank = i + 1
+            
+            try:
+                # Create RDKit molecule from SMILES
+                mol = Chem.MolFromSmiles(smile)
+                if mol is None:
+                    print(f"  ⚠️  Could not parse SMILES for rank {rank}: {smile[:50]}...")
+                    continue
+                
+                # Generate 2D coordinates
+                from rdkit.Chem import AllChem
+                AllChem.Compute2DCoords(mol)
+                
+                # Create SVG image (naturally transparent)
+                drawer = Draw.MolDraw2DSVG(800, 800)  # SVG format for transparency
+                drawer.DrawMolecule(mol)
+                drawer.FinishDrawing()
+                
+                # Get SVG data
+                svg_data = drawer.GetDrawingText()
+                
+                # Save as SVG file
+                filename = f"rank{rank}_{formula.replace('/', '_')}_{graph_name}.svg"
+                output_path = images_dir / filename
+                
+                with open(output_path, 'w') as f:
+                    f.write(svg_data)
+                
+                print(f"  ✓ Rank {rank}: {formula} saved to {filename}")
+                
+            except Exception as e:
+                print(f"  ✗ Error generating image for rank {rank} ({formula}): {e}")
+                continue
+        
+        print(f"\n✓ Transparent molecule images (SVG) saved to {images_dir}")
+        
+    except Exception as e:
+        print(f"Error generating transparent molecule images: {e}")
+        import traceback
+        traceback.print_exc()
+
+def create_combined_degree_centrality_comparison(graphs_data: Dict[str, List[Dict]], output_dir: Path, top_n: int = 5):
+    """
+    Create a combined bar graph comparing top degree centrality molecules across multiple extracted graphs.
+    
+    Args:
+        graphs_data (Dict[str, List[Dict]]): Dictionary mapping graph names to their molecule data
+        output_dir (Path): Directory to save the output
+        top_n (int): Number of top molecules to display per graph (default: 5)
+    """
+    print(f"\nCreating combined degree centrality comparison graph...")
+    
+    try:
+        if not graphs_data or len(graphs_data) == 0:
+            print("No graph data provided for comparison.")
+            return None
+        
+        # Prepare data for grouped bar chart
+        graph_names = list(graphs_data.keys())
+        num_graphs = len(graph_names)
+        
+        # Create figure with appropriate size
+        fig, ax = plt.subplots(figsize=(14, 8))
+        
+        # Set up bar positions
+        x_positions = range(top_n)
+        bar_width = 0.8 / num_graphs  # Distribute bars across available space
+        colors = plt.cm.Set2(range(num_graphs))  # Use colormap for distinct colors
+        
+        # Plot bars for each graph
+        all_data = []
+        for i, (graph_name, molecule_data) in enumerate(graphs_data.items()):
+            # Take top N molecules
+            top_molecules = molecule_data[:top_n]
+            
+            # Extract data
+            formulas = [d['formula'] for d in top_molecules]
+            connections = [d['actual_connections'] for d in top_molecules]
+            
+            # Calculate bar positions for this graph
+            positions = [x + (i - num_graphs/2 + 0.5) * bar_width for x in x_positions]
+            
+            # Create bars
+            bars = ax.bar(positions, connections, bar_width, 
+                         label=graph_name, color=colors[i], 
+                         alpha=0.8, edgecolor='black', linewidth=1)
+            
+            # Add value labels on bars
+            for bar, conn in zip(bars, connections):
+                height = bar.get_height()
+                ax.text(bar.get_x() + bar.get_width()/2., height,
+                       f'{conn:.0f}',
+                       ha='center', va='bottom', fontsize=9, fontweight='bold')
+            
+            # Store data for CSV
+            for j, mol_data in enumerate(top_molecules):
+                all_data.append({
+                    'graph': graph_name,
+                    'rank': j + 1,
+                    'formula': mol_data['formula'],
+                    'smile': mol_data['smile'],
+                    'centrality': mol_data['centrality'],
+                    'actual_connections': mol_data['actual_connections'],
+                    'in_degree': mol_data['in_degree'],
+                    'out_degree': mol_data['out_degree'],
+                    'iteration': mol_data['iteration']
+                })
+        
+        # Customize the plot
+        ax.set_xlabel('Rank', fontsize=14, fontweight='bold')
+        ax.set_ylabel('Total VOC Connections', fontsize=14, fontweight='bold')
+        ax.set_title(f'Top {top_n} Molecules by Degree Centrality - Comparison\nTotal VOC Connections Across Networks', 
+                     fontsize=16, fontweight='bold', pad=20)
+        
+        # Set x-axis labels (ranks without #)
+        ax.set_xticks(x_positions)
+        ax.set_xticklabels([i+1 for i in x_positions], fontsize=12)
+        
+        # Add legend
+        ax.legend(loc='upper right', fontsize=11, framealpha=0.9)
+        
+        # Add grid for better readability
+        ax.grid(axis='y', alpha=0.3, linestyle='--')
+        ax.set_axisbelow(True)
+        
+        # Adjust layout
+        plt.tight_layout()
+        
+        # Save the figure
+        output_file = output_dir / f"degree_centrality_comparison_top{top_n}.png"
+        plt.savefig(output_file, dpi=300, bbox_inches='tight')
+        print(f"Saved comparison graph to {output_file}")
+        
+        # Also save as SVG
+        svg_file = output_dir / f"degree_centrality_comparison_top{top_n}.svg"
+        plt.savefig(svg_file, format='svg', bbox_inches='tight')
+        print(f"Saved SVG version to {svg_file}")
+        
+        plt.close()
+        
+        # Save combined data to CSV
+        df = pd.DataFrame(all_data)
+        csv_file = output_dir / f"degree_centrality_comparison_top{top_n}.csv"
+        df.to_csv(csv_file, index=False)
+        print(f"Saved comparison data to {csv_file}")
+        
+        # Create detailed comparison table
+        print("\n=== Comparison Summary ===")
+        for graph_name in graph_names:
+            graph_mols = [d for d in all_data if d['graph'] == graph_name]
+            print(f"\n{graph_name}:")
+            for mol in graph_mols[:top_n]:
+                print(f"  #{mol['rank']}: {mol['formula']} - {mol['actual_connections']:.1f} connections")
+        
+        return output_file
+        
+    except Exception as e:
+        print(f"Error creating combined comparison graph: {e}")
+        import traceback
+        traceback.print_exc()
+        return None
 
 def analyze_common_central_elements(root_molecules, graphs_dir, timestamp):
     """

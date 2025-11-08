@@ -1,0 +1,7 @@
+parent_smiles,heavy_atom_index,product_smiles,branching_ratio
+CC(O)CCC=O,2.0,.CH2-CH(OH)-CH2-CH2-CHO,1.4
+CC(O)CCC=O,1.0,CH3-C[.](OH)-CH2-CH2-CHO,19.7
+CC(O)CCC=O,,CH3-CH[O.]-CH2-CH2-CHO,0.4
+CC(O)CCC=O,3.0,CH3-CH(OH)-CH[.]-CH2-CHO,11.8
+CC(O)CCC=O,4.0,CH3-CH(OH)-CH2-CH[.]-CHO,3.2
+CC(O)CCC=O,5.0,CH3-CH(OH)-CH2-CH2-CO.,63.5
