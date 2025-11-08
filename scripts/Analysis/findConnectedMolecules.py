@@ -1213,14 +1213,14 @@ def analyze_top_molecules(graph_file, output_base_dir, metrics=None, top_n=5, de
 
 # Example of direct function calls:
 
-baseDir="/Users/paras/Desktop/Atmospheric Project/Repository/Analysis/iso-n-pentane/Cl-graph/Results/combined_20251102_173946/"
+baseDir="/Users/paras/Desktop/Atmospheric Project/Repository/Analysis/iso-n-pentane/Cl-graph/Results/combined_20251104_184103/"
 output_dir = os.path.join(baseDir, "molecule_analysis/specific_molecule")
 # 1. Analyze a specific molecule by SMILES string
 find_connected_molecules(
     # graph_file="/Users/paras/Desktop/Atmospheric Project/Repository/Analysis/iso-n-pentane/Cl-graph/Results/n-Pentane_extracted_20251102_173946/reaction_network_n-Pentane_extracted.graphml",
-    graph_file="/Users/paras/Desktop/Atmospheric Project/Repository/Analysis/iso-n-pentane/Cl-graph/Results/combined_20251102_173946/reaction_network_combined.graphml",
-    target_smile="[H]C(=O)C(=O)C([H])([H])C([H])([H])[H]",
-    depth=2,
+    graph_file="/Users/paras/Desktop/Atmospheric Project/Repository/Analysis/iso-n-pentane/Cl-graph/Results/combined_20251104_184103/reaction_network_combined.graphml",
+    target_smile="[H]C([H])=O",
+    depth=1,
     output_dir=output_dir
 )
 

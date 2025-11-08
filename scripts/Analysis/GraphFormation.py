@@ -12,7 +12,7 @@ from math import inf
 from rdkit.Chem import Draw, rdDepictor, rdMolDescriptors
 from PIL import Image
 from io import BytesIO
-from GraphAnalysis import save_laplacian_matrix, save_centrality_visualizations, analyze_cross_metric_centrality
+from GraphAnalysis import save_laplacian_matrix, save_centrality_visualizations, analyze_cross_metric_centrality, create_degree_centrality_connections_bar_graph, create_combined_degree_centrality_comparison
 from ExportGraphasPickle import export_graph_to_iteration_pickles,test_exported_pickle_files
 
 
@@ -1233,8 +1233,14 @@ def extract_individual_graphs_from_combined(combined_graph, root_molecules, grap
         # Export to pickle files
         savedFiles = export_graph_to_iteration_pickles(individual_subgraph, graphs_dir, mol_name=mol_name)
         
-        # Save the extracted graph
-        save_extracted_graph(individual_subgraph, mol_name, graphs_dir, timestamp)
+        # Save the extracted graph and get molecule data for comparison
+        mol_dir, molecule_data = save_extracted_graph(individual_subgraph, mol_name, graphs_dir, timestamp)
+        
+        # Store the extracted graph and its data
+        extracted_graphs[mol_name] = {
+            'graph': individual_subgraph,
+            'molecule_data': molecule_data
+        }
         
         # Collect statistics
         num_nodes = len(individual_subgraph.nodes())
@@ -1255,8 +1261,6 @@ def extract_individual_graphs_from_combined(combined_graph, root_molecules, grap
             'pathways': num_edges,  # Each edge is a reaction pathway
             'iteration_distribution': iteration_counts
         })
-        
-        extracted_graphs[mol_name] = individual_subgraph
     
     # Print summary table
     print("\n" + "="*80)
@@ -1273,7 +1277,32 @@ def extract_individual_graphs_from_combined(combined_graph, root_molecules, grap
     print(f"Total graphs extracted: {len(extracted_graphs)}")
     print("="*80 + "\n")
     
-    return extracted_graphs
+    # Create combined comparison graph if we have multiple extracted graphs with data
+    if len(extracted_graphs) > 1:
+        # Prepare data for comparison (extract molecule_data from each graph)
+        comparison_data = {}
+        for mol_name, graph_info in extracted_graphs.items():
+            if isinstance(graph_info, dict) and 'molecule_data' in graph_info:
+                if graph_info['molecule_data'] is not None:
+                    comparison_data[mol_name] = graph_info['molecule_data']
+        
+        if len(comparison_data) > 0:
+            # Create comparison directory
+            comparison_dir = graphs_dir / f"comparison_{timestamp}"
+            comparison_dir.mkdir(exist_ok=True)
+            
+            print("\nCreating combined degree centrality comparison graph...")
+            create_combined_degree_centrality_comparison(comparison_data, comparison_dir, top_n=5)
+    
+    # Return just the graphs (for backward compatibility)
+    return_graphs = {}
+    for mol_name, graph_info in extracted_graphs.items():
+        if isinstance(graph_info, dict) and 'graph' in graph_info:
+            return_graphs[mol_name] = graph_info['graph']
+        else:
+            return_graphs[mol_name] = graph_info
+    
+    return return_graphs
 def get_all_reachable_nodes(graph, start_node, max_depth=None):
     """
     Find all nodes reachable from a starting node using BFS.
@@ -1355,7 +1384,11 @@ def save_extracted_graph(graph, mol_name, graphs_dir, timestamp):
     centrality_dir = save_centrality_visualizations(graph, mol_dir, f"{mol_name}_extracted")
     laplacian_matrix = save_laplacian_matrix(graph, mol_dir, f"{mol_name}_extracted")
     
-    return mol_dir
+    # Create degree centrality connections bar graph
+    print(f"\nGenerating degree centrality connections bar graph for {mol_name}...")
+    molecule_data = create_degree_centrality_connections_bar_graph(graph, mol_dir, f"{mol_name}_extracted", top_n=5)
+    
+    return mol_dir, molecule_data
 
 def recalculate_iterations_relative_to_roots(subgraph, root_nodes, mol_name, verbose=False):
     """

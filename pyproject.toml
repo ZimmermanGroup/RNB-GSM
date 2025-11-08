@@ -20,7 +20,11 @@ dependencies = [
     "graphviz",
     "pydot",
     "pandas",
-    #"xtb"
+    #"xtb",
+    "requests",
+    "beautifulsoup4",
+    "lxml", 
+    "html5lib"
     
 ]
 
