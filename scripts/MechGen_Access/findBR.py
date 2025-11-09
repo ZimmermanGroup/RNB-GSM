@@ -82,9 +82,13 @@ def convert_mechgen_smiles_to_rdkit(mechgen_smiles):
         smiles = re.sub(r'^H(?=C)', '', smiles)  # Remove H at the start if followed by C
         
         # Handle carbonyl groups (both aldehyde and ketone)
-        # Special case: COO=[C] (from CO-CO.) -> [C](=O)[C]=O
-        # This handles acyl radicals next to ketones
+        # Special cases for acyl radicals to prevent invalid structures:
+        # COO=[C] (from CO-CO.) -> [C](=O)[C]=O
         smiles = smiles.replace('COO=[C]', '[C](=O)[C]=O')
+        # CH2O=[C] (from CH2-CO.) -> C[C]=O
+        smiles = smiles.replace('CH2O=[C]', 'C[C]=O')
+        # CHO=[C] (from CH-CO.) -> [CH][C]=O
+        smiles = smiles.replace('CHO=[C]', '[CH][C]=O')
         
         # CHO -> C=O (aldehyde)
         smiles = re.sub(r'CHO(?=[($)]|$)', 'C=O', smiles)
