@@ -1,4 +1,4 @@
-#!/export/zimmerman/paraspb/Atmospheric/Atmospheric-Reactions/.conda/bin/python
+#!/home/paraspb/Atmospheric/Atmospheric-Reactions/.conda/bin/python
 #SBATCH -p zimIntel --job-name=paraspb
 #SBATCH -c8
 #SBATCH --time=1-00:00:00
