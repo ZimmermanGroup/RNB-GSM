@@ -89,6 +89,9 @@ def convert_mechgen_smiles_to_rdkit(mechgen_smiles):
         smiles = smiles.replace('CH2O=[C]', 'C[C]=O')
         # CHO=[C] (from CH-CO.) -> [CH][C]=O
         smiles = smiles.replace('CHO=[C]', '[CH][C]=O')
+        # CH(...)O=[C] (from branched structures) -> C(...)[C]=O
+        # This handles patterns like CH(CH3)O=[C] -> C(C)[C]=O
+        smiles = re.sub(r'CH(\([^)]+\))O=\[C\]', r'C\1[C]=O', smiles)
         
         # CHO -> C=O (aldehyde)
         smiles = re.sub(r'CHO(?=[($)]|$)', 'C=O', smiles)
