@@ -82,10 +82,14 @@ def convert_mechgen_smiles_to_rdkit(mechgen_smiles):
         smiles = re.sub(r'^H(?=C)', '', smiles)  # Remove H at the start if followed by C
         
         # Handle carbonyl groups (both aldehyde and ketone)
+        # Special case: COO=[C] (from CO-CO.) -> [C](=O)[C]=O
+        # This handles acyl radicals next to ketones
+        smiles = smiles.replace('COO=[C]', '[C](=O)[C]=O')
+        
         # CHO -> C=O (aldehyde)
         smiles = re.sub(r'CHO(?=[($)]|$)', 'C=O', smiles)
-        # CO -> C=O (ketone) - but only if not already [C]=O from radical
-        # Match CO that's not preceded by [ and not followed by =
+        # CO -> C(=O) (ketone) - but only if not already [C]=O from radical
+        # Match CO that's not preceded by [
         smiles = re.sub(r'(?<!\[)CO(?!=)', 'C(=O)', smiles)
         
         # Simplify explicit hydrogen notation for non-radical carbons
@@ -428,7 +432,7 @@ def process_directory_with_mechgen(base_path, username, password, csv_filename='
 
 # Main execution
 if __name__ == "__main__":
-    base_path = ''
+    base_path = '/Users/paras/Desktop/Atmospheric Project/Repository/Atmospheric-Reactions/scripts/MechGen_Access/'
     
     # MechGen credentials
     USERNAME = 'paraspb'
