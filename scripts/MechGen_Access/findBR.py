@@ -89,8 +89,11 @@ def convert_mechgen_smiles_to_rdkit(mechgen_smiles):
         smiles = smiles.replace('CH2O=[C]', 'C[C]=O')
         # CHO=[C] (from CH-CO.) -> [CH][C]=O
         smiles = smiles.replace('CHO=[C]', '[CH][C]=O')
-        # CH(...)O=[C] (from branched structures) -> C(...)[C]=O
-        # This handles patterns like CH(CH3)O=[C] -> C(C)[C]=O
+        # CH(...O=[C]...) (from branched acyl radicals) -> C(...[C]=O...)
+        # This handles patterns like CH(O=[C]) -> C([C]=O) or CH(CH3)O=[C] -> C(C)[C]=O
+        smiles = re.sub(r'CH(\([^)]*O=\[C\][^)]*\))', r'C\1', smiles)
+        smiles = smiles.replace('(O=[C])', '([C]=O)')  # Fix the interior
+        # Also handle CH(...)O=[C] where O=[C] is outside parentheses
         smiles = re.sub(r'CH(\([^)]+\))O=\[C\]', r'C\1[C]=O', smiles)
         
         # CHO -> C=O (aldehyde)
@@ -439,11 +442,8 @@ def process_directory_with_mechgen(base_path, username, password, csv_filename='
 
 # Main execution
 if __name__ == "__main__":
-<<<<<<< HEAD
-    base_path = '/home/paraspb/Atmospheric/Atmospheric-Reactions/codes/main/Pentane-test/Iteration-3/'
-=======
     base_path = '/Users/paras/Desktop/Atmospheric Project/Repository/Atmospheric-Reactions/scripts/MechGen_Access/'
->>>>>>> ea0d38cdd6a4bbd9d0cd30e48260b8b99b3e3973
+
     
     # MechGen credentials
     USERNAME = 'paraspb'
