@@ -61,21 +61,25 @@ def convert_mechgen_smiles_to_rdkit(mechgen_smiles):
         smiles = smiles.replace('CH[O.]', 'C[O]')
         smiles = re.sub(r'(?<!C)CHO\.', 'C[O]', smiles)  # CHO. but not after C (to avoid matching -CHO.)
         
-        # 3. CO. (formyl/acyl radical) -> [C]=O (acyl radical)
-        smiles = smiles.replace('CO.', '[C]=O')
+        # 3. Bracket notation: CO[.] -> O=[C] (formyl/acyl radical), CH[.] -> [CH], C[.] -> [C]
+        smiles = smiles.replace('CO[.]', 'O=[C]')
+        smiles = smiles.replace('CH[.]', '[CH]')
+        smiles = smiles.replace('C[.]', '[C]')
         
-        # 4. Trailing dot on carbon: CH2. -> [CH2], CH. -> [CH], C. -> [C]
+        # 4. CO. (formyl/acyl radical) -> O=[C]
+        smiles = smiles.replace('CO.', 'O=[C]')
+        
+        # 5. Trailing dot on carbon: CH2. -> [CH2], CH. -> [CH], C. -> [C]
         smiles = smiles.replace('CH2.', '[CH2]')
         smiles = smiles.replace('CH.', '[CH]')
         # C. should only match if not already handled by CO. above
         smiles = re.sub(r'(?<!O)C\.', '[C]', smiles)
         
-        # 4. Bracket notation: CH[.] -> [CH], C[.] -> [C]
-        smiles = smiles.replace('CH[.]', '[CH]')
-        smiles = smiles.replace('C[.]', '[C]')
-        
-        # 5. Remove any remaining standalone dots
+        # 6. Remove any remaining standalone dots
         smiles = smiles.replace('.', '')
+        
+        # Handle leading H in aldehyde notation: HCO -> CHO (RDKit doesn't use leading H)
+        smiles = re.sub(r'^H(?=C)', '', smiles)  # Remove H at the start if followed by C
         
         # Handle carbonyl groups (both aldehyde and ketone)
         # CHO -> C=O (aldehyde)
