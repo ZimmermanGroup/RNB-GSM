@@ -1,5 +1,0 @@
-parent_smiles,heavy_atom_index,product_smiles,branching_ratio
-CCCC(=O)C=O,6,.CH2-CH2-CH2-CO-CHO,1.1
-CCCC(=O)C=O,5,CH3-CH[.]-CH2-CO-CHO,18.8
-CCCC(=O)C=O,4,CH3-CH2-CH[.]-CO-CHO,6.5
-CCCC(=O)C=O,0,CH3-CH2-CH2-CO-CO.,73.6
