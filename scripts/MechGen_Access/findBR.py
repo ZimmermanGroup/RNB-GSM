@@ -442,9 +442,8 @@ def process_directory_with_mechgen(base_path, username, password, csv_filename='
 
 # Main execution
 if __name__ == "__main__":
-    base_path = '/Users/paras/Desktop/Atmospheric Project/Repository/Atmospheric-Reactions/scripts/MechGen_Access/'
 
-    
+    base_path = '/home/paraspb/Atmospheric/Alkane_Oxidation_Process/Automated_Data/isoPentane/Iteration-2/'
     # MechGen credentials
     USERNAME = 'paraspb'
     PASSWORD = '#HeisenBoruah07'
