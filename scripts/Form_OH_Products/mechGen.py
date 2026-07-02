@@ -408,8 +408,8 @@ def main():
     # WARNING: Don't hardcode credentials in production!
     # Use environment variables or config files instead
     client = MechGenClient(
-        username='paraspb',
-        password='#HeisenBoruah07'
+        username='',
+        password=''
     )
     
     # Step 2: Inspect the website structure (useful for debugging)
