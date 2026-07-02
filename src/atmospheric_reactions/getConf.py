@@ -49,12 +49,12 @@ def getConf(mol, multiplicity, indexToAttack, reactionType, distance, index2, mo
     file.close()
 
     # Use the specific conda environment path
-    conda_env_path = "home/paraspb/Atmospheric/Atmospheric-Reactions/.conda"
+    conda_env_path = "/home/paraspb/Atmospheric/Atmospheric-Reactions/.conda"
     crest_path = os.path.join(conda_env_path, "bin", "crest")
     
     # Check if crest exists in the specified path
-    if not os.path.exists(crest_path):
-        raise FileNotFoundError(f"crest executable not found at {crest_path}")
+    # if not os.path.exists(crest_path):
+    #     raise FileNotFoundError(f"crest executable not found at {crest_path}")
     
     print(f"Using crest from: {crest_path}")
     
@@ -208,7 +208,7 @@ def getConf4c(mol, multiplicity, attackIndex, cutOffDis=3.5):
         file.write(MolToXYZBlock(inConf))
 
     # Use the specific conda environment path
-    conda_env_path = "/export/zimmerman/paraspb/Atmospheric/Atmospheric-Reactions/.conda"
+    conda_env_path = "/home/paraspb/Atmospheric/Atmospheric-Reactions/.conda"
     crest_path = os.path.join(conda_env_path, "bin", "crest")
     
     # Check if crest exists in the specified path
@@ -218,16 +218,17 @@ def getConf4c(mol, multiplicity, attackIndex, cutOffDis=3.5):
     print(f"Using crest from: {crest_path}")
 
     command = [crest_path, "optStruc.xyz", "--gfn2", "-T", "8", "-ewin", "5"]
-    result = subprocess.run(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    # result = subprocess.run(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
 
-    if result.returncode == 0:
-        print("CREST ran successfully!")
-    else:
-        print("CREST encountered an error.")
-        print(result.stderr.decode())
+    # if result.returncode == 0:
+    #     print("CREST ran successfully!")
+    # else:
+    #     print("CREST encountered an error.")
+    #     print(result.stderr.decode())
 
     dir = Path.cwd()
-    file = os.path.join(dir, "crest_conformers.xyz")
+    # file = os.path.join(dir, "crest_conformers.xyz")
+    file = os.path.join(dir, "optStruc.xyz")
     
     # Read energies file if available
     energies = []

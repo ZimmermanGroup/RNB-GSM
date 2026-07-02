@@ -1,0 +1,46 @@
+$rem
+METHOD       HF
+
+basis cc-pVTZ
+
+unrestricted true 
+INTERNAL_STABILITY true
+INTERNAL_STABILITY_ITER 8
+
+jobtype sp
+
+scf_max_cycles 500 
+scf_convergence 8
+scf_algorithm ADIIS
+
+$end
+
+$molecule
+ READ molecule.xyz
+$end
+
+
+@@@@
+
+$rem
+METHOD    CCSD(T)
+MEM_TOTAL 170000
+MEM_STATIC 2000
+CC_MEMORY 140000
+SCF_GUESS read
+
+basis cc-pVTZ
+AUX_BASIS RIMP2-cc-pVTZ
+
+unrestricted true 
+
+jobtype sp
+
+N_FROZEN_CORE FC
+
+$end
+
+$molecule
+read
+$end
+
