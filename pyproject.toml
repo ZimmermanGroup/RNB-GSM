@@ -24,7 +24,9 @@ dependencies = [
     "requests",
     "beautifulsoup4",
     "lxml", 
-    "html5lib"
+    "html5lib",
+    "epam.indigo",
+    "chemdraw"
     
 ]
 

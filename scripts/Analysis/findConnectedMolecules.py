@@ -22,17 +22,129 @@ from rnets.plotter.utils import GraphCfg, EdgeCfg, NodeCfg
 import subprocess
 import graphviz
 
-def generate_molecule_image(smile: str, output_path: Path, img_size=(200, 200)) -> str:
+# Import standardized molecule renderer
+from molecule_renderer import generate_molecule_image as _generate_std_molecule_image
+
+def _svg_to_png(svg_path: Path, png_path: Path, width: int = 250, height: int = 250) -> bool:
     """
-    Generate a 2D structure image for a molecule from its SMILES string.
+    Convert SVG file to PNG using cairosvg or inkscape.
+    
+    Args:
+        svg_path: Path to input SVG file
+        png_path: Path to output PNG file
+        width: Width of output PNG
+        height: Height of output PNG
+        
+    Returns:
+        bool: True if conversion successful, False otherwise
+    """
+    try:
+        # Try cairosvg first (faster)
+        import cairosvg
+        cairosvg.svg2png(
+            url=str(svg_path),
+            write_to=str(png_path),
+            output_width=width,
+            output_height=height
+        )
+        return True
+    except ImportError:
+        # Fallback to inkscape if available
+        try:
+            subprocess.run([
+                'inkscape',
+                '--export-type=png',
+                f'--export-width={width}',
+                f'--export-height={height}',
+                '--export-filename=' + str(png_path),
+                str(svg_path)
+            ], check=True, capture_output=True)
+            return True
+        except (subprocess.CalledProcessError, FileNotFoundError):
+            # Last resort: use RDKit to generate PNG directly
+            try:
+                mol = Chem.MolFromSmiles(Chem.MolToSmiles(Chem.MolFromSmiles('')))
+                return False
+            except:
+                return False
+
+def generate_molecule_image(smile: str, output_path: Path, img_size=(200, 200), use_indigo=True, transparent=False, format='svg') -> str:
+    """
+    Generate a publication-quality 2D structure image for a molecule from its SMILES string.
+    
+    This function now uses the standardized molecule_renderer module for consistent rendering,
+    with optional PNG conversion for GraphViz compatibility.
     
     Args:
         smile: SMILES string of the molecule
         output_path: Path to save the image
-        img_size: Tuple of (width, height) for the image
+        img_size: Tuple of (width, height) - used for PNG conversion
+        use_indigo: DEPRECATED - kept for backward compatibility
+        transparent: If True, use transparent background; if False, use white background
+        format: 'svg' or 'png' - output format (PNG for GraphViz compatibility)
         
     Returns:
         str: Path to the generated image file
+    """
+    try:
+        # Use the standardized renderer which creates both transparent and white SVGs
+        result = _generate_std_molecule_image(smile, output_path)
+        
+        if result is None:
+            # Fallback to RDKit direct rendering
+            return _fallback_rdkit_render(smile, output_path, img_size, transparent, format)
+        
+        transparent_svg_path, white_svg_path = result
+        
+        # Select the appropriate SVG based on transparency preference
+        source_svg = transparent_svg_path if transparent else white_svg_path
+        
+        # If PNG format is requested (for GraphViz), convert SVG to PNG
+        if format == 'png':
+            png_path = Path(str(output_path).replace('.svg', '.png'))
+            if _svg_to_png(Path(source_svg), png_path, width=img_size[0], height=img_size[1]):
+                # Clean up SVG files
+                try:
+                    if os.path.exists(transparent_svg_path):
+                        os.unlink(transparent_svg_path)
+                    if os.path.exists(white_svg_path):
+                        os.unlink(white_svg_path)
+                except:
+                    pass
+                return str(png_path)
+            else:
+                # SVG-to-PNG conversion failed, fallback to RDKit PNG
+                return _fallback_rdkit_render(smile, output_path, img_size, transparent, format)
+        else:
+            # Return SVG path
+            if str(output_path).endswith('.svg'):
+                final_path = output_path
+            else:
+                final_path = Path(str(output_path).replace('.png', '.svg'))
+            
+            # Copy the appropriate SVG to final path
+            if source_svg != str(final_path):
+                import shutil
+                shutil.copy(source_svg, final_path)
+                # Clean up the original files
+                try:
+                    if os.path.exists(transparent_svg_path):
+                        os.unlink(transparent_svg_path)
+                    if os.path.exists(white_svg_path):
+                        os.unlink(white_svg_path)
+                except:
+                    pass
+            
+            return str(final_path)
+            
+    except Exception as e:
+        print(f"  ⚠️  Error generating molecule image: {e}")
+        return _fallback_rdkit_render(smile, output_path, img_size, transparent, format)
+
+
+def _fallback_rdkit_render(smile: str, output_path: Path, img_size=(200, 200), transparent=False, format='svg') -> str:
+    """
+    Fallback rendering using RDKit directly when standardized renderer fails.
     """
     try:
         mol = Chem.MolFromSmiles(smile)
@@ -42,15 +154,252 @@ def generate_molecule_image(smile: str, output_path: Path, img_size=(200, 200)) 
         # Generate 2D coordinates
         AllChem.Compute2DCoords(mol)
         
-        # Create the image
-        img = Draw.MolToImage(mol, size=img_size)
-        
-        # Save the image
-        img.save(str(output_path))
-        return str(output_path)
+        if format == 'png':
+            # Generate PNG directly
+            img = Draw.MolToImage(mol, size=img_size)
+            png_path = Path(str(output_path).replace('.svg', '.png'))
+            img.save(str(png_path))
+            return str(png_path)
+        else:
+            # Generate SVG
+            drawer = Draw.MolDraw2DSVG(img_size[0], img_size[1])
+            drawer.DrawMolecule(mol)
+            drawer.FinishDrawing()
+            svg = drawer.GetDrawingText()
+            
+            svg_path = Path(str(output_path).replace('.png', '.svg'))
+            with open(svg_path, 'w') as f:
+                f.write(svg)
+            return str(svg_path)
     except Exception as e:
-        print(f"Error generating image for {smile[:30]}: {e}")
+        print(f"  ⚠️  Fallback rendering also failed: {e}")
         return None
+
+
+def OLD_generate_molecule_image(smile: str, output_path: Path, img_size=(200, 200), use_indigo=True, transparent=False) -> str:
+    """
+    OLD VERSION - DEPRECATED
+    Generate a publication-quality 2D structure image for a molecule from its SMILES string.
+    
+    This function now uses the standardized molecule_renderer module for consistent rendering.
+    Note: img_size parameter is ignored as the standardized renderer uses 800x800.
+    
+    Args:
+        smile: SMILES string of the molecule
+        output_path: Path to save the image
+        img_size: Tuple of (width, height) - DEPRECATED, kept for backward compatibility
+        use_indigo: DEPRECATED - kept for backward compatibility
+        transparent: If True, use transparent SVG; if False, use white background SVG
+        
+    Returns:
+        str: Path to the generated image file
+    """
+    try:
+        # Use the standardized renderer which creates both transparent and white SVGs
+        result = _generate_std_molecule_image(smile, output_path)
+        
+        if result is None:
+            return None
+        
+        transparent_path, white_path = result
+        
+        # Return the appropriate path based on transparency preference
+        if transparent:
+            # Rename transparent file to match expected output_path
+            if str(output_path).endswith('.svg'):
+                final_path = output_path
+            else:
+                final_path = Path(str(output_path).replace('.png', '.svg'))
+            
+            # If the transparent path is different from output_path, copy it
+            if transparent_path != str(final_path):
+                import shutil
+                shutil.copy(transparent_path, final_path)
+                # Clean up the original files if they're different
+                try:
+                    if os.path.exists(transparent_path):
+                        os.unlink(transparent_path)
+                    if os.path.exists(white_path):
+                        os.unlink(white_path)
+                except:
+                    pass
+            
+            return str(final_path)
+        else:
+            # Use white background version
+            if str(output_path).endswith('.svg'):
+                final_path = output_path
+            else:
+                final_path = Path(str(output_path).replace('.png', '.svg'))
+            
+            # If the white path is different from output_path, copy it
+            if white_path != str(final_path):
+                import shutil
+                shutil.copy(white_path, final_path)
+                # Clean up the original files if they're different
+                try:
+                    if os.path.exists(transparent_path):
+                        os.unlink(transparent_path)
+                    if os.path.exists(white_path):
+                        os.unlink(white_path)
+                except:
+                    pass
+            
+            return str(final_path)
+            
+    except Exception as e:
+        print(f"  ⚠️  Error generating molecule image: {e}")
+        # Fallback to RDKit rendering
+        try:
+            mol = Chem.MolFromSmiles(smile)
+            if mol is None:
+                return None
+            
+            # Generate 2D coordinates
+            AllChem.Compute2DCoords(mol)
+            
+            # Create the image
+            img = Draw.MolToImage(mol, size=img_size)
+            
+            # Save the image
+            img.save(output_path)
+            return str(output_path)
+        except Exception as fallback_error:
+            print(f"  ⚠️  Fallback RDKit rendering also failed: {fallback_error}")
+            return None
+
+
+def export_transparent_molecule_svgs(smile_to_node_id: Dict, G: nx.DiGraph, 
+                                      output_path: Path, prefix: str = ""):
+    """
+    Export individual molecule images as transparent SVG files with iteration labels using standardized renderer.
+    Separates predecessors, target, and successors into different folders.
+    
+    Args:
+        smile_to_node_id: Dictionary mapping SMILES to node IDs
+        G: NetworkX graph containing molecule data
+        output_path: Base output directory
+        prefix: Prefix for the output folder (e.g., "Cl_" or "OH_")
+    """
+    import re
+    
+    # Create main directory for transparent SVG molecules
+    svg_main_dir = output_path / "transparent_molecule_svgs"
+    svg_main_dir.mkdir(exist_ok=True)
+    
+    # Create subdirectories for predecessors, target, and successors
+    pred_dir = svg_main_dir / "predecessors"
+    target_dir = svg_main_dir / "target"
+    succ_dir = svg_main_dir / "successors"
+    pred_dir.mkdir(exist_ok=True)
+    target_dir.mkdir(exist_ok=True)
+    succ_dir.mkdir(exist_ok=True)
+    
+    print(f"\nExporting transparent molecule SVGs to {svg_main_dir}...")
+    
+    exported_count = {'predecessors': 0, 'target': 0, 'successors': 0}
+    
+    for smile, node_id in smile_to_node_id.items():
+        try:
+            # Get molecule data from graph
+            if smile not in G.nodes:
+                continue
+                
+            attrs = G.nodes[smile]
+            formula = attrs.get('formula', 'Unknown')
+            iteration = attrs.get('iteration', 'Unknown')
+            
+            # Determine which directory to use based on node_id prefix
+            if node_id.startswith('pred_'):
+                svg_dir = pred_dir
+                category = 'predecessors'
+            elif node_id.startswith('target_'):
+                svg_dir = target_dir
+                category = 'target'
+            elif node_id.startswith('succ_'):
+                svg_dir = succ_dir
+                category = 'successors'
+            else:
+                svg_dir = svg_main_dir  # fallback
+                category = 'other'
+            
+            # Create safe filename
+            safe_formula = re.sub(r'[^\w\-]', '_', formula)
+            svg_filename = f"{node_id}_{safe_formula}_Iter{iteration}.svg"
+            svg_path = svg_dir / svg_filename
+            
+            # Use standardized renderer to generate molecule images
+            result = _generate_std_molecule_image(smile, svg_path)
+            
+            if result:
+                transparent_path, white_path = result
+                # We want to keep the transparent version with our custom filename
+                # The standardized renderer creates files with _transparent and _white suffixes
+                # We need to rename the transparent one to match our naming convention
+                import shutil
+                expected_transparent = svg_path.parent / f"{svg_path.stem}_transparent.svg"
+                if expected_transparent.exists() and expected_transparent != svg_path:
+                    shutil.move(expected_transparent, svg_path)
+                    # Clean up the white background version
+                    expected_white = svg_path.parent / f"{svg_path.stem}_white.svg"
+                    if expected_white.exists():
+                        os.unlink(expected_white)
+                
+                if category in exported_count:
+                    exported_count[category] += 1
+            else:
+                print(f"  Warning: Could not export {formula}")
+            
+        except Exception as e:
+            print(f"  Warning: Could not export {formula}: {str(e)}")
+            continue
+    
+    print(f"Successfully exported transparent molecule SVGs:")
+    print(f"  Predecessors: {exported_count['predecessors']}")
+    print(f"  Target: {exported_count['target']}")
+    print(f"  Successors: {exported_count['successors']}")
+    return svg_main_dir
+
+
+def create_edge_legend(output_path: Path, suffix: str = ""):
+
+    """
+    Create a matplotlib-based legend for edge color coding.
+    
+    Args:
+        output_path: Directory to save the legend image
+        suffix: Suffix for the filename (e.g., "_with_images" or "_text_only")
+    """
+    import matplotlib
+    matplotlib.use('Agg')  # Use non-interactive backend to avoid macOS GUI issues
+    import matplotlib.pyplot as plt
+    import matplotlib.patches as mpatches
+    
+    # Create figure with just the legend
+    fig, ax = plt.subplots(figsize=(5, 2.5))
+    ax.axis('off')
+    
+    # Define color patches for the legend (only 0-20 range)
+    green_patch = mpatches.Patch(color='#4caf50', label='0-10 kcal/mol (Low barrier)')
+    orange_patch = mpatches.Patch(color='#ff9800', label='10-15 kcal/mol (Medium barrier)')
+    red_patch = mpatches.Patch(color='#f44336', label='15-20 kcal/mol (High barrier)')
+    
+    # Create legend
+    legend = ax.legend(handles=[green_patch, orange_patch, red_patch],
+                      loc='center',
+                      fontsize=14,
+                      title='Activation Energy (Ea)',
+                      title_fontsize=16,
+                      frameon=True,
+                      fancybox=True,
+                      shadow=True)
+    
+    # Save the legend
+    legend_file = output_path / f"edge_color_legend{suffix}.png"
+    plt.savefig(str(legend_file), bbox_inches='tight', dpi=200, facecolor='white')
+    plt.close()
+    
+    print(f"Saved edge color legend to {legend_file}")
 
 def create_hierarchical_graph(G: nx.DiGraph, target_node: str, result: Dict, 
                               output_path: Path, depth: int = 1, use_images: bool = True):
@@ -66,6 +415,24 @@ def create_hierarchical_graph(G: nx.DiGraph, target_node: str, result: Dict,
         depth: Connection depth
         use_images: If True, use molecular structure images; if False, use text-only labels
     """
+    # Initialize Indigo renderer if using images
+    if use_images:
+        try:
+            from indigo import Indigo
+            from indigo.renderer import IndigoRenderer
+            indigo = Indigo()
+            renderer = IndigoRenderer(indigo)
+            indigo.setOption('render-output-format', 'png')
+            indigo.setOption('render-background-color', '1.0, 1.0, 1.0')
+            indigo.setOption('render-image-size', 200, 200)
+            indigo.setOption('render-margins', 10, 10)
+            indigo.setOption('render-stereo-style', 'none')
+            indigo.setOption('render-label-mode', 'hetero')
+            indigo.setOption('render-coloring', True)
+        except ImportError:
+            print("Warning: Indigo not available, falling back to text-only mode")
+            use_images = False
+    
     # Create directory for molecule images (only if using images)
     img_dir = output_path / "molecule_images"
     if use_images:
@@ -76,15 +443,15 @@ def create_hierarchical_graph(G: nx.DiGraph, target_node: str, result: Dict,
     dot = graphviz.Digraph(comment=f'Hierarchical Reaction Network ({graph_type})')
     dot.attr(rankdir='TB')  # Top to Bottom layout
     
-    # Graph attributes for better edge spacing and label positioning
+    # Graph attributes
     dot.attr('graph', 
              splines='ortho',           # Orthogonal edges
-             ranksep='1.2',             # Increased vertical spacing between ranks
-             nodesep='0.8',             # Increased horizontal spacing between nodes
-             fontsize='20',
+             ranksep='1.2',             # Vertical spacing between ranks
+             nodesep='0.8',             # Horizontal spacing between nodes
+             fontsize='20',             # Font size
              concentrate='false',       # Don't merge edges (keep all pathways visible)
-             sep='+0.2',                # Additional separation for overlapping nodes
-             esep='+0.1')               # Additional separation for edge splines
+             sep='+0.2',                # Separation for overlapping nodes
+             esep='+0.1')               # Separation for edge splines
     
     # Edge attributes for better label positioning
     dot.attr('edge',
@@ -93,7 +460,7 @@ def create_hierarchical_graph(G: nx.DiGraph, target_node: str, result: Dict,
              decorate='true')           # Attach label close to edge with connecting lines
     
     if use_images:
-        dot.attr('node', shape='none', fontsize='14')  # Changed to 'none' for HTML labels
+        dot.attr('node', shape='none', fontsize='14')
     else:
         dot.attr('node', shape='box', style='rounded,filled', fontsize='14')
     
@@ -111,6 +478,45 @@ def create_hierarchical_graph(G: nx.DiGraph, target_node: str, result: Dict,
             return colors[min(iter_int, len(colors)-1)]
         except:
             return '#f5f5f5'
+    
+    # Color scheme for edges based on Ea (activation energy) values
+    def get_edge_color(ea_value):
+        """
+        Return edge color based on Ea (activation energy) value.
+        
+        Color coding:
+        - 0-10 kcal/mol: Green (#4caf50) - Low barrier, favorable
+        - 10-15 kcal/mol: Orange (#ff9800) - Medium barrier
+        - 15-20 kcal/mol: Red (#f44336) - High barrier
+        - >20 or Unknown: Gray (#9e9e9e) - Very high or unknown
+        
+        Args:
+            ea_value: Ea value (can be float, string, or 'Unknown'/'N/A')
+            
+        Returns:
+            str: Hex color code for the edge
+        """
+        try:
+            # Convert to float if it's a string number
+            if isinstance(ea_value, str):
+                if ea_value in ('Unknown', 'N/A', ''):
+                    return '#9e9e9e'  # Gray for unknown
+                ea_float = float(ea_value)
+            else:
+                ea_float = float(ea_value)
+            
+            # Color coding based on Ea ranges
+            if ea_float < 10.0:
+                return '#4caf50'  # Green (0-10)
+            elif ea_float < 15.0:
+                return '#ff9800'  # Orange (10-15)
+            elif ea_float < 20.0:
+                return '#f44336'  # Red (15-20)
+            else:
+                return '#9e9e9e'  # Gray (>20)
+                
+        except (ValueError, TypeError):
+            return '#9e9e9e'  # Gray for any conversion errors
     
     # Organize predecessors - first group by SMILES to find molecules at multiple iterations
     all_predecessors = []
@@ -170,6 +576,9 @@ def create_hierarchical_graph(G: nx.DiGraph, target_node: str, result: Dict,
         # Flatten all depth levels into one list
         for depth_level, succs in result["connections"]["successors_by_depth"].items():
             all_successors.extend(succs)
+    
+    # Debug: Print number of successors found
+    print(f"\n[Debug] Found {len(all_successors)} total successors from result")
     
     # Group by SMILES to find all iterations for each molecule
     succ_smile_to_iterations = {}
@@ -258,25 +667,36 @@ def create_hierarchical_graph(G: nx.DiGraph, target_node: str, result: Dict,
                         smile_to_node_id[smile] = node_id
                         
                         if use_images:
-                            # Generate molecule image
+                            # Generate molecule image using Indigo
                             img_filename = f"pred_{node_counter}.png"
                             img_path = img_dir / img_filename
-                            generate_molecule_image(smile, img_path, img_size=(150, 150))
                             
-                            # Create HTML label with image and text
-                            html_label = f'''<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" BGCOLOR="{get_node_color(min_iter)}">
-                            <TR><TD><IMG SRC="{img_path}"/></TD></TR>
-                            <TR><TD><FONT POINT-SIZE="14">{pred['formula']}</FONT></TD></TR>
-                            <TR><TD><FONT POINT-SIZE="12">Iter: {iter_label}</FONT></TD></TR>
+                            # Generate image with Indigo
+                            try:
+                                mol0=Chem.MolFromSmiles(smile)
+                                smile = Chem.MolToSmiles(mol0,canonical=True)
+                                mol = indigo.loadMolecule(smile)
+                                mol.layout()
+                                renderer.renderToFile(mol, str(img_path))
+                                actual_img_path = img_path
+                            except Exception as e:
+                                print(f"    Warning: Failed to generate image for {pred['formula']}: {e}")
+                                actual_img_path = img_path  # Use the original path (may not exist)
+                            
+                            # Create HTML label with image and text - INCREASED font sizes
+                            html_label = f'''<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" BGCOLOR="#f0f0f0">
+                            <TR><TD><IMG SRC="{actual_img_path}"/></TD></TR>
+                            <TR><TD><FONT POINT-SIZE="20"><B>{pred['formula']}</B></FONT></TD></TR>
+                            <TR><TD><FONT POINT-SIZE="18"><B>Iter: {iter_label}</B></FONT></TD></TR>
                             </TABLE>>'''
                             
                             print(f"    Creating node {node_id} with image: {img_filename}")
                             s.node(node_id, label=html_label)
                         else:
-                            # Text-only label
+                            # Text-only label (bold formula, light gray background)
                             label = f"{pred['formula']}\\nIter: {iter_label}"
                             print(f"    Creating node {node_id} with label: {label}")
-                            s.node(node_id, label=label, fillcolor=get_node_color(min_iter))
+                            s.node(node_id, label=label, fillcolor='#f0f0f0')
                         
                         # Debug output to verify multiple iterations are detected
                         if len(sorted_iters) > 1:
@@ -308,32 +728,48 @@ def create_hierarchical_graph(G: nx.DiGraph, target_node: str, result: Dict,
         # Debug: Print what values we're using for this edge
         print(f"    [Graph] Creating edge: {pred['formula']} (Iter {pred.get('iteration')}) -> {edge_target}, Ea={pred.get('Ea')}, ΔE={pred.get('deltaE')}")
         
-        # Edge label shows reaction properties (Ea and deltaE)
-        edge_label = ""
-        if pred.get('Ea') and pred['Ea'] != 'Unknown' and pred['Ea'] != 'N/A':
-            edge_label += f"Ea: {pred['Ea']}"
-        if pred.get('deltaE') and pred['deltaE'] != 'Unknown' and pred['deltaE'] != 'N/A':
-            if edge_label:
-                edge_label += "\\n"
-            edge_label += f"ΔE: {pred['deltaE']}"
+        # Get edge color based on Ea value
+        edge_color = get_edge_color(pred.get('Ea'))
         
-        dot.edge(node_id, edge_target, label=edge_label if edge_label else '', color='#1976d2', fontsize='12')
+        # Format Ea value for label
+        ea_value = pred.get('Ea')
+        if ea_value is not None:
+            try:
+                edge_label = f"{float(ea_value):.2f}"
+            except (ValueError, TypeError):
+                edge_label = str(ea_value)
+        else:
+            edge_label = ''
+        
+        # Create edge with Ea label and color coding
+        dot.edge(node_id, edge_target, label=edge_label, color=edge_color, penwidth='3.0', fontsize='12', fontcolor='black')
     
     # Add target node at center
     if use_images:
         target_img_path = img_dir / "target.png"
-        generate_molecule_image(target_node, target_img_path, img_size=(200, 200))
+        
+        # Generate target molecule image using Indigo
+        try:
+            # target_node is already a SMILES string
+            mol0 = Chem.MolFromSmiles(target_node)
+            canonical_smiles = Chem.MolToSmiles(mol0, canonical=True)
+            target_mol = indigo.loadMolecule(canonical_smiles)
+            target_mol.layout()
+            renderer.renderToFile(target_mol, str(target_img_path))
+            actual_target_img_path = target_img_path
+        except Exception as e:
+            print(f"    Warning: Failed to generate target image: {e}")
+            actual_target_img_path = target_img_path  # Use the original path (may not exist)
         
         target_html_label = f'''<<TABLE BORDER="2" CELLBORDER="0" CELLSPACING="0" BGCOLOR="#fff9c4" COLOR="#f57c00">
-        <TR><TD><IMG SRC="{target_img_path}"/></TD></TR>
+        <TR><TD><IMG SRC="{actual_target_img_path}"/></TD></TR>
         <TR><TD><FONT POINT-SIZE="16"><B>{target_formula}</B></FONT></TD></TR>
-        <TR><TD><FONT COLOR="#f57c00" POINT-SIZE="14"><B>(TARGET)</B></FONT></TD></TR>
-        <TR><TD><FONT POINT-SIZE="12">Iter: {target_iteration}</FONT></TD></TR>
+        <TR><TD><FONT POINT-SIZE="12"><B>Iter: {target_iteration}</B></FONT></TD></TR>
         </TABLE>>'''
         
         dot.node('target', label=target_html_label)
     else:
-        target_label = f"{target_formula}\\n(TARGET)\\nIter: {target_iteration}"
+        target_label = f"{target_formula}\\nIter: {target_iteration}"
         dot.node('target', label=target_label, fillcolor='#fff9c4', 
                  style='rounded,filled,bold', penwidth='3', color='#f57c00')
     
@@ -386,36 +822,53 @@ def create_hierarchical_graph(G: nx.DiGraph, target_node: str, result: Dict,
                         succ_smile_to_node_id[smile] = node_id
                         
                         if use_images:
-                            # Generate molecule image
+                            # Generate molecule image using Indigo
                             img_filename = f"succ_{succ_counter}.png"
                             img_path = img_dir / img_filename
-                            generate_molecule_image(smile, img_path, img_size=(150, 150))
                             
-                            # Create HTML label with image and text
-                            html_label = f'''<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" BGCOLOR="{get_node_color(min_iter)}">
-                            <TR><TD><IMG SRC="{img_path}"/></TD></TR>
-                            <TR><TD><FONT POINT-SIZE="14">{succ['formula']}</FONT></TD></TR>
-                            <TR><TD><FONT POINT-SIZE="12">Iter: {iter_label}</FONT></TD></TR>
+                            # Generate image with Indigo
+                            try:
+                                mol0=Chem.MolFromSmiles(smile)
+                                smile = Chem.MolToSmiles(mol0,canonical=True)
+                                mol = indigo.loadMolecule(smile)
+                                mol.layout()
+                                renderer.renderToFile(mol, str(img_path))
+                                actual_img_path = img_path
+                            except Exception as e:
+                                print(f"    Warning: Failed to generate image for {succ['formula']}: {e}")
+                                actual_img_path = img_path  # Use the original path (may not exist)
+                            
+                            # Create HTML label with image and text (light gray background, bold formula and iter)
+                            html_label = f'''<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" BGCOLOR="#f0f0f0">
+                            <TR><TD><IMG SRC="{actual_img_path}"/></TD></TR>
+                            <TR><TD><FONT POINT-SIZE="14"><B>{succ['formula']}</B></FONT></TD></TR>
+                            <TR><TD><FONT POINT-SIZE="12"><B>Iter: {iter_label}</B></FONT></TD></TR>
                             </TABLE>>'''
                             
                             print(f"    Creating node {node_id} with image: {img_filename}")
                             s.node(node_id, label=html_label)
                         else:
-                            # Text-only label
+                            # Text-only label (bold formula, light gray background)
                             label = f"{succ['formula']}\\nIter: {iter_label}"
                             print(f"    Creating node {node_id} with label: {label}")
-                            s.node(node_id, label=label, fillcolor=get_node_color(min_iter))
+                            s.node(node_id, label=label, fillcolor='#f0f0f0')
                         
                         # Debug output to verify multiple iterations are detected
                         if len(sorted_iters) > 1:
                             print(f"  [Multi-Iteration] {succ['formula']} appears at iterations: {iter_label}")
-            
-            # Store ALL succ entries for edge creation (multiple edges per node)
-            for succ in successors_by_iter[iter_level]:
-                if succ['smile'] in succ_smile_to_node_id:
-                    succ_data.append((succ_smile_to_node_id[succ['smile']], succ))
+    
+    # After all nodes are created, collect successor data for edge creation
+    # Store ALL succ entries for edge creation (multiple edges per node)
+    print(f"\n[Debug] Collecting successor edge data from {len(successors_by_iter)} iteration levels")
+    for iter_level in successors_by_iter:
+        for succ in successors_by_iter[iter_level]:
+            if succ['smile'] in succ_smile_to_node_id:
+                succ_data.append((succ_smile_to_node_id[succ['smile']], succ))
+    
+    print(f"[Debug] Collected {len(succ_data)} successor edges to create")
     
     # SECOND PASS: Create edges now that all nodes are in succ_smile_to_node_id
+    successor_edges_created = 0
     for node_id, succ in succ_data:
         # Determine edge source based on "connected_to" field (for depth > 1)
         if 'connected_to' in succ and succ['connected_to'] != target_node:
@@ -433,20 +886,32 @@ def create_hierarchical_graph(G: nx.DiGraph, target_node: str, result: Dict,
             # Direct successor of target
             edge_source = 'target'
         
-        # Edge label shows reaction properties (Ea and deltaE)
-        edge_label = ""
-        if succ.get('Ea') and succ['Ea'] != 'Unknown' and succ['Ea'] != 'N/A':
-            edge_label += f"Ea: {succ['Ea']}"
-        if succ.get('deltaE') and succ['deltaE'] != 'Unknown' and succ['deltaE'] != 'N/A':
-            if edge_label:
-                edge_label += "\\n"
-            edge_label += f"ΔE: {succ['deltaE']}"
+        # Get edge color based on Ea value
+        edge_color = get_edge_color(succ.get('Ea'))
         
-        dot.edge(edge_source, node_id, label=edge_label if edge_label else '', color='#43a047', fontsize='12')
+        # Format Ea value for label
+        ea_value = succ.get('Ea')
+        if ea_value is not None:
+            try:
+                edge_label = f"{float(ea_value):.2f}"
+            except (ValueError, TypeError):
+                edge_label = str(ea_value)
+        else:
+            edge_label = ''
+        
+        # Create edge with Ea label and color coding
+        dot.edge(edge_source, node_id, label=edge_label, color=edge_color, penwidth='3.0', fontsize='12', fontcolor='black')
+        successor_edges_created += 1
+        print(f"    [Graph] Creating successor edge: {edge_source} -> {succ['formula']} (Node: {node_id}), Ea={ea_value}")
+    
+    print(f"\n[Debug] Created {successor_edges_created} successor edges in total")
     
     # Save the graph
     suffix = "_with_images" if use_images else "_text_only"
     output_file = output_path / f"hierarchical_graph{suffix}"
+    
+    # Create a separate edge color legend
+    create_edge_legend(output_path, suffix)
     
     try:
         # Render as PNG
@@ -470,6 +935,602 @@ def create_hierarchical_graph(G: nx.DiGraph, target_node: str, result: Dict,
         with open(str(output_file) + '.dot', 'w') as f:
             f.write(dot.source)
         print(f"Saved DOT source to {output_file}.dot (render with: dot -Tpng {output_file}.dot -o {output_file}.png)")
+    
+    # Export transparent molecule SVGs with iteration labels
+    if use_images:
+        # Combine all node mappings for export
+        combined_smile_to_node_id = {}
+        combined_smile_to_node_id.update(smile_to_node_id)  # predecessors
+        combined_smile_to_node_id[target_node] = 'target'   # target
+        combined_smile_to_node_id.update(succ_smile_to_node_id)  # successors
+        export_transparent_molecule_svgs(combined_smile_to_node_id, G, output_path, prefix="")
+
+def create_shared_pathways_comparison_graph(
+    cl_graph_file: str,
+    oh_graph_file: str,
+    target_smile: str,
+    output_path: Path,
+    depth: int = 1,
+    use_images: bool = True
+):
+    """
+    Create a hierarchical graph visualization comparing Cl and OH radical pathways.
+    
+    This function visualizes the Cl graph structure with edges colored to show:
+    - Green: Pathways shared between Cl and OH graphs (same reactant→product)
+    - Blue: Cl-only pathways (not present in OH graph)
+    
+    Args:
+        cl_graph_file: Path to the Cl radical reaction network GraphML file
+        oh_graph_file: Path to the OH radical reaction network GraphML file
+        target_smile: SMILES string of the target/root molecule
+        output_path: Path to save outputs
+        depth: Connection depth (1 for iteration 1 only, 2+ for deeper connections)
+        use_images: If True, use molecular structure images; if False, use text-only labels
+    """
+    print(f"\n{'='*60}")
+    print(f"Creating Shared Pathways Comparison Graph")
+    print(f"Target: {target_smile[:50]}...")
+    print(f"Depth: {depth}")
+    print(f"{'='*60}\n")
+    
+    # Load both graphs
+    print("Loading Cl graph...")
+    G_cl = nx.read_graphml(cl_graph_file)
+    print(f"  Loaded {len(G_cl.nodes())} nodes, {len(G_cl.edges())} edges")
+    
+    print("Loading OH graph...")
+    G_oh = nx.read_graphml(oh_graph_file)
+    print(f"  Loaded {len(G_oh.nodes())} nodes, {len(G_oh.edges())} edges")
+    
+    # Verify target exists in Cl graph
+    if target_smile not in G_cl.nodes():
+        print(f"Error: Target molecule not found in Cl graph")
+        return None
+    
+    # Build set of edges in OH graph for quick lookup
+    # Edge represented as (source_smile, target_smile) tuple
+    oh_edges = set()
+    for u, v in G_oh.edges():
+        oh_edges.add((u, v))
+    
+    print(f"\nOH graph has {len(oh_edges)} edges for comparison")
+    
+    # Get target attributes from Cl graph
+    target_attrs = G_cl.nodes[target_smile]
+    target_formula = target_attrs.get('molFormula', 'Unknown')
+    target_iteration = target_attrs.get('iteration', 'Unknown')
+    
+    print(f"\nTarget molecule: {target_formula} (Iteration {target_iteration})")
+    
+    # Ensure output directory exists
+    output_path.mkdir(parents=True, exist_ok=True)
+    
+    # Create directory for molecule images
+    img_dir = output_path / "molecule_images_comparison"
+    if use_images:
+        img_dir.mkdir(parents=True, exist_ok=True)
+    
+    # Create visualization
+    graph_type = "with_images" if use_images else "text_only"
+    dot = graphviz.Digraph(comment=f'Cl vs OH Pathways Comparison ({graph_type})')
+    dot.attr(rankdir='TB')  # Top to Bottom layout
+    dot.attr(newrank='true')  # Enable new ranking algorithm for better layout
+    
+    # Graph attributes - reduced spacing and enabled staggered layout
+    dot.attr('graph', 
+             splines='ortho',
+             ranksep='0.8',         # Reduced from 1.2 for tighter vertical spacing
+             nodesep='0.3',         # Reduced from 0.5 for tighter horizontal spacing
+             fontsize='20',
+             concentrate='false',
+             sep='+0.1',            # Reduced from +0.2
+             esep='+0.05',          # Reduced from +0.1
+             remincross='true',     # Minimize edge crossings
+             mclimit='2.0')         # Enable staggered layout for better space usage
+    
+    dot.attr('edge',
+             labeldistance='1.5',
+             labelangle='0',
+             decorate='true')
+    
+    if use_images:
+        dot.attr('node', shape='none', fontsize='14')
+    else:
+        dot.attr('node', shape='box', style='rounded,filled', fontsize='14')
+    
+    # Helper function to count carbons in a molecule
+    def count_carbons(smile):
+        """Count the number of carbon atoms in a SMILES string"""
+        try:
+            mol = Chem.MolFromSmiles(smile)
+            if mol is None:
+                return 0
+            carbon_count = sum(1 for atom in mol.GetAtoms() if atom.GetSymbol() == 'C')
+            return carbon_count
+        except:
+            return 0
+    
+    # Helper function to check if molecule should be included (4 or 5 carbons only)
+    def should_include_molecule(smile):
+        """Return True if molecule has 4 or 5 carbon atoms"""
+        carbon_count = count_carbons(smile)
+        return carbon_count in [4, 5]
+    
+    # Helper function to check if molecule is a radical
+    def is_radical(smile):
+        """Return True if molecule is a radical (has unpaired electrons)"""
+        try:
+            mol = Chem.MolFromSmiles(smile)
+            if mol is None:
+                return False
+            # Count total number of radical electrons
+            num_radicals = sum(atom.GetNumRadicalElectrons() for atom in mol.GetAtoms())
+            return num_radicals > 0
+        except:
+            return False
+    
+    # Helper function to get edge color based on whether it's shared
+    def get_shared_edge_color(source, target):
+        """
+        Return edge color based on whether the pathway exists in OH graph.
+        - Green (#4caf50): Shared pathway (exists in both Cl and OH)
+        - Blue (#2196f3): Cl-only pathway
+        """
+        if (source, target) in oh_edges:
+            return '#4caf50'  # Green - shared
+        else:
+            return '#2196f3'  # Blue - Cl-only
+    
+    # Collect predecessors and successors from Cl graph up to specified depth
+    visited = set()
+    predecessors_by_iter = {}
+    successors_by_iter = {}
+    
+    def collect_nodes_at_depth(node, current_depth, direction='both'):
+        """Recursively collect connected nodes up to specified depth"""
+        if current_depth > depth or node in visited:
+            return
+        
+        visited.add(node)
+        node_attrs = G_cl.nodes[node]
+        node_iter = node_attrs.get('iteration', 'Unknown')
+        
+        if direction in ['predecessors', 'both']:
+            # Get predecessors (incoming edges)
+            for pred in G_cl.predecessors(node):
+                # Filter: only include molecules with 4 or 5 carbons
+                if not should_include_molecule(pred) and pred != target_smile:
+                    continue
+                
+                pred_attrs = G_cl.nodes[pred]
+                pred_iter = pred_attrs.get('iteration', 'Unknown')
+                
+                # Filter: only include iteration 1 products when depth=1
+                if depth == 1 and pred_iter != 1 and pred_iter != 'Unknown':
+                    continue
+                
+                if pred_iter not in predecessors_by_iter:
+                    predecessors_by_iter[pred_iter] = []
+                
+                # Store predecessor info
+                pred_info = {
+                    'smile': pred,
+                    'formula': pred_attrs.get('molFormula', 'Unknown'),
+                    'iteration': pred_iter
+                }
+                
+                if pred_info not in predecessors_by_iter[pred_iter]:
+                    predecessors_by_iter[pred_iter].append(pred_info)
+                
+                if current_depth < depth:
+                    collect_nodes_at_depth(pred, current_depth + 1, 'predecessors')
+        
+        if direction in ['successors', 'both']:
+            # Get successors (outgoing edges)
+            for succ in G_cl.successors(node):
+                # Filter: only include molecules with 4 or 5 carbons
+                if not should_include_molecule(succ) and succ != target_smile:
+                    continue
+                
+                succ_attrs = G_cl.nodes[succ]
+                succ_iter = succ_attrs.get('iteration', 'Unknown')
+                
+                # Filter: only include iteration 1 products when depth=1
+                # UNLESS the parent is a radical from iteration 1, then allow iteration 2
+                if depth == 1 and succ_iter != 1 and succ_iter != 'Unknown':
+                    # Allow iteration 2 ONLY if current node is a RADICAL from iteration 1
+                    if not (node_iter == 1 and is_radical(node) and succ_iter == 2):
+                        continue
+                
+                if succ_iter not in successors_by_iter:
+                    successors_by_iter[succ_iter] = []
+                
+                # Store successor info
+                succ_info = {
+                    'smile': succ,
+                    'formula': succ_attrs.get('molFormula', 'Unknown'),
+                    'iteration': succ_iter
+                }
+                
+                if succ_info not in successors_by_iter[succ_iter]:
+                    successors_by_iter[succ_iter].append(succ_info)
+                
+                # For iteration 1 RADICAL molecules, continue collecting their iteration 2 products
+                if depth == 1 and node_iter == 1 and is_radical(node):
+                    collect_nodes_at_depth(succ, current_depth + 1, 'successors')
+                elif current_depth < depth:
+                    collect_nodes_at_depth(succ, current_depth + 1, 'successors')
+    
+    # Start collection from target
+    collect_nodes_at_depth(target_smile, 0, 'both')
+    
+    # Count total molecules after filtering
+    total_pred_count = sum(len(preds) for preds in predecessors_by_iter.values())
+    total_succ_count = sum(len(succs) for succs in successors_by_iter.values())
+    
+    print(f"\nFound {len(visited)} connected molecules in Cl graph (filtered to 4-5 carbons)")
+    print(f"  Predecessors: {total_pred_count} molecules across {len(predecessors_by_iter)} iterations")
+    print(f"  Successors: {total_succ_count} molecules across {len(successors_by_iter)} iterations")
+    
+    # Track node IDs for edge creation
+    smile_to_node_id = {}
+    node_counter = 0
+    
+    # Add target node (center)
+    target_node_id = f"target_{target_smile[:20]}"
+    smile_to_node_id[target_smile] = target_node_id
+    
+    if use_images:
+        # Generate target molecule image as PNG for GraphViz compatibility
+        img_filename = f"target.png"
+        img_path = img_dir / img_filename
+        generate_molecule_image(target_smile, img_path, img_size=(250, 250), transparent=False, format='png')
+        
+        # Use absolute path for GraphViz
+        img_path_abs = img_path.absolute()
+        
+        # Create HTML label with image and text
+        html_label = f'''<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" BGCOLOR="#fff9c4">
+        <TR><TD><IMG SRC="{img_path_abs}"/></TD></TR>
+        <TR><TD><FONT POINT-SIZE="16"><B>{target_formula}</B></FONT></TD></TR>
+        <TR><TD><FONT POINT-SIZE="14"><B>Iter: {target_iteration}</B></FONT></TD></TR>
+        </TABLE>>'''
+        
+        dot.node(target_node_id, label=html_label)
+    else:
+        dot.node(target_node_id, label=f"{target_formula}\\nIter: {target_iteration}",
+                style='rounded,filled', fillcolor='#fff9c4', fontsize='14')
+    
+    # Add predecessor nodes organized by iteration
+    pred_iterations = sorted(predecessors_by_iter.keys(), key=lambda x: (x != 'Unknown', x))
+    
+    for iter_level in pred_iterations:
+        with dot.subgraph() as s:
+            s.attr(rank='same')
+            
+            for pred in predecessors_by_iter[iter_level]:
+                smile = pred['smile']
+                
+                if smile not in smile_to_node_id:
+                    node_id = f"pred_{node_counter}_{smile[:20]}"
+                    node_counter += 1
+                    smile_to_node_id[smile] = node_id
+                    
+                    if use_images:
+                        # Generate predecessor molecule image as PNG for GraphViz compatibility
+                        img_filename = f"pred_{node_counter}.png"
+                        img_path = img_dir / img_filename
+                        generate_molecule_image(smile, img_path, img_size=(250, 250), transparent=False, format='png')
+                        
+                        # Use absolute path for GraphViz
+                        img_path_abs = img_path.absolute()
+                        
+                        html_label = f'''<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" BGCOLOR="#f0f0f0">
+                        <TR><TD><IMG SRC="{img_path_abs}"/></TD></TR>
+                        <TR><TD><FONT POINT-SIZE="16"><B>{pred['formula']}</B></FONT></TD></TR>
+                        <TR><TD><FONT POINT-SIZE="14"><B>Iter: {iter_level}</B></FONT></TD></TR>
+                        </TABLE>>'''
+                        
+                        s.node(node_id, label=html_label)
+                    else:
+                        s.node(node_id, label=f"{pred['formula']}\\nIter: {iter_level}",
+                              style='rounded,filled', fillcolor='#f0f0f0', fontsize='14')
+    
+    # Add successor nodes organized by iteration
+    succ_iterations = sorted(successors_by_iter.keys(), key=lambda x: (x != 'Unknown', x))
+    
+    for iter_level in succ_iterations:
+        with dot.subgraph() as s:
+            s.attr(rank='same')
+            
+            for succ in successors_by_iter[iter_level]:
+                smile = succ['smile']
+                
+                if smile not in smile_to_node_id:
+                    node_id = f"succ_{node_counter}_{smile[:20]}"
+                    node_counter += 1
+                    smile_to_node_id[smile] = node_id
+                    
+                    if use_images:
+                        # Generate successor molecule image as PNG for GraphViz compatibility
+                        img_filename = f"succ_{node_counter}.png"
+                        img_path = img_dir / img_filename
+                        generate_molecule_image(smile, img_path, img_size=(250, 250), transparent=False, format='png')
+                        
+                        # Use absolute path for GraphViz
+                        img_path_abs = img_path.absolute()
+                        
+                        # Create HTML label with image and text
+                        html_label = f'''<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" BGCOLOR="#f0f0f0">
+                        <TR><TD><IMG SRC="{img_path_abs}"/></TD></TR>
+                        <TR><TD><FONT POINT-SIZE="16"><B>{succ['formula']}</B></FONT></TD></TR>
+                        <TR><TD><FONT POINT-SIZE="14"><B>Iter: {iter_level}</B></FONT></TD></TR>
+                        </TABLE>>'''
+                        
+                        s.node(node_id, label=html_label)
+                    else:
+                        s.node(node_id, label=f"{succ['formula']}\\nIter: {iter_level}",
+                              style='rounded,filled', fillcolor='#f0f0f0', fontsize='14')
+    
+    # Add edges with color coding based on shared/Cl-only pathways
+    shared_count = 0
+    cl_only_count = 0
+    
+    # Predecessor edges (pointing TO target)
+    for iter_level in predecessors_by_iter:
+        for pred in predecessors_by_iter[iter_level]:
+            if pred['smile'] in smile_to_node_id and target_smile in smile_to_node_id:
+                source_id = smile_to_node_id[pred['smile']]
+                target_id = smile_to_node_id[target_smile]
+                
+                # Check if this edge exists in OH graph
+                edge_color = get_shared_edge_color(pred['smile'], target_smile)
+                
+                if edge_color == '#4caf50':
+                    shared_count += 1
+                else:
+                    cl_only_count += 1
+                
+                # Get edge attributes from Cl graph
+                edge_data = G_cl.get_edge_data(pred['smile'], target_smile)
+                if edge_data:
+                    # Debug: print available edge attributes (only for first edge)
+                    if shared_count + cl_only_count == 0:
+                        print(f"\nDebug - Available edge attributes: {edge_data.keys()}")
+                        print(f"Debug - Full edge data: {edge_data}")
+                    
+                    # Get Ea value and format it
+                    ea_value = edge_data.get('Ea', None)
+                    if ea_value is not None:
+                        try:
+                            # Format as float with 2 decimal places
+                            edge_label = f"{float(ea_value):.2f}"
+                        except (ValueError, TypeError):
+                            edge_label = str(ea_value)
+                    else:
+                        edge_label = ''
+                else:
+                    edge_label = ''
+                
+                dot.edge(source_id, target_id,
+                        label=edge_label,
+                        color=edge_color,
+                        penwidth='3.0',
+                        fontsize='12',
+                        fontcolor='black')
+    
+    # Successor edges (pointing FROM target OR from iteration 1 radicals)
+    for iter_level in successors_by_iter:
+        for succ in successors_by_iter[iter_level]:
+            if succ['smile'] not in smile_to_node_id:
+                continue
+            
+            target_id = smile_to_node_id[succ['smile']]
+            
+            # Find the parent of this successor in the Cl graph
+            # Check all predecessors of this successor
+            found_edge = False
+            for parent in G_cl.predecessors(succ['smile']):
+                if parent in smile_to_node_id:
+                    source_id = smile_to_node_id[parent]
+                    
+                    # Check if this edge exists in OH graph
+                    edge_color = get_shared_edge_color(parent, succ['smile'])
+                    
+                    if edge_color == '#4caf50':
+                        shared_count += 1
+                    else:
+                        cl_only_count += 1
+                    
+                    # Get edge attributes from Cl graph
+                    edge_data = G_cl.get_edge_data(parent, succ['smile'])
+                    if edge_data:
+                        ea_value = edge_data.get('Ea', None)
+                        if ea_value is not None:
+                            try:
+                                edge_label = f"{float(ea_value):.2f}"
+                            except (ValueError, TypeError):
+                                edge_label = str(ea_value)
+                        else:
+                            edge_label = ''
+                    else:
+                        edge_label = ''
+                    
+                    dot.edge(source_id, target_id,
+                            label=edge_label,
+                            color=edge_color,
+                            penwidth='3.0',
+                            fontsize='12',
+                            fontcolor='black')
+                    found_edge = True
+                    break  # Only need one parent connection
+            
+            # Fallback: if no parent found in our node set, connect to target
+            if not found_edge and target_smile in smile_to_node_id:
+                source_id = smile_to_node_id[target_smile]
+                edge_color = get_shared_edge_color(target_smile, succ['smile'])
+                
+                if edge_color == '#4caf50':
+                    shared_count += 1
+                else:
+                    cl_only_count += 1
+                
+                # Get edge attributes from Cl graph
+                edge_data = G_cl.get_edge_data(target_smile, succ['smile'])
+                if edge_data:
+                    ea_value = edge_data.get('Ea', None)
+                    if ea_value is not None:
+                        try:
+                            edge_label = f"{float(ea_value):.2f}"
+                        except (ValueError, TypeError):
+                            edge_label = str(ea_value)
+                    else:
+                        edge_label = ''
+                else:
+                    edge_label = ''
+                
+                dot.edge(source_id, target_id,
+                        label=edge_label,
+                        color=edge_color,
+                        penwidth='3.0',
+                        fontsize='12',
+                        fontcolor='black')
+    
+    print(f"\nEdge statistics:")
+    print(f"  Shared pathways (Cl + OH): {shared_count} (green)")
+    print(f"  Cl-only pathways: {cl_only_count} (blue)")
+    print(f"  Total: {shared_count + cl_only_count}")
+    
+    # Create CSV file with pathway information
+    pathway_data = []
+    
+    # Add target molecule
+    pathway_data.append({
+        'SMILES': target_smile,
+        'Formula': target_formula,
+        'Iteration': target_iteration,
+        'Type': 'Target',
+        'Pathway_Type': 'N/A'
+    })
+    
+    # Add predecessors
+    for iter_level in predecessors_by_iter:
+        for pred in predecessors_by_iter[iter_level]:
+            # Check if this edge is shared or Cl-only
+            edge_color = get_shared_edge_color(pred['smile'], target_smile)
+            pathway_type = 'Shared (Cl + OH)' if edge_color == '#4caf50' else 'Cl-only'
+            
+            pathway_data.append({
+                'SMILES': pred['smile'],
+                'Formula': pred['formula'],
+                'Iteration': pred['iteration'],
+                'Type': 'Predecessor',
+                'Pathway_Type': pathway_type
+            })
+    
+    # Add successors
+    for iter_level in successors_by_iter:
+        for succ in successors_by_iter[iter_level]:
+            # Find parent to determine pathway type
+            pathway_type = 'N/A'
+            for parent in G_cl.predecessors(succ['smile']):
+                if parent in smile_to_node_id:
+                    edge_color = get_shared_edge_color(parent, succ['smile'])
+                    pathway_type = 'Shared (Cl + OH)' if edge_color == '#4caf50' else 'Cl-only'
+                    break
+            
+            pathway_data.append({
+                'SMILES': succ['smile'],
+                'Formula': succ['formula'],
+                'Iteration': succ['iteration'],
+                'Type': 'Successor',
+                'Pathway_Type': pathway_type
+            })
+    
+    # Save to CSV
+    csv_file = output_path / f"shared_pathways_data_depth{depth}.csv"
+    pathway_df = pd.DataFrame(pathway_data)
+    pathway_df.to_csv(csv_file, index=False)
+    print(f"\nSaved pathway data to {csv_file}")
+    print(f"  Total molecules: {len(pathway_data)}")
+    print(f"  Predecessors: {len([p for p in pathway_data if p['Type'] == 'Predecessor'])}")
+    print(f"  Successors: {len([p for p in pathway_data if p['Type'] == 'Successor'])}")
+    
+    # Render the graph
+    suffix = "_with_images" if use_images else "_text_only"
+    output_file = output_path / f"shared_pathways_comparison_depth{depth}{suffix}"
+    
+    try:
+        dot.render(str(output_file), format='png', cleanup=True)
+        print(f"\nSaved comparison graph to {output_file}.png")
+        
+        # Also save as PDF for better quality
+        try:
+            dot.render(str(output_file), format='pdf', cleanup=False)
+            print(f"Saved PDF version to {output_file}.pdf")
+        except:
+            pass
+    except Exception as e:
+        print(f"Error rendering comparison graph: {e}")
+        with open(str(output_file) + '.dot', 'w') as f:
+            f.write(dot.source)
+        print(f"Saved DOT source to {output_file}.dot")
+    
+    # Export transparent molecule SVGs with iteration labels
+    if use_images:
+        # Combine all node mappings for export
+        combined_smile_to_node_id = {}
+        combined_smile_to_node_id.update(smile_to_node_id)  # all molecules (pred, target, succ)
+        export_transparent_molecule_svgs(combined_smile_to_node_id, G_cl, output_path, prefix="comparison_")
+    
+    # Create legend for the comparison
+    create_comparison_legend(output_path, suffix)
+    
+    return {
+        'shared_count': shared_count,
+        'cl_only_count': cl_only_count,
+        'total_edges': shared_count + cl_only_count
+    }
+
+
+def create_comparison_legend(output_path: Path, suffix: str = ""):
+    """
+    Create a matplotlib-based legend for the Cl/OH pathway comparison.
+    
+    Args:
+        output_path: Directory to save the legend image
+        suffix: Suffix for the filename
+    """
+    import matplotlib
+    matplotlib.use('Agg')
+    import matplotlib.pyplot as plt
+    import matplotlib.patches as mpatches
+    
+    fig, ax = plt.subplots(figsize=(6, 2))
+    ax.axis('off')
+    
+    # Define color patches for the legend
+    green_patch = mpatches.Patch(color='#4caf50', label='Shared pathways (Cl + OH)')
+    blue_patch = mpatches.Patch(color='#2196f3', label='Cl-only pathways')
+    
+    # Create legend
+    legend = ax.legend(handles=[green_patch, blue_patch],
+                      loc='center',
+                      fontsize=14,
+                      title='Pathway Comparison',
+                      title_fontsize=16,
+                      frameon=True,
+                      fancybox=True,
+                      shadow=True)
+    
+    # Save the legend
+    legend_file = output_path / f"comparison_legend{suffix}.png"
+    plt.savefig(str(legend_file), bbox_inches='tight', dpi=200, facecolor='white')
+    plt.close()
+    
+    print(f"Saved comparison legend to {legend_file}")
+
 
 def find_connected_molecules(graph_file: str, target_smile: str = None, 
                             target_formula: str = None, target_rank: int = None,
@@ -1213,16 +2274,41 @@ def analyze_top_molecules(graph_file, output_base_dir, metrics=None, top_n=5, de
 
 # Example of direct function calls:
 
-baseDir="/Users/paras/Desktop/Atmospheric Project/Repository/Analysis/iso-n-pentane/Cl-graph/Results/combined_20251104_184103/"
-output_dir = os.path.join(baseDir, "molecule_analysis/specific_molecule")
+baseDir="/Users/paras/Desktop/Atmospheric Project/Repository/Analysis/CCSD(t)/connected_mol"
+compare_dir="/Users/paras/Desktop/Atmospheric Project/Repository/Analysis/CCSD(t)/"
+output_dir = os.path.join(baseDir, "molecule_analysis/specific_molecule/Acids_np")
 # 1. Analyze a specific molecule by SMILES string
+graph_Cl_nP="/Users/paras/Desktop/Atmospheric Project/Repository/Analysis/iso-n-pentane/Cl-graph/Results/n-Pentane_extracted_20260129_142631/reaction_network_n-Pentane_extracted.graphml"
+graph_Cl_iP="/Users/paras/Desktop/Atmospheric Project/Repository/Analysis/iso-n-pentane/Cl-graph/Results/isopentane_extracted_20260129_142631/reaction_network_isopentane_extracted.graphml"
+graph_OH_np="/Users/paras/Desktop/Atmospheric Project/Repository/Analysis/iso-n-pentane/OH-graph/Results/n-Pentane_extracted_20260130_144326/reaction_network_n-Pentane_extracted.graphml"
+graph_OH_ip="/Users/paras/Desktop/Atmospheric Project/Repository/Analysis/iso-n-pentane/OH-graph/Results/isopentane_extracted_20260130_144326/reaction_network_isopentane_extracted.graphml"
+graph_Cl_comb="/Users/paras/Desktop/Atmospheric Project/Repository/Analysis/CCSD(t)/Cl-graph/Results/combined_1/reaction_network_combined.graphml"
+graph_OH_comb="/Users/paras/Desktop/Atmospheric Project/Repository/Analysis/CCSD(t)/OH-graph/Results/combined_1/reaction_network_combined.graphml"
 find_connected_molecules(
-    # graph_file="/Users/paras/Desktop/Atmospheric Project/Repository/Analysis/iso-n-pentane/Cl-graph/Results/n-Pentane_extracted_20251102_173946/reaction_network_n-Pentane_extracted.graphml",
-    graph_file="/Users/paras/Desktop/Atmospheric Project/Repository/Analysis/iso-n-pentane/Cl-graph/Results/combined_20251104_184103/reaction_network_combined.graphml",
-    target_smile="[H]C([H])=O",
-    depth=1,
-    output_dir=output_dir
+    # graph_file="/Users/paras/Desktop/Atmospheric Project/Repository/Analysis/iso-n-pentane/OH-graph/Results/combined_20251109_145700/reaction_network_combined.graphml",
+    graph_file=graph_Cl_comb,
+    # target_smile="[H]OC(=O)C([H])([H])[H]",
+    # target_smile="[H]OC([H])([H])C([H])([H])C([H])([H])C([H])=O", #c4h802
+    # target_smile="[H]OC([H])([H])C([H])(C([H])([H])[H])C([H])([H])C([H])=O",
+    
+    # target_smile="[H]C(=O)C([H])([H])C(=O)C([H])([H])[H]", #np_btw_3
+    # target_smile="[H]C([H])([H])C(=O)C([H])([H])C([H])([H])C([H])([H])[H]",
+    
+    # target_smile="[H]C(=O)C(=O)C([H])([H])[H]",# np_btw_1
+    # target_smile="[H]C(=O)C([H])([H])C(=O)C([H])([H])[H]",
+    # target_formula="CO2",  # Example: C2H4O2 (acetic acid)
+    target_smile="[H]OC(=O)C([H])([H])[H]",
+    depth=2,
+    output_dir=baseDir
 )
+# create_shared_pathways_comparison_graph(
+#     cl_graph_file=graph_Cl_nP,
+#     oh_graph_file=graph_OH_np,
+#     target_smile="[H]C([H])([H])C(=O)C([H])([H])C([H])([H])C([H])([H])[H]",
+#     output_path=Path(compare_dir) / "pathway_comparison/N-P-common",
+#     depth=2,
+#     use_images=True
+# )
 
 # 2. Analyze a molecule by formula
 # find_connected_molecules(
@@ -1249,3 +2335,26 @@ find_connected_molecules(
 #     top_n=3,
 #     depth=1
 # )
+# 5. Compare Cl vs OH pathways for a specific molecule (NEW!)
+# This shows which pathways are shared between Cl and OH radical reactions
+# comparison_output_dir = Path(baseDir) / "pathway_comparison"
+# comparison_output_dir.mkdir(exist_ok=True)
+
+# create_shared_pathways_comparison_graph(
+#     cl_graph_file="/Users/paras/Desktop/Atmospheric Project/Repository/Analysis/iso-n-pentane/Cl-graph/Results/combined_20251109_145354/reaction_network_combined.graphml",
+#     oh_graph_file="/Users/paras/Desktop/Atmospheric Project/Repository/Analysis/iso-n-pentane/OH-graph/Results/combined_20251109_145700/reaction_network_combined.graphml",
+#     target_smile="[H]OC([H])([H])C([H])([H])C([H])([H])C([H])=O",  # Same root molecule for both
+#     output_path=comparison_output_dir,
+#     depth=1,  # Start with depth=1 to see iteration 1 products only
+#     use_images=True
+# )
+# 
+# # Try with depth=2 to see how complex it gets:
+# # create_shared_pathways_comparison_graph(
+# #     cl_graph_file="/path/to/cl_graph.graphml",
+# #     oh_graph_file="/path/to/oh_graph.graphml",
+# #     target_smile="your_target_smile_here",
+# #     output_path=comparison_output_dir,
+# #     depth=2,  # Shows iteration 1 and 2 products
+# #     use_images=True
+# # )

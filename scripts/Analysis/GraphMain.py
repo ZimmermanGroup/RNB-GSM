@@ -13,7 +13,8 @@ from rdkit.Chem import Draw, rdDepictor, rdMolDescriptors
 from PIL import Image
 from io import BytesIO
 from GraphFormation import(process_combined_graph, process_individual_graph, process_integrated_graphs,
-                           extract_individual_graphs_from_combined,debug_cross_connections)
+                           extract_individual_graphs_from_combined,debug_cross_connections,
+                           analyze_graph_node_statistics)
 from GraphAnalysis import analyze_persistent_centrality, analyze_common_central_elements
 # from GraphVizualizer import ExtractedGraphVisualizer, visualize_extracted_graphs
 from ExportGraphasPickle import export_graph_to_iteration_pickles
@@ -31,13 +32,14 @@ def main(base_path=None, root_molecules=None, create_individual_graphs=True,
     print(f"Using base path: {base_path}")
     
     graphs_dir = base_path / "Results"
-    graphs_dir.mkdir(exist_ok=True)
+    graphs_dir.mkdir(exist_ok=True,parents=True)
     
     logs_dir = base_path / "logs"
-    logs_dir.mkdir(exist_ok=True)
+    logs_dir.mkdir(exist_ok=True,parents=True)
     
     # Create a timestamped log file
-    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    # timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    timestamp = 1
     log_file = logs_dir / f"pathway_creation_{timestamp}.log"
     
     with open(log_file, 'w') as log:
@@ -87,13 +89,73 @@ def main(base_path=None, root_molecules=None, create_individual_graphs=True,
             for source, count in source_counts.items():
                 print(f"  {source}: {count} nodes")
 
+            # ✅ ADD: Analyze node statistics based on carbon count
+            print("\n=== Analyzing Node Statistics ===")
+            print("NOTE: Statistics are calculated on the filtered graph (after Ea and mass cutoffs)")
+            if ea_cutoff is not None or mass_cutoff is not None:
+                print(f"Applied filters: Ea <= {ea_cutoff if ea_cutoff else 'N/A'} kcal/mol, Mass >= {mass_cutoff if mass_cutoff else 'N/A'} Da")
+            try:
+                stats, df = analyze_graph_node_statistics(combined_graph, verbose=True, return_dataframe=True)
+                
+                # Add cutoff information as metadata to the DataFrame
+                df.attrs['ea_cutoff'] = ea_cutoff if ea_cutoff is not None else 'None'
+                df.attrs['mass_cutoff'] = mass_cutoff if mass_cutoff is not None else 'None'
+                
+                # Save statistics to CSV with header comments
+                stats_csv_path = graphs_dir / f"node_carbon_statistics_{timestamp}.csv"
+                
+                # Write CSV with metadata header
+                with open(stats_csv_path, 'w') as f:
+                    f.write(f"# Node Statistics - Filtered Graph\n")
+                    f.write(f"# Ea cutoff: {ea_cutoff if ea_cutoff is not None else 'None'} kcal/mol\n")
+                    f.write(f"# Mass cutoff: {mass_cutoff if mass_cutoff is not None else 'None'} Da\n")
+                    f.write(f"# Total nodes in filtered graph: {len(combined_graph.nodes())}\n")
+                    f.write(f"# Generated: {timestamp}\n")
+                    df.to_csv(f, index=False)
+                
+                print(f"\n✓ Node statistics saved to: {stats_csv_path}")
+                
+                # Save detailed molecule lists by carbon count
+                molecules_by_carbon_path = graphs_dir / f"molecules_by_carbon_{timestamp}.csv"
+                detailed_data = []
+                for carbon_count, smiles_list in stats['molecules_by_carbon'].items():
+                    for smile in smiles_list:
+                        formula = combined_graph.nodes[smile].get('molFormula', 'N/A')
+                        iteration = combined_graph.nodes[smile].get('iteration', 'N/A')
+                        detailed_data.append({
+                            'Carbon_Count': carbon_count,
+                            'SMILES': smile,
+                            'Molecular_Formula': formula,
+                            'Iteration': iteration
+                        })
+                
+                if detailed_data:
+                    detailed_df = pd.DataFrame(detailed_data)
+                    
+                    # Write CSV with metadata header
+                    with open(molecules_by_carbon_path, 'w') as f:
+                        f.write(f"# Detailed Molecule List by Carbon Count - Filtered Graph\n")
+                        f.write(f"# Ea cutoff: {ea_cutoff if ea_cutoff is not None else 'None'} kcal/mol\n")
+                        f.write(f"# Mass cutoff: {mass_cutoff if mass_cutoff is not None else 'None'} Da\n")
+                        f.write(f"# Total molecules: {len(detailed_data)}\n")
+                        f.write(f"# Generated: {timestamp}\n")
+                        detailed_df.to_csv(f, index=False)
+                    
+                    print(f"✓ Detailed molecule list saved to: {molecules_by_carbon_path}")
+                
+            except Exception as e:
+                print(f"⚠ Warning: Could not generate node statistics: {e}")
+                import traceback
+                traceback.print_exc()
+
             # ✅ FIXED: Extract individual graphs from combined graph (with explicit check)
             if extract_from_combined:
                 print(f"\n=== Extracting Individual Graphs from Combined Graph (extract_from_combined={extract_from_combined}) ===")
                 
                 try:
                     extracted_graphs = extract_individual_graphs_from_combined(
-                        combined_graph, root_molecules, graphs_dir, timestamp
+                        combined_graph, root_molecules, graphs_dir, timestamp, verbose=False, 
+                        ea_cutoff=ea_cutoff, mass_cutoff=mass_cutoff
                     )
                     
                     if extracted_graphs:
@@ -215,19 +277,19 @@ if __name__ == '__main__':
     perform_persistent = True
     
     # ✅ ADD CUTOFF PARAMETERS
-    ea_cutoff = 20        # Maximum Ea value (kcal/mol) - molecules with Ea <= 20
-    mass_cutoff = 30     # mass tuned to get HCHO and above
+    ea_cutoff = 30       # Maximum Ea value (kcal/mol) - molecules with Ea <= 30
+    mass_cutoff = 0    # mass tuned to get HCHO and above
 
     # Set to None to disable filtering
     # ea_cutoff = None
     # mass_cutoff = None
     
     # Define root molecules to process
-    products_dir2='/Users/paras/Desktop/Atmospheric Project/Repository/Analysis/products/Cl_products/n-Pentane/'
-    products_dir3='/Users/paras/Desktop/Atmospheric Project/Repository/Analysis/products/Cl_products/iso-Pentane/'
+    # products_dir2='/Users/paras/Desktop/Atmospheric Project/Repository/Analysis/productsCCSDt/Cl_products/n-Pentane/'
+    # products_dir3='/Users/paras/Desktop/Atmospheric Project/Repository/Analysis/productsCCSDt/Cl_products/iso-Pentane/'
 
-    # products_dir2='/Users/paras/Desktop/Atmospheric Project/Repository/Analysis/products/OH_products/n-Pentane/'
-    # products_dir3='/Users/paras/Desktop/Atmospheric Project/Repository/Analysis/products/OH_products/iso-Pentane/'
+    products_dir2='/Users/paras/Desktop/Atmospheric Project/Repository/Analysis/productsCCSDt/OH_products/n-Pentane/'
+    products_dir3='/Users/paras/Desktop/Atmospheric Project/Repository/Analysis/productsCCSDt/OH_products/iso-Pentane/'
 
     root_molecules = [
         {
@@ -252,7 +314,7 @@ if __name__ == '__main__':
     
     # Run main function with filtering parameters
     main(
-        base_path='/Users/paras/Desktop/Atmospheric Project/Repository/Analysis/iso-n-pentane/Cl-graph/',
+        base_path='/Users/paras/Desktop/Atmospheric Project/Repository/Analysis/CCSD(t)/OH-graph/',
         root_molecules=root_molecules,
         create_individual_graphs=create_individual,
         create_integrated_graphs=create_integrated,

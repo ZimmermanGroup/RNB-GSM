@@ -2,8 +2,8 @@ from Visualizer import Products
 import pickle
 import os
 
-
-product_path="/home/paraspb/Atmospheric/Alkane_Oxidation_Process/Automated_Data/Graph_analysis/Alkane-combination/iso-n-pentane/OH-Graphs/Results/n-Pentane_iteration_pickles/"
+# 
+product_path="/Users/paras/Desktop/Atmospheric Project/Repository/Analysis/CCSD(t)/Cl-graph/Results/n-Pentane_iteration_pickles"
 root_path=os.path.join(product_path,"root.pickle")
 firstiterPath=os.path.join(product_path,"iteration_1.pickle")
 seconditerPath=os.path.join(product_path,"iteration_2.pickle")
@@ -30,5 +30,5 @@ print(f"Root: {len(root)} products")
 print(f"First Iteration: {len(firstIterProducts)} products")
 print(f"Second Iteration: {len(secondIterProducts)} products")
 print(f"Third Iteration: {len(thirdIterProducts)} products")
-isopentaneProducts=Products(root[0], product1st=firstIterProducts, product2nd=secondIterProducts, product3rd=thirdIterProducts)
-isopentaneProducts.printUniqueGraphOH(product_path,"isopentane OH Reaction Network")
+nPentaneProducts=Products(root[0], product1st=firstIterProducts, product2nd=secondIterProducts, product3rd=thirdIterProducts)
+nPentaneProducts.printUniqueGraph(product_path,"n-Pentane Reaction Network")
