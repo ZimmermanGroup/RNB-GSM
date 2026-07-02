@@ -1,0 +1,30 @@
+# FSM/GSM/SSM inpfileq
+
+------------- QCHEM Scratch Info ------------------------
+$QCSCRATCH/    # path for scratch dir. end with "/" 
+GSM_go1q       # name of run
+---------------------------------------------------------
+
+------------ String Info --------------------------------
+SM_TYPE                 SSM    # SSM, FSM or GSM
+RESTART                 0      # read restart.xyz
+MAX_OPT_ITERS           150     # maximum iterations
+STEP_OPT_ITERS          30     # for FSM/SSM
+CONV_TOL            	0.001  # perp grad  //smaller for GSM
+ADD_NODE_TOL	    	0.1    # for GSM
+SCALING	        	1.0    # for opt steps
+SSM_DQMAX               0.8    # add step size //small for GSM
+GROWTH_DIRECTION        0      # normal/react/prod: 0/1/2
+INT_THRESH              4.0    # intermediate detection
+MIN_SPACING             5.0    # node spacing SSM
+BOND_FRAGMENTS          1      # make IC's for fragments //change to 1 if error 
+INITIAL_OPT             100    # opt steps first node 
+FINAL_OPT               150    # opt steps last SSM node
+PRODUCT_LIMIT           100.0  # kcal/mol //threshold for E_diff b/w reactant and product
+NNODES			25     # including endpoints // num of struct obtained , 15 for GSM
+TS_FINAL_OPT		300    # final TS opt steps 
+TS_CONV_TOL		0.0002  # TS convergence tolerance 
+TS_GRAD_MAX_TOL		0.002  # TS max gradient tolerance
+---------------------------------------------------------
+
+

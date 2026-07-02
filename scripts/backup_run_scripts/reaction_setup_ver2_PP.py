@@ -6,7 +6,7 @@ from atmospheric_reactions.Reaction_Class_CPP import Reaction
 from atmospheric_reactions.MoleculeClass import Molecule
 from rdkit import Chem
 import pickle
-from rdkit.Chem import Draw,rdMolDescriptors
+from rdkit.Chem import Draw
 import fnmatch
 
 # subprocess.run(['sbatch', f'--array={0-4}', '../../tests/aimnet_degsm.py'])
@@ -15,16 +15,15 @@ import fnmatch
 
 # subprocess.run(['sbatch', f'--array={0-len(alkaneIndex)}', '../../tests/aimnet_degsm.py'])
 
-arrayPath='/home/paraspb/Atmospheric/Atmospheric-Reactions/scripts/templates/job_array_ver1.py'
-goreaction_path='/home/paraspb/Atmospheric/Atmospheric-Reactions/scripts/templates/goReactions.py'
-path=''
-ssmDir='/export/zimmerman/paraspb/Atmospheric/Atmospheric-Reactions/codes/main/ssm/./'
+arrayPath='/home/paraspb/Atmospheric/Atmospheric-Reactions/codes/main/template/job_array_ver1.py'
+goreaction_path='/home/paraspb/Atmospheric/Atmospheric-Reactions/codes/main/template/goReactions.py'
+path='/home/paraspb/Atmospheric/Alkane_Oxidation_Process/Automated_Data/isoPentane/Iteration-3/'
+ssmDir='/home/paraspb/Atmospheric/Atmospheric-Reactions/codes/main/ssm/./'
 prodDir='/home/paraspb/Atmospheric/Atmospheric-Reactions/Reactants_Directory/'
 
 
 reactants=[]
 all_reactants=[]
-pastReactant=[]
 filepath=os.path.join(path,'UniqueProducts.pickle')
 # picklefile=open(filepath,'rb')
 with open(filepath, 'rb') as f:
@@ -33,29 +32,26 @@ with open(filepath, 'rb') as f:
               reactants.append(pickle.load(f))
           except EOFError:
               break
-# print(reactants)
-reactantLogFile='Reactant_Log_2MethylPentane.txt'
+print(reactants)
+reactantLogFile='Reactant_Log_isoPentane.txt'
 RLfiledir=os.path.join(prodDir,reactantLogFile)
 with open(RLfiledir,'a') as f:
   pass
 for dirpath, _, filenames in os.walk(prodDir):
    for file in filenames:
       if file.endswith('.txt') and fnmatch.fnmatch(file,'Reactant_*'):
-         fileDir=os.path.join(prodDir,file)
-         with open(fileDir,'rb') as f:
+         with open(RLfiledir,'rb') as f:
             lines=f.readlines()
             reacted=[line.strip().decode() for line in lines]
             for reactSmile in reacted:
                all_reactants.append(reactSmile)
 print(all_reactants)
-ARlen=len(all_reactants)
 
 for reactant in reactants:
   canSmile=Chem.MolToSmiles(reactant.molecule,canonical=True)
 
   if any(canSmile in x for x in all_reactants):
-    pastReactant.append(reactant)
-    continue
+    pass
   else:
     os.chdir(Path(path))
     attackIndex=reactant.indicesOfAttack
@@ -63,7 +59,7 @@ for reactant in reactants:
     smile=Chem.MolToSmiles(reactant.molecule,canonical=True)
     print(smile)
 
-    newDir=Path(f'Reactant_{reactants.index(reactant)}')
+    newDir=Path(f'Reactant_R2_{reactants.index(reactant)}')
     newDir.mkdir(parents=True,exist_ok=True)
     os.chdir(newDir)
     molDir=Path.cwd()
@@ -178,7 +174,7 @@ for reactant in reactants:
       #   print(f"Contents copied from {ssmDir} to {destDir}")
       # except subprocess.CalledProcessError as e:
       #   print(f"An error occurred while copying: {e}")
-      # # subprocess.run(['sbatch', f'--array={reaction_type}',arrayPath,str(index),str(reaction_type),smile],capture_output=True, text=True)
+      # subprocess.run(['sbatch', f'--array={reaction_type}',arrayPath,str(index),str(reaction_type),smile],capture_output=True, text=True)
     
       # os.chdir('../')
 
@@ -274,13 +270,4 @@ for reactant in reactants:
       #product4a.append_parent(molecule=molecule)
       os.chdir("../../")
       print(f"is in ",Path.cwd())
-
-reactmol=[reactant.molecule for reactant in pastReactant]
-# print(len(reactant))
-print(len(pastReactant))
-print(ARlen)
-img = Draw.MolsToGridImage(reactmol, molsPerRow=4, subImgSize=(200,200))
-    
-    # Save the image to the specified path
-save_path=os.path.join(path,'Already_reacted.png')
-img.save(save_path)
+  

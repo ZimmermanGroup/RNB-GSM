@@ -1,0 +1,4 @@
+#!/bin/bash
+
+rm -f scratch/qcsave0076*
+cp save_76/qcsave* scratch
