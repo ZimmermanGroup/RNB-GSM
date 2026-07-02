@@ -163,9 +163,11 @@ df.to_csv('branching_ratios.csv', index=False)
 homepage = session.get(base_url)
 
 # Submit login form
+# Credentials are read from environment variables, never hardcoded.
+# Set them first: export MECHGEN_USER=... ; export MECHGEN_PASS=...
 login_data = {
-    'user_name': 'paraspb',
-    'userpass': '#HeisenBoruah07'
+    'user_name': os.environ['MECHGEN_USER'],
+    'userpass': os.environ['MECHGEN_PASS']
 }
 response = session.post(f"{base_url}/login", data=login_data)
 ```

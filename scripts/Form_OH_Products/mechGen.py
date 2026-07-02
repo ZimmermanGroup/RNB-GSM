@@ -1,3 +1,4 @@
+import os
 import requests
 from bs4 import BeautifulSoup
 import pandas as pd
@@ -405,11 +406,13 @@ def main():
     """
     
     # Step 1: Initialize with your credentials
-    # WARNING: Don't hardcode credentials in production!
-    # Use environment variables or config files instead
+    # Credentials are read from environment variables so they are never
+    # committed to the repository. Set them before running:
+    #   export MECHGEN_USER='your_username'
+    #   export MECHGEN_PASS='your_password'
     client = MechGenClient(
-        username='paraspb',
-        password='#HeisenBoruah07'
+        username=os.environ['MECHGEN_USER'],
+        password=os.environ['MECHGEN_PASS']
     )
     
     # Step 2: Inspect the website structure (useful for debugging)

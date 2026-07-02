@@ -131,27 +131,23 @@ voc_list = voc_list[100:200]
 
 ### Don't Hardcode Credentials
 
-For HPC, use environment variables instead:
+The scripts read your MechGen credentials from environment variables, so they
+are never written into the code:
 
 ```python
-# In extract_branching_ratios.py, replace:
-USERNAME = 'paraspb'
-PASSWORD = '#HeisenBoruah07'
-
-# With:
 import os
-USERNAME = os.environ.get('MECHGEN_USER')
-PASSWORD = os.environ.get('MECHGEN_PASS')
+USERNAME = os.environ['MECHGEN_USER']
+PASSWORD = os.environ['MECHGEN_PASS']
 ```
 
-Then set in your shell:
+Set them in your shell before running (replace with your own credentials):
 ```bash
-export MECHGEN_USER='paraspb'
-export MECHGEN_PASS='#HeisenBoruah07'
+export MECHGEN_USER='your_username'
+export MECHGEN_PASS='your_password'
 
 # Or add to ~/.bashrc for persistence
-echo "export MECHGEN_USER='paraspb'" >> ~/.bashrc
-echo "export MECHGEN_PASS='#HeisenBoruah07'" >> ~/.bashrc
+echo "export MECHGEN_USER='your_username'" >> ~/.bashrc
+echo "export MECHGEN_PASS='your_password'" >> ~/.bashrc
 source ~/.bashrc
 ```
 

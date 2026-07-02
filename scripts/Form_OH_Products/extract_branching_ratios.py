@@ -9,6 +9,7 @@ This script:
 5. Saves results to CSV
 """
 
+import os
 from mechGen import MechGenClient
 import pandas as pd
 import time
@@ -81,9 +82,12 @@ def main():
     print("SAPRC MECHGEN - BRANCHING RATIO EXTRACTION")
     print("="*70)
     
-    # Your credentials
-    USERNAME = 'paraspb'
-    PASSWORD = '#HeisenBoruah07'
+    # Credentials are read from environment variables so they are never
+    # committed to the repository. Set them before running:
+    #   export MECHGEN_USER='your_username'
+    #   export MECHGEN_PASS='your_password'
+    USERNAME = os.environ['MECHGEN_USER']
+    PASSWORD = os.environ['MECHGEN_PASS']
     
     # Define your VOCs here
     # Format: (SMILES, compound_name)
