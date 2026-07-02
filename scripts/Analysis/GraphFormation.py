@@ -12,7 +12,11 @@ from math import inf
 from rdkit.Chem import Draw, rdDepictor, rdMolDescriptors
 from PIL import Image
 from io import BytesIO
-from GraphAnalysis import save_laplacian_matrix, save_centrality_visualizations, analyze_cross_metric_centrality, create_degree_centrality_connections_bar_graph, create_combined_degree_centrality_comparison
+from GraphAnalysis import save_laplacian_matrix, save_centrality_visualizations, analyze_cross_metric_centrality
+from Graph_analysis_Viz import (create_degree_centrality_connections_bar_graph, create_combined_degree_centrality_comparison,
+                                 create_in_degree_bar_graph, create_out_degree_bar_graph,
+                                 create_in_degree_comparison, create_out_degree_comparison,
+                                 create_betweenness_centrality_bar_graph, create_combined_betweenness_centrality_comparison)
 from ExportGraphasPickle import export_graph_to_iteration_pickles,test_exported_pickle_files
 
 
@@ -452,6 +456,147 @@ def makeNetworkxGraph(ordered_pathways, smile_pathways, all_parent_connections, 
                 print(f"Could not calculate PageRank: {e}")
         
     return G
+
+
+def analyze_graph_node_statistics(G, verbose=True, return_dataframe=False):
+    """
+    Analyze graph nodes and provide statistics based on molecular properties.
+    
+    Args:
+        G (nx.DiGraph): NetworkX directed graph with molecule nodes
+        verbose (bool): Whether to print detailed statistics
+        return_dataframe (bool): Whether to return statistics as pandas DataFrame
+        
+    Returns:
+        dict or pd.DataFrame: Statistics dictionary or DataFrame containing:
+            - total_nodes: Total number of nodes in the graph
+            - carbon_distribution: Dictionary mapping carbon count to number of molecules
+            - molecules_by_carbon: Dictionary mapping carbon count to list of SMILES
+            - pathways_by_carbon: Dictionary mapping carbon count to total incoming edges
+            - invalid_smiles: List of nodes with invalid SMILES strings
+    """
+    from collections import defaultdict
+    
+    if len(G) == 0:
+        if verbose:
+            print("Graph is empty - no nodes to analyze")
+        return {'total_nodes': 0, 'carbon_distribution': {}, 'molecules_by_carbon': {}, 'pathways_by_carbon': {}, 'invalid_smiles': []}
+    
+    # Initialize data structures
+    carbon_distribution = defaultdict(int)
+    molecules_by_carbon = defaultdict(list)
+    pathways_by_carbon = defaultdict(int)  # Total incoming edges for each carbon count
+    invalid_smiles = []
+    
+    # Analyze each node
+    for node in G.nodes():
+        smile = node  # Node identifier is the SMILES string
+        
+        try:
+            # Parse SMILES to get molecule
+            mol = Chem.MolFromSmiles(smile)
+            
+            if mol is None:
+                invalid_smiles.append(smile)
+                continue
+            
+            # Count carbon atoms
+            carbon_count = sum(1 for atom in mol.GetAtoms() if atom.GetSymbol() == 'C')
+            
+            # Count incoming edges (pathways leading to formation)
+            in_degree = G.in_degree(node)
+            
+            # Update statistics
+            carbon_distribution[carbon_count] += 1
+            molecules_by_carbon[carbon_count].append(smile)
+            pathways_by_carbon[carbon_count] += in_degree
+            
+        except Exception as e:
+            if verbose:
+                print(f"Error processing SMILES '{smile}': {e}")
+            invalid_smiles.append(smile)
+    
+    # Convert defaultdict to regular dict for cleaner output
+    carbon_distribution = dict(sorted(carbon_distribution.items()))
+    molecules_by_carbon = dict(sorted(molecules_by_carbon.items()))
+    pathways_by_carbon = dict(sorted(pathways_by_carbon.items()))
+    
+    # Prepare statistics dictionary
+    stats = {
+        'total_nodes': len(G),
+        'carbon_distribution': carbon_distribution,
+        'molecules_by_carbon': molecules_by_carbon,
+        'pathways_by_carbon': pathways_by_carbon,
+        'invalid_smiles': invalid_smiles,
+        'valid_nodes': len(G) - len(invalid_smiles),
+        'total_pathways': sum(pathways_by_carbon.values())
+    }
+    
+    # Print statistics if verbose
+    if verbose:
+        print("\n" + "="*80)
+        print("GRAPH NODE STATISTICS")
+        print("="*80)
+        print(f"\nTotal Nodes: {stats['total_nodes']}")
+        print(f"Valid Molecules: {stats['valid_nodes']}")
+        print(f"Total Formation Pathways: {stats['total_pathways']}")
+        if invalid_smiles:
+            print(f"Invalid SMILES: {len(invalid_smiles)}")
+        
+        print("\n" + "-"*80)
+        print("CARBON DISTRIBUTION WITH FORMATION PATHWAYS")
+        print("-"*80)
+        print(f"{'Carbon':<8} {'Molecules':<12} {'Percentage':<12} {'Formation':<15} {'Avg Pathways':<15}")
+        print(f"{'Count':<8} {'Count':<12} {'':<12} {'Pathways':<15} {'per Molecule':<15}")
+        print("-"*80)
+        
+        for carbon_count in sorted(carbon_distribution.keys()):
+            mol_count = carbon_distribution[carbon_count]
+            pathways = pathways_by_carbon.get(carbon_count, 0)
+            percentage = (mol_count / stats['valid_nodes']) * 100 if stats['valid_nodes'] > 0 else 0
+            avg_pathways = pathways / mol_count if mol_count > 0 else 0
+            print(f"{carbon_count:<8} {mol_count:<12} {percentage:>6.2f}%      {pathways:<15} {avg_pathways:<15.2f}")
+        
+        print("-"*80)
+        print(f"{'Total':<8} {stats['valid_nodes']:<12} {'100.00%':>7}      {stats['total_pathways']:<15}")
+        print("="*80 + "\n")
+        
+        # Print some example molecules for each carbon count (if verbose)
+        if verbose and len(carbon_distribution) > 0:
+            print("\nSAMPLE MOLECULES BY CARBON COUNT:")
+            print("-"*80)
+            for carbon_count in sorted(molecules_by_carbon.keys())[:10]:  # Show first 10 carbon counts
+                mols = molecules_by_carbon[carbon_count]
+                sample_size = min(3, len(mols))
+                print(f"\nC{carbon_count} ({len(mols)} molecules) - Examples:")
+                for smile in mols[:sample_size]:
+                    # Get molecular formula if available
+                    formula = G.nodes[smile].get('molFormula', 'N/A') if smile in G.nodes else 'N/A'
+                    print(f"  - {smile} (Formula: {formula})")
+                if len(mols) > sample_size:
+                    print(f"  ... and {len(mols) - sample_size} more")
+            print("="*80 + "\n")
+    
+    # Return as DataFrame if requested
+    if return_dataframe:
+        import pandas as pd
+        df_data = []
+        for carbon_count, mol_count in carbon_distribution.items():
+            percentage = (mol_count / stats['valid_nodes']) * 100 if stats['valid_nodes'] > 0 else 0
+            pathways = pathways_by_carbon.get(carbon_count, 0)
+            avg_pathways = pathways / mol_count if mol_count > 0 else 0
+            df_data.append({
+                'Carbon_Count': carbon_count,
+                'Number_of_Molecules': mol_count,
+                'Percentage': percentage,
+                'Total_Formation_Pathways': pathways,
+                'Avg_Pathways_per_Molecule': avg_pathways
+            })
+        df = pd.DataFrame(df_data)
+        return stats, df
+    
+    return stats
+
 
 def process_combined_graph(base_path, root_molecules, graphs_dir, timestamp, ea_cutoff=None, mass_cutoff=None, verbose=False):
     """Process all root molecules together to create a combined graph with proper iteration control."""
@@ -1144,7 +1289,7 @@ def process_integrated_graphs(base_path, root_molecules, graphs_dir, timestamp):
         
     return integrated_graphs
 
-def extract_individual_graphs_from_combined(combined_graph, root_molecules, graphs_dir, timestamp, verbose=False):
+def extract_individual_graphs_from_combined(combined_graph, root_molecules, graphs_dir, timestamp, verbose=False, ea_cutoff=None, mass_cutoff=None):
     print("\n" + "="*80)
     print("EXTRACTING INDIVIDUAL GRAPHS FROM COMBINED NETWORK")
     print("="*80)
@@ -1230,6 +1375,63 @@ def extract_individual_graphs_from_combined(combined_graph, root_molecules, grap
             individual_subgraph.nodes[node]['extracted_for'] = mol_name
             individual_subgraph.nodes[node]['extraction_method'] = 'reachability_from_combined'
 
+        # ✅ ADD: Analyze node statistics for this extracted graph
+        print(f"\n--- Analyzing Node Statistics for {mol_name} ---")
+        print(f"NOTE: These molecules passed the filtering criteria:")
+        if ea_cutoff is not None or mass_cutoff is not None:
+            print(f"  Ea <= {ea_cutoff if ea_cutoff else 'N/A'} kcal/mol, Mass >= {mass_cutoff if mass_cutoff else 'N/A'} Da")
+        try:
+            stats, df = analyze_graph_node_statistics(individual_subgraph, verbose=verbose, return_dataframe=True)
+            
+            # Create directory for this molecule's statistics
+            mol_stats_dir = graphs_dir / f"{mol_name}_{timestamp}"
+            mol_stats_dir.mkdir(exist_ok=True)
+            
+            # Save statistics to CSV with metadata header
+            stats_csv_path = mol_stats_dir / f"node_carbon_statistics_{mol_name}.csv"
+            with open(stats_csv_path, 'w') as f:
+                f.write(f"# Node Statistics for {mol_name} - Extracted from Filtered Combined Graph\n")
+                f.write(f"# Ea cutoff: {ea_cutoff if ea_cutoff is not None else 'None'} kcal/mol\n")
+                f.write(f"# Mass cutoff: {mass_cutoff if mass_cutoff is not None else 'None'} Da\n")
+                f.write(f"# Total nodes in this extracted graph: {len(individual_subgraph.nodes())}\n")
+                f.write(f"# Generated: {timestamp}\n")
+                df.to_csv(f, index=False)
+            print(f"✓ Node statistics saved to: {stats_csv_path}")
+            
+            # Save detailed molecule lists by carbon count
+            molecules_by_carbon_path = mol_stats_dir / f"molecules_by_carbon_{mol_name}.csv"
+            detailed_data = []
+            for carbon_count, smiles_list in stats['molecules_by_carbon'].items():
+                for smile in smiles_list:
+                    formula = individual_subgraph.nodes[smile].get('molFormula', 'N/A')
+                    iteration = individual_subgraph.nodes[smile].get('iteration', 'N/A')
+                    detailed_data.append({
+                        'Carbon_Count': carbon_count,
+                        'SMILES': smile,
+                        'Molecular_Formula': formula,
+                        'Iteration': iteration
+                    })
+            
+            if detailed_data:
+                detailed_df = pd.DataFrame(detailed_data)
+                
+                # Write CSV with metadata header
+                with open(molecules_by_carbon_path, 'w') as f:
+                    f.write(f"# Detailed Molecule List for {mol_name} - Extracted from Filtered Combined Graph\n")
+                    f.write(f"# Ea cutoff: {ea_cutoff if ea_cutoff is not None else 'None'} kcal/mol\n")
+                    f.write(f"# Mass cutoff: {mass_cutoff if mass_cutoff is not None else 'None'} Da\n")
+                    f.write(f"# Total molecules: {len(detailed_data)}\n")
+                    f.write(f"# Generated: {timestamp}\n")
+                    detailed_df.to_csv(f, index=False)
+                
+                print(f"✓ Detailed molecule list saved to: {molecules_by_carbon_path}")
+            
+        except Exception as e:
+            print(f"⚠️  Warning: Could not generate node statistics for {mol_name}: {e}")
+            if verbose:
+                import traceback
+                traceback.print_exc()
+
         # Export to pickle files
         savedFiles = export_graph_to_iteration_pickles(individual_subgraph, graphs_dir, mol_name=mol_name)
         
@@ -1280,19 +1482,41 @@ def extract_individual_graphs_from_combined(combined_graph, root_molecules, grap
     # Create combined comparison graph if we have multiple extracted graphs with data
     if len(extracted_graphs) > 1:
         # Prepare data for comparison (extract molecule_data from each graph)
-        comparison_data = {}
+        degree_centrality_data = {}
+        in_degree_data = {}
+        out_degree_data = {}
+        
         for mol_name, graph_info in extracted_graphs.items():
             if isinstance(graph_info, dict) and 'molecule_data' in graph_info:
-                if graph_info['molecule_data'] is not None:
-                    comparison_data[mol_name] = graph_info['molecule_data']
+                mol_data = graph_info['molecule_data']
+                if mol_data is not None and isinstance(mol_data, dict):
+                    # Extract each type of data
+                    if 'degree_centrality' in mol_data and mol_data['degree_centrality'] is not None:
+                        degree_centrality_data[mol_name] = mol_data['degree_centrality']
+                    if 'in_degree' in mol_data and mol_data['in_degree'] is not None:
+                        in_degree_data[mol_name] = mol_data['in_degree']
+                    if 'out_degree' in mol_data and mol_data['out_degree'] is not None:
+                        out_degree_data[mol_name] = mol_data['out_degree']
         
-        if len(comparison_data) > 0:
+        if len(degree_centrality_data) > 0 or len(in_degree_data) > 0 or len(out_degree_data) > 0:
             # Create comparison directory
             comparison_dir = graphs_dir / f"comparison_{timestamp}"
             comparison_dir.mkdir(exist_ok=True)
             
-            print("\nCreating combined degree centrality comparison graph...")
-            create_combined_degree_centrality_comparison(comparison_data, comparison_dir, top_n=5)
+            # Create degree centrality comparison
+            if len(degree_centrality_data) > 0:
+                print("\nCreating combined degree centrality comparison graph...")
+                create_combined_degree_centrality_comparison(degree_centrality_data, comparison_dir, top_n=5)
+            
+            # Create in-degree comparison
+            if len(in_degree_data) > 0:
+                print("\nCreating combined in-degree comparison graph...")
+                create_in_degree_comparison(in_degree_data, comparison_dir, top_n=5)
+            
+            # Create out-degree comparison
+            if len(out_degree_data) > 0:
+                print("\nCreating combined out-degree comparison graph...")
+                create_out_degree_comparison(out_degree_data, comparison_dir, top_n=5)
     
     # Return just the graphs (for backward compatibility)
     return_graphs = {}
@@ -1388,7 +1612,24 @@ def save_extracted_graph(graph, mol_name, graphs_dir, timestamp):
     print(f"\nGenerating degree centrality connections bar graph for {mol_name}...")
     molecule_data = create_degree_centrality_connections_bar_graph(graph, mol_dir, f"{mol_name}_extracted", top_n=5)
     
-    return mol_dir, molecule_data
+    # Create in-degree bar graph
+    print(f"\nGenerating in-degree bar graph for {mol_name}...")
+    in_degree_data = create_in_degree_bar_graph(graph, mol_dir, f"{mol_name}_extracted", top_n=5)
+    
+    # Create out-degree bar graph
+    print(f"\nGenerating out-degree bar graph for {mol_name}...")
+    out_degree_data = create_out_degree_bar_graph(graph, mol_dir, f"{mol_name}_extracted", top_n=5)
+    
+    # Create betweenness centrality bar graph
+    print(f"\nGenerating betweenness centrality bar graph for {mol_name}...")
+    betweenness_data = create_betweenness_centrality_bar_graph(graph, mol_dir, f"{mol_name}_extracted", top_n=5)
+    
+    return mol_dir, {
+        'degree_centrality': molecule_data,
+        'in_degree': in_degree_data,
+        'out_degree': out_degree_data,
+        'betweenness_centrality': betweenness_data
+    }
 
 def recalculate_iterations_relative_to_roots(subgraph, root_nodes, mol_name, verbose=False):
     """
