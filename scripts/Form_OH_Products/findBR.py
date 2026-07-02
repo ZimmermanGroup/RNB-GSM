@@ -446,7 +446,7 @@ if __name__ == "__main__":
 
     
     # MechGen credentials
-    USERNAME = 'paraspb'
-    PASSWORD = '#HeisenBoruah07'
+    USERNAME = ''
+    PASSWORD = ''
     
     process_directory_with_mechgen(base_path, USERNAME, PASSWORD)
