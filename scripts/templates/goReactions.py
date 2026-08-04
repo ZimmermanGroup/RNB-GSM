@@ -4,17 +4,23 @@ import subprocess
 import atmospheric_reactions
 from atmospheric_reactions.Reaction_Class_CPP import Reaction
 from atmospheric_reactions.MoleculeClass import Molecule
+from atmospheric_reactions.run_config import load_config
 from rdkit import Chem
 import pickle
 
 # subprocess.run(['sbatch', f'--array={0-4}', '../../tests/aimnet_degsm.py'])
 
-arrayPath='/home/paraspb/Atmospheric/Atmospheric-Reactions/scripts/templates/job_array_ver1.py'
-path='/export/zimmerman/paraspb/Atmospheric/Atmospheric-Reactions/codes/main/'
-ssmDir='/export/zimmerman/paraspb/Atmospheric/Atmospheric-Reactions/codes/main/ssm/./'
+cfg = load_config()
+
+arrayPath=str(cfg.job_array_script)
+# This script is copied into each Reactant_<i>/ directory (see
+# Iteration_setup.py) and run from there, so `path` is wherever the copy
+# actually lives rather than a fixed location.
+path=Path(__file__).resolve().parent
+ssmDir=f'{cfg.ssm_template_dir}/./'
 
 
-os.chdir(Path(path))
+os.chdir(path)
 filepath=os.path.join(path,'parent.pickle')
 with open(filepath, 'rb') as f:
   parent=pickle.load(f)

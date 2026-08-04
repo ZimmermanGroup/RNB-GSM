@@ -5,6 +5,7 @@ import fnmatch
 from atmospheric_reactions.parseGSMstring import prepareReactant
 from atmospheric_reactions.MoleculeClass import Molecule
 from atmospheric_reactions.getEnergies import getDeltaE, getEa
+from atmospheric_reactions.run_config import load_config, iteration_dir, next_iteration_number
 from updateEaFromCCSD import updatePickle, getEafromCCSD, getEaCorrection
 from normalModeReprocess import enthalpyTS, enthalpyReactant
 import pickle
@@ -425,7 +426,10 @@ def getProductsAddParent(base_path,parent):
                                     file.write(f"Rxn43 (uni isomerization) did not occur\n ")
 
 
-base_path='/home/paraspb/Atmospheric/Atmospheric-Reactions/codes/main/Pentane-test/Iteration-3'
+cfg = load_config()
+# Defaults to the most recently created generation; pass a different
+# iteration number to iteration_dir(cfg, n) below to process an older one.
+base_path = iteration_dir(cfg, next_iteration_number(cfg) - 1)
 for dir,  _, filenames  in os.walk(base_path):
     current_dir_name = os.path.basename(dir)
     # print(filenames)

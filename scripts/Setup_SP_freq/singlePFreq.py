@@ -6,16 +6,17 @@ import subprocess
 from atmospheric_reactions.parseGSMstring import prepareReactant, extract_reactant_ts_product
 from atmospheric_reactions.MoleculeClass import Molecule
 from atmospheric_reactions.getEnergies import getDeltaE, getEa
+from atmospheric_reactions.run_config import REPO_ROOT, load_config, iteration_dir, next_iteration_number
 import pickle
 from rdkit import Chem
 from rdkit.Chem import Draw
 from rdkit.Chem import Descriptors
 
-CCSD_file_dir=Path('/home/paraspb/Atmospheric/Atmospheric-Reactions/scripts/templates/CCSD(T)')
-CCSD_IS_dir=Path('/home/paraspb/Atmospheric/Atmospheric-Reactions/scripts/templates/CCSD(T)_IS')
+CCSD_file_dir=REPO_ROOT / 'scripts' / 'templates' / 'CCSD(T)'
+CCSD_IS_dir=REPO_ROOT / 'scripts' / 'templates' / 'CCSD(T)_IS'
 
-freq_file_dir=Path('/home/paraspb/Atmospheric/Atmospheric-Reactions/scripts/templates/freq')
-freq_file_dir_IS=Path('/home/paraspb/Atmospheric/Atmospheric-Reactions/scripts/templates/freq_IS')
+freq_file_dir=REPO_ROOT / 'scripts' / 'templates' / 'freq'
+freq_file_dir_IS=REPO_ROOT / 'scripts' / 'templates' / 'freq_IS'
 
 def validate_CCSDT(dir,string_file=None):
     rxn_dir=Path(dir)
@@ -107,8 +108,10 @@ def set_up_freq(dir, Freq_file_dir=None, log_path=None):
 
             subprocess.run(['sbatch', 'run.sh'], cwd=freq_dir, check=True)
 
-base_path='/home/paraspb/Atmospheric/Alkane_Oxidation_Process/Automated_Data/isoPentane/Iteration-2/'
-# base_path='/home/paraspb/Atmospheric/Atmospheric-Reactions/codes/main/Pentane-test/Iteration-1/'
+cfg = load_config()
+# Defaults to the most recently created generation; pass a specific
+# iteration number to iteration_dir(cfg, n) below to process an older one.
+base_path = iteration_dir(cfg, next_iteration_number(cfg) - 1)
 log_path = Path(base_path) / "freq_setup_log.txt"
 for dir,  _, filenames  in os.walk(base_path):
     current_dir_name = os.path.basename(dir)

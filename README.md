@@ -99,29 +99,59 @@ RNB-GSM/
 The typical workflow builds a reaction network one generation at a time. A new
 user running an existing workflow would follow these steps.
 
-> ⚠️ **Before running, edit the scripts.** Most scripts in `scripts/` contain
-> **hardcoded absolute paths** (e.g. `/home/paraspb/...`,
-> `/export/zimmerman/...`) and hardcoded input molecules. You must update these
-> to your own paths and target molecule before running. The paths below point
-> out the main things to change in each step. Several scripts also import
-> sibling modules by name (e.g. `updateEaFromCCSD`), so **run each script from
-> inside its own directory.**
+> ℹ️ Several scripts import sibling modules by name (e.g.
+> `updateEaFromCCSD`), so **run each script from inside its own directory.**
+
+### 0. Configure your setup
+
+Scripts under `scripts/` no longer hardcode paths or a target molecule — they
+read a `config.toml` at the repo root instead.
+
+1. Copy the template and fill it in:
+
+   ```bash
+   cp config.example.toml config.toml
+   ```
+
+   Set your parent VOC (`parent_smiles`, `parent_name`) and a
+   `workspace_root` directory for the output tree (this replaces the old,
+   gitignored `/codes` directory). `config.toml` itself is gitignored —
+   it's per-user/per-project.
+
+2. Install `gsm`, built with Q-Chem support via
+   [molecularGSM](https://github.com/ZimmermanGroup/molecularGSM)'s pixi
+   packaging (MKL/OpenBLAS come from conda-forge — no HPC module needed).
+   This is a one-time step that puts `gsm` on your `PATH`:
+
+   ```bash
+   GSM_ENABLE_QCHEM=1 pixi global install \
+       --git https://github.com/ZimmermanGroup/molecularGSM.git
+   ```
+
+3. Copy the bundled SLURM template and edit it for your cluster:
+
+   ```bash
+   cp scripts/templates/ssm/scratch/slurm.sbatch /path/to/your/slurm.sbatch
+   ```
+
+   Fill in the `# EDIT:`-flagged lines (account, partition, walltime, job
+   name, etc.). Then set `config.toml`'s `slurm_template` to the path of
+   your edited copy, and `qchem_env_setup_script` to your Q-Chem environment
+   setup script — the setup scripts render your copy (substituting that
+   script path in) into each reaction directory's `scratch/slurm.sbatch`,
+   replacing the repo's bundled default.
+
+Every step below assumes `config.toml` is filled in and `gsm` is on `PATH`.
 
 ### 1. Set up the first generation of reactions
 
-`scripts/Setup_SEGSM/Initial_setup.py` defines the parent VOC, enumerates its
-reactive sites, creates an `Attack_index_<N>/Rxn_<type>/` directory tree,
-copies the SSM template into each, and submits a SLURM job array to run GSM for
-every reaction type.
+`scripts/Setup_SEGSM/Initial_setup.py` reads the parent VOC from
+`config.toml`, enumerates its reactive sites, creates an
+`<workspace_root>/<parent_name>/iteration_1/Attack_index_<N>/Rxn_<type>/`
+directory tree, copies the SSM template into each, and submits a SLURM job
+array to run GSM for every reaction type.
 
-Edit near the top of the script:
-
-- `alkane = Chem.AddHs(Chem.MolFromSmiles("CCCC(C)C"))` — your parent SMILES
-- `alkaneName` — a label used for the reactant log
-- `arrayPath`, `ssmDir`, `reactDir` — absolute paths to the job-array template,
-  the `ssm/` template directory, and your reactants directory
-
-Then run it on the cluster login node:
+Run it on the cluster login node:
 
 ```bash
 cd scripts/Setup_SEGSM
@@ -151,8 +181,9 @@ single-point and frequency calculations — selects the rate-determining product
 for each pathway, and writes `product.pickle` / product images into each
 reaction directory.
 
-Edit the `base_path` at the bottom of the script to point at your generation's
-directory, then:
+It defaults to the most recently created `iteration_N` directory under
+`config.toml`'s `workspace_root`; edit the `base_path` at the bottom of the
+script if you need to target an older generation. Then:
 
 ```bash
 cd scripts/Pick_GSM_products
@@ -161,12 +192,14 @@ pixi run python pickeProducts_latest.py
 
 ### 3. Iterate to the next generation
 
-`scripts/Setup_SEGSM/Iteration_setup.py` reads the unique products from the
-previous generation (`UniqueProducts.pickle`), skips molecules already
-processed (tracked in `Reactants_Directory/Reactant_*.txt`), and sets up and
-submits the next round of GSM jobs — the same tree-building logic as step 1.
+`scripts/Setup_SEGSM/Iteration_setup.py` auto-detects the next unused
+`iteration_N` directory, reads the unique products from the previous
+generation (`iteration_<N-1>/Products_CCSD(T)/UniqueProducts.pickle`), skips
+molecules already processed (tracked in `Reactants_Directory/Reactant_*.txt`),
+and sets up and submits the next round of GSM jobs — the same tree-building
+logic as step 1.
 
-Edit its paths (`arrayPath`, `goreaction_path`, `ssmDir`, `prodDir`) and run:
+Run:
 
 ```bash
 cd scripts/Setup_SEGSM
@@ -181,8 +214,9 @@ Repeat steps 2–3 for as many generations as desired.
 reaction-network graph (`.graphml`), computes node statistics (e.g. products by
 carbon count), and can apply Ea / mass cutoffs and persistence analysis.
 
-Edit the `root_molecules`, `base_path`, and cutoff parameters in the
-`__main__` block, then:
+The `__main__` block's `root_molecules` and `base_path` derive from
+`config.toml`'s `workspace_root`; edit the molecule names/iteration files and
+cutoff parameters for the run you're analyzing, then:
 
 ```bash
 cd scripts/Analysis
@@ -200,12 +234,19 @@ branching ratios from the SAPRC MechGen web tool for a list of VOCs. See
 
 ---
 
+## Support
+
+This is a research codebase serving one active project first and outside
+users second. The steps above should get a new molecule running, but heavy
+real-world use (new reaction types, unusual molecules, cluster quirks) will
+likely need direct help — contact Paras Boruah.
+
+---
+
 ## Known limitations
 
 This is an early, research-oriented codebase. A few rough edges to be aware of:
 
-- **Hardcoded paths and inputs.** Scripts under `scripts/` embed absolute paths
-  and target molecules; they must be edited before use (see the usage section).
 - **Cluster-specific.** The network-building steps assume SLURM + Q-Chem and
   are not runnable on a standalone machine.
 - **Package name.** The importable package is `atmospheric_reactions` and
@@ -215,5 +256,3 @@ This is an early, research-oriented codebase. A few rough edges to be aware of:
   (e.g. `ase`, `xtb`, `pyGSM`), while some modules (e.g. `config.py`) still
   import them. Not every module will import cleanly in a fresh environment;
   install the extra packages you need for the specific step you're running.
-</content>
-</invoke>

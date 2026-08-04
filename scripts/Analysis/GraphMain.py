@@ -18,6 +18,7 @@ from GraphFormation import(process_combined_graph, process_individual_graph, pro
 from GraphAnalysis import analyze_persistent_centrality, analyze_common_central_elements
 # from GraphVizualizer import ExtractedGraphVisualizer, visualize_extracted_graphs
 from ExportGraphasPickle import export_graph_to_iteration_pickles
+from atmospheric_reactions.run_config import load_config
 
 def main(base_path=None, root_molecules=None, create_individual_graphs=True, 
          create_integrated_graphs=True, perform_persistent_analysis=True,
@@ -284,12 +285,15 @@ if __name__ == '__main__':
     # ea_cutoff = None
     # mass_cutoff = None
     
-    # Define root molecules to process
-    # products_dir2='/Users/paras/Desktop/Atmospheric Project/Repository/Analysis/productsCCSDt/Cl_products/n-Pentane/'
-    # products_dir3='/Users/paras/Desktop/Atmospheric Project/Repository/Analysis/productsCCSDt/Cl_products/iso-Pentane/'
-
-    products_dir2='/Users/paras/Desktop/Atmospheric Project/Repository/Analysis/productsCCSDt/OH_products/n-Pentane/'
-    products_dir3='/Users/paras/Desktop/Atmospheric Project/Repository/Analysis/productsCCSDt/OH_products/iso-Pentane/'
+    # Define root molecules to process. Each entry's *_dir should hold a
+    # parent.pickle plus iterationN_products.pickle files exported for that
+    # molecule (see ExportGraphasPickle.py) — adjust the names/molecules
+    # below for the run you're analyzing. This example analyzes two
+    # molecules from the shared workspace_root; a single-molecule config
+    # only needs one entry, built from cfg.parent_name.
+    cfg = load_config()
+    products_dir2 = str(cfg.workspace_root / "n-Pentane" / "OH_products") + "/"
+    products_dir3 = str(cfg.workspace_root / "iso-Pentane" / "OH_products") + "/"
 
     root_molecules = [
         {
@@ -311,10 +315,10 @@ if __name__ == '__main__':
             ]
         }
     ]
-    
+
     # Run main function with filtering parameters
     main(
-        base_path='/Users/paras/Desktop/Atmospheric Project/Repository/Analysis/CCSD(t)/OH-graph/',
+        base_path=str(cfg.workspace_root / "CCSD(t)" / "OH-graph") + "/",
         root_molecules=root_molecules,
         create_individual_graphs=create_individual,
         create_integrated_graphs=create_integrated,
