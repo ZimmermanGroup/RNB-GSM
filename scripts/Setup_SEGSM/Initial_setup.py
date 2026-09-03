@@ -5,22 +5,32 @@ import subprocess
 import atmospheric_reactions
 from atmospheric_reactions.Reaction_Class_CPP import Reaction
 from atmospheric_reactions.MoleculeClass import Molecule
+from atmospheric_reactions.run_config import (
+    load_config,
+    iteration_dir,
+    reactant_log_path,
+    setup_ssm_template,
+)
 from rdkit import Chem
 from rdkit.Chem import rdMolDescriptors
 
 # subprocess.run(['sbatch', f'--array={0-4}', '../../tests/aimnet_degsm.py'])
 
-alkane=Chem.AddHs(Chem.MolFromSmiles("CCCC(C)C"))
+cfg = load_config()
+
+alkane=Chem.AddHs(Chem.MolFromSmiles(cfg.parent_smiles))
 alkane=Molecule(alkane)
 alkaneIndex= alkane.indicesOfAttack
-alkaneName='2MethylPentane'
+alkaneName=cfg.parent_name
 
 # subprocess.run(['sbatch', f'--array={0-len(alkaneIndex)}', '../../tests/aimnet_degsm.py'])
 
-arrayPath='/home/paraspb/Atmospheric/Atmospheric-Reactions/scripts/templates/job_array_ver1.py'
-path=''
-ssmDir='/export/zimmerman/paraspb/Atmospheric/Atmospheric-Reactions/codes/main/ssm/./'
-reactDir='/home/paraspb/Atmospheric/Atmospheric-Reactions/Reactants_Directory'
+arrayPath=str(cfg.job_array_script)
+
+# Initial_setup.py always builds the first generation: iteration_1.
+path=iteration_dir(cfg, 1)
+path.mkdir(parents=True, exist_ok=True)
+os.chdir(path)
 
 
 filename='parent.pickle'
@@ -29,8 +39,8 @@ filepath=os.path.join(path,filename)
 with open(filepath, 'wb') as f:
   pickle.dump(alkane, f)
 
-reactantLogFile=f'Reactant_Log_{alkaneName}.txt'
-RLfiledir=os.path.join(reactDir,reactantLogFile)
+RLfiledir=reactant_log_path(cfg)
+RLfiledir.parent.mkdir(parents=True, exist_ok=True)
 smile=Chem.MolToSmiles(alkane.molecule, canonical=True)
 with open(RLfiledir,'a') as f:
   f.write(smile + '\n')
@@ -49,12 +59,7 @@ for index in alkaneIndex:
         newDir.mkdir(parents=True,exist_ok=True)
         os.chdir(newDir)
         print(f"is in ",Path.cwd())
-        destDir=Path.cwd()
-        try:
-          subprocess.run(['cp', '-r', ssmDir ,destDir], check=True)
-          print(f"Contents copied from {ssmDir} to {destDir}")
-        except subprocess.CalledProcessError as e:
-          print(f"An error occurred while copying: {e}")
+        setup_ssm_template(cfg, Path.cwd())
 
 
 
@@ -73,12 +78,7 @@ for index in alkaneIndex:
 
         print(f"is in ",Path.cwd())
 
-        destDir=Path.cwd()
-        try:
-          subprocess.run(['cp', '-r', ssmDir ,destDir], check=True)
-          print(f"Contents copied from {ssmDir} to {destDir}")
-        except subprocess.CalledProcessError as e:
-          print(f"An error occurred while copying: {e}")
+        setup_ssm_template(cfg, Path.cwd())
         
         subprocess.run(['sbatch', f'--array={reaction_type}',arrayPath,str(index),str(reaction_type),smile],capture_output=True, text=True)
 
@@ -102,12 +102,7 @@ for index in alkaneIndex:
         os.chdir(newDir)
         reaction_type=31
 
-        destDir=Path.cwd()
-        try:
-          subprocess.run(['cp', '-r', ssmDir ,destDir], check=True)
-          print(f"Contents copied from {ssmDir} to {destDir}")
-        except subprocess.CalledProcessError as e:
-          print(f"An error occurred while copying: {e}")
+        setup_ssm_template(cfg, Path.cwd())
         subprocess.run(['sbatch', f'--array={reaction_type}',arrayPath,str(index),str(reaction_type),smile],capture_output=True, text=True)
 
         os.chdir('../')
@@ -137,12 +132,7 @@ for index in alkaneIndex:
         os.chdir(newDir)
         reaction_type=311
 
-        destDir=Path.cwd()
-        try:
-          subprocess.run(['cp', '-r', ssmDir ,destDir], check=True)
-          print(f"Contents copied from {ssmDir} to {destDir}")
-        except subprocess.CalledProcessError as e:
-          print(f"An error occurred while copying: {e}")
+        setup_ssm_template(cfg, Path.cwd())
         subprocess.run(['sbatch', f'--array={reaction_type}',arrayPath,str(index),str(reaction_type),smile],capture_output=True, text=True)
 
 
@@ -167,12 +157,7 @@ for index in alkaneIndex:
         os.chdir(newDir)
         reaction_type=41
 
-        destDir=Path.cwd()
-        try:
-          subprocess.run(['cp', '-r', ssmDir ,destDir], check=True)
-          print(f"Contents copied from {ssmDir} to {destDir}")
-        except subprocess.CalledProcessError as e:
-          print(f"An error occurred while copying: {e}")
+        setup_ssm_template(cfg, Path.cwd())
         subprocess.run(['sbatch', f'--array={reaction_type}',arrayPath,str(index),str(reaction_type),smile],capture_output=True, text=True)
 
         os.chdir('../')
@@ -182,12 +167,7 @@ for index in alkaneIndex:
         os.chdir(newDir)
         reaction_type=42
 
-        destDir=Path.cwd()
-        try:
-          subprocess.run(['cp', '-r', ssmDir ,destDir], check=True)
-          print(f"Contents copied from {ssmDir} to {destDir}")
-        except subprocess.CalledProcessError as e:
-          print(f"An error occurred while copying: {e}")
+        setup_ssm_template(cfg, Path.cwd())
         subprocess.run(['sbatch', f'--array={reaction_type}',arrayPath,str(index),str(reaction_type),smile],capture_output=True, text=True)
 
         os.chdir('../')
@@ -197,12 +177,7 @@ for index in alkaneIndex:
         os.chdir(newDir)
         reaction_type=43
 
-        destDir=Path.cwd()
-        try:
-          subprocess.run(['cp', '-r', ssmDir ,destDir], check=True)
-          print(f"Contents copied from {ssmDir} to {destDir}")
-        except subprocess.CalledProcessError as e:
-          print(f"An error occurred while copying: {e}")
+        setup_ssm_template(cfg, Path.cwd())
         subprocess.run(['sbatch', f'--array={reaction_type}',arrayPath,str(index),str(reaction_type),smile],capture_output=True, text=True)
 
         os.chdir('../')

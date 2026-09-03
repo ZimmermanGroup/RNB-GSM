@@ -6,13 +6,14 @@ import subprocess
 from atmospheric_reactions.parseGSMstring import prepareReactant, extract_reactant_ts_product
 from atmospheric_reactions.MoleculeClass import Molecule
 from atmospheric_reactions.getEnergies import getDeltaE, getEa
+from atmospheric_reactions.run_config import REPO_ROOT, load_config, iteration_dir, next_iteration_number
 import pickle
 from rdkit import Chem
 from rdkit.Chem import Draw
 from rdkit.Chem import Descriptors
 
-CCSD_file_dir=Path('/home/paraspb/Atmospheric/Atmospheric-Reactions/scripts/templates/CCSD(T)')
-CCSD_IS_dir=Path('/home/paraspb/Atmospheric/Atmospheric-Reactions/scripts/templates/CCSD(T)_IS')
+CCSD_file_dir=REPO_ROOT / 'scripts' / 'templates' / 'CCSD(T)'
+CCSD_IS_dir=REPO_ROOT / 'scripts' / 'templates' / 'CCSD(T)_IS'
 
 
 def checkIfCalcRunning(path):
@@ -126,7 +127,11 @@ def set_up_CCSDT(dir,spin,string_file=None, log_path=None,ccsd_file_dir=None):
 
         subprocess.run(['sbatch', 'run.sh'], cwd=TS_dir, check=True)
 
-base_path='/home/paraspb/Atmospheric/Atmospheric-Reactions/codes/main/Pentane-test/Iteration-3/Reactant_12/Attack_index_0'
+cfg = load_config()
+# Defaults to the most recently created generation. Narrow this to a
+# specific Reactant_<i>/Attack_index_<n> subdirectory if you only want to
+# (re)run CCSD(T) setup for one reaction site.
+base_path = iteration_dir(cfg, next_iteration_number(cfg) - 1)
 log_path = Path(base_path) / "ccsd_setup_log.txt"
 for dir,  _, filenames  in os.walk(base_path):
     current_dir_name = os.path.basename(dir)

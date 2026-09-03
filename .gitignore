@@ -163,4 +163,7 @@ cython_debug/
 # pixi environments
 .pixi
 
-/codes 
+/codes
+
+# Per-user run configuration (copy config.example.toml to config.toml and edit)
+/config.toml 

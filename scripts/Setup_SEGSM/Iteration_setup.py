@@ -4,6 +4,13 @@ import subprocess
 import atmospheric_reactions
 from atmospheric_reactions.Reaction_Class_CPP import Reaction
 from atmospheric_reactions.MoleculeClass import Molecule
+from atmospheric_reactions.run_config import (
+    load_config,
+    iteration_dir,
+    reactant_log_path,
+    setup_ssm_template,
+    next_iteration_number,
+)
 from rdkit import Chem
 import pickle
 from rdkit.Chem import Draw,rdMolDescriptors
@@ -15,17 +22,23 @@ import fnmatch
 
 # subprocess.run(['sbatch', f'--array={0-len(alkaneIndex)}', '../../tests/aimnet_degsm.py'])
 
-arrayPath='/home/paraspb/Atmospheric/Atmospheric-Reactions/scripts/templates/job_array_ver1.py'
-goreaction_path='/home/paraspb/Atmospheric/Atmospheric-Reactions/scripts/templates/goReactions.py'
-path=''
-ssmDir='/export/zimmerman/paraspb/Atmospheric/Atmospheric-Reactions/codes/main/ssm/./'
-prodDir='/home/paraspb/Atmospheric/Atmospheric-Reactions/Reactants_Directory/'
+cfg = load_config()
 
+arrayPath=str(cfg.job_array_script)
+goreaction_path=str(cfg.goreaction_script)
+
+iterationNumber = next_iteration_number(cfg)
+path = iteration_dir(cfg, iterationNumber)
+path.mkdir(parents=True, exist_ok=True)
+prodDir=str(cfg.reactants_dir)
+
+# Unique products from the previous generation feed this one.
+previousProductsDir = iteration_dir(cfg, iterationNumber - 1) / 'Products_CCSD(T)'
 
 reactants=[]
 all_reactants=[]
 pastReactant=[]
-filepath=os.path.join(path,'UniqueProducts.pickle')
+filepath=os.path.join(previousProductsDir,'UniqueProducts.pickle')
 # picklefile=open(filepath,'rb')
 with open(filepath, 'rb') as f:
   while True:
@@ -34,8 +47,8 @@ with open(filepath, 'rb') as f:
           except EOFError:
               break
 # print(reactants)
-reactantLogFile='Reactant_Log_2MethylPentane.txt'
-RLfiledir=os.path.join(prodDir,reactantLogFile)
+RLfiledir=reactant_log_path(cfg)
+RLfiledir.parent.mkdir(parents=True, exist_ok=True)
 with open(RLfiledir,'a') as f:
   pass
 for dirpath, _, filenames in os.walk(prodDir):
@@ -100,12 +113,7 @@ for reactant in reactants:
       newDir.mkdir(parents=True,exist_ok=True)
       os.chdir(newDir)
       print(f"is in ",Path.cwd())
-      destDir=Path.cwd()
-      try:
-        subprocess.run(['cp', '-r', ssmDir ,destDir], check=True)
-        print(f"Contents copied from {ssmDir} to {destDir}")
-      except subprocess.CalledProcessError as e:
-        print(f"An error occurred while copying: {e}")
+      setup_ssm_template(cfg, Path.cwd())
 
       # reaction=Reaction(reaction=reaction_type, molecule=alkane.molecule, index=index)
       # reaction.perform()
@@ -126,12 +134,7 @@ for reactant in reactants:
 
       print(f"is in ",Path.cwd())
 
-      destDir=Path.cwd()
-      try:
-        subprocess.run(['cp', '-r', ssmDir ,destDir], check=True)
-        print(f"Contents copied from {ssmDir} to {destDir}")
-      except subprocess.CalledProcessError as e:
-        print(f"An error occurred while copying: {e}")
+      setup_ssm_template(cfg, Path.cwd())
       
       subprocess.run(['sbatch', f'--array={reaction_type}',arrayPath,str(index),str(reaction_type),smile],capture_output=True, text=True)
 
@@ -155,12 +158,7 @@ for reactant in reactants:
       os.chdir(newDir)
       reaction_type=31
 
-      destDir=Path.cwd()
-      try:
-        subprocess.run(['cp', '-r', ssmDir ,destDir], check=True)
-        print(f"Contents copied from {ssmDir} to {destDir}")
-      except subprocess.CalledProcessError as e:
-        print(f"An error occurred while copying: {e}")
+      setup_ssm_template(cfg, Path.cwd())
       subprocess.run(['sbatch', f'--array={reaction_type}',arrayPath,str(index),str(reaction_type),smile],capture_output=True, text=True)
 
       os.chdir('../')
@@ -187,12 +185,7 @@ for reactant in reactants:
       os.chdir(newDir)
       reaction_type=311
 
-      destDir=Path.cwd()
-      try:
-        subprocess.run(['cp', '-r', ssmDir ,destDir], check=True)
-        print(f"Contents copied from {ssmDir} to {destDir}")
-      except subprocess.CalledProcessError as e:
-        print(f"An error occurred while copying: {e}")
+      setup_ssm_template(cfg, Path.cwd())
       subprocess.run(['sbatch', f'--array={reaction_type}',arrayPath,str(index),str(reaction_type),smile],capture_output=True, text=True)
 
 
@@ -217,12 +210,7 @@ for reactant in reactants:
       os.chdir(newDir)
       reaction_type=41
 
-      destDir=Path.cwd()
-      try:
-        subprocess.run(['cp', '-r', ssmDir ,destDir], check=True)
-        print(f"Contents copied from {ssmDir} to {destDir}")
-      except subprocess.CalledProcessError as e:
-        print(f"An error occurred while copying: {e}")
+      setup_ssm_template(cfg, Path.cwd())
       subprocess.run(['sbatch', f'--array={reaction_type}',arrayPath,str(index),str(reaction_type),smile],capture_output=True, text=True)
 
       os.chdir('../')
@@ -232,12 +220,7 @@ for reactant in reactants:
       os.chdir(newDir)
       reaction_type=42
 
-      destDir=Path.cwd()
-      try:
-        subprocess.run(['cp', '-r', ssmDir ,destDir], check=True)
-        print(f"Contents copied from {ssmDir} to {destDir}")
-      except subprocess.CalledProcessError as e:
-        print(f"An error occurred while copying: {e}")
+      setup_ssm_template(cfg, Path.cwd())
       subprocess.run(['sbatch', f'--array={reaction_type}',arrayPath,str(index),str(reaction_type),smile],capture_output=True, text=True)
 
       os.chdir('../')
@@ -247,12 +230,7 @@ for reactant in reactants:
       os.chdir(newDir)
       reaction_type=43
 
-      destDir=Path.cwd()
-      try:
-        subprocess.run(['cp', '-r', ssmDir ,destDir], check=True)
-        print(f"Contents copied from {ssmDir} to {destDir}")
-      except subprocess.CalledProcessError as e:
-        print(f"An error occurred while copying: {e}")
+      setup_ssm_template(cfg, Path.cwd())
       subprocess.run(['sbatch', f'--array={reaction_type}',arrayPath,str(index),str(reaction_type),smile],capture_output=True, text=True)
 
       os.chdir('../')

@@ -1,0 +1,29 @@
+# config.toml — copy this file to config.toml (repo root) and edit for your
+# setup. config.toml itself is gitignored since it's per-user/per-project.
+#
+# Loaded by src/atmospheric_reactions/run_config.py via stdlib tomllib.
+
+# The parent VOC to explore, as a SMILES string, and a short label used to
+# name its workspace directory and reactant log.
+parent_smiles = "CCCC(C)C"
+parent_name   = "2MethylPentane"
+
+# Root directory where per-molecule iteration trees are written, e.g.
+# <workspace_root>/<parent_name>/iteration_1/Attack_index_0/Rxn_1/...
+# This replaces the old top-level /codes directory.
+workspace_root = "/path/to/your/output/tree"
+
+# Your own edited copy of the SLURM template (start from
+# scripts/templates/ssm/scratch/slurm.sbatch, which has EDIT: comments
+# marking what to change for your cluster). This file is copied into each
+# Rxn_<type> directory in place of the repo's bundled default.
+slurm_template = "/path/to/your/edited/slurm.sbatch"
+
+# Script that sets up your Q-Chem environment (module loads, env vars,
+# license server, etc.), sourced from the SLURM template before GSM runs.
+qchem_env_setup_script = "/path/to/your/qchem/env/setup/script"
+
+# Optional overrides — default to the repo's own bundled copies, so you only
+# need these if you're keeping SSM/reactant-log files somewhere else.
+# ssm_template_dir = "scripts/templates/ssm"
+# reactants_dir = "Reactants_Directory"

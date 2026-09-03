@@ -4,6 +4,7 @@ import fnmatch
 import pickle
 from rdkit.Chem import Draw
 from atmospheric_reactions.drawMolLineage import getLineage
+from atmospheric_reactions.run_config import load_config, iteration_dir, reactant_log_path, next_iteration_number
 from pathlib import Path
 from rdkit.Chem import Descriptors
 
@@ -70,9 +71,8 @@ def prepareIterProduct(path):
     parent=[]
     stableProducts=[]
     product_info = []  # Store product info including source path
-    reactDir='/home/paraspb/Atmospheric/Atmospheric-Reactions/codes/main/Reactants_Directory/'
-    reactantLogFile='Reactant_Log_Pentane_2.txt'
-    RLfiledir=os.path.join(reactDir,reactantLogFile)
+    RLfiledir=reactant_log_path(cfg)
+    RLfiledir.parent.mkdir(parents=True, exist_ok=True)
     with open(RLfiledir,'a') as f:
         pass
     with open(RLfiledir,'rb') as f:
@@ -380,8 +380,10 @@ def prepareIterProduct(path):
     
     return products, unique_mols, stableProducts, duplicate_mols
 
-# base_path='/home/paraspb/Atmospheric/Atmospheric-Reactions/codes/main/Pentane-test/Iteration-3/'
-base_path="/home/paraspb/Atmospheric/Alkane_Oxidation_Process/Automated_Data/isoPentane/Iteration-3/"
+cfg = load_config()
+# Defaults to the most recently created generation; pass a different
+# iteration number to iteration_dir(cfg, n) below to process an older one.
+base_path = iteration_dir(cfg, next_iteration_number(cfg) - 1)
 
 products, products_reactants,stabProds,duplicateMols=prepareIterProduct(base_path)
 

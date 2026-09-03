@@ -1,7 +1,14 @@
-#!/home/paraspb/Atmospheric/Atmospheric-Reactions/.conda/bin/python
-#SBATCH -p zimIntel --job-name=paraspb
-#SBATCH -c8
-#SBATCH --time=1-00:00:00
+#!/usr/bin/env python3
+# This script is submitted directly to `sbatch` (see Initial_setup.py /
+# Iteration_setup.py), so the shebang above picks the interpreter. It relies
+# on `python3` resolving to the pixi environment's interpreter, which is
+# true as long as the submitting shell has the pixi env active (e.g. run
+# Initial_setup.py / Iteration_setup.py from inside `pixi shell`, or via
+# `pixi run python ...` — sbatch inherits the submitting shell's environment
+# by default).
+#SBATCH -p your_partition --job-name=gsm_array   # EDIT: your cluster partition/QOS
+#SBATCH -c8                                      # EDIT: cores per task
+#SBATCH --time=1-00:00:00                        # EDIT: walltime
 #SBATCH --output=job.out
 #SBATCH --error=job.err
 #SBATCH --array=0
