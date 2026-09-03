@@ -87,7 +87,8 @@ RNB-GSM/
 │   ├── Pick_GSM_products/       # Parse GSM output, pick favored products
 │   ├── Setup_SP_freq/           # Single-point / frequency job setup
 │   ├── Form_OH_Products/        # OH branching ratios (SAPRC MechGen scraper)
-│   ├── Analysis/                # Build + visualize the reaction-network graph
+│   ├── Network_Builder/         # Assemble the reaction-network graph
+│   ├── Analysis/                # Analyze + visualize a built graph
 │   └── templates/               # SLURM job array + Q-Chem / SSM templates
 └── Reactants_Directory/         # Logs of molecules already processed
 ```
@@ -208,23 +209,39 @@ pixi run python Iteration_setup.py
 
 Repeat steps 2–3 for as many generations as desired.
 
-### 4. Build and analyze the reaction network
+### 4. Build the reaction network
 
-`scripts/Analysis/GraphMain.py` assembles the collected products into a
-reaction-network graph (`.graphml`), computes node statistics (e.g. products by
-carbon count), and can apply Ea / mass cutoffs and persistence analysis.
+`scripts/Network_Builder/GraphMain.py` assembles the collected products into a
+reaction-network graph: it loads each generation's product pickles,
+deduplicates species by SMILES, gives each species an edge from its
+lowest-barrier parent, and writes the network as `.graphml` / `.gexf` plus
+per-generation pickles and carbon-count statistics.
 
-The `__main__` block's `root_molecules` and `base_path` derive from
-`config.toml`'s `workspace_root`; edit the molecule names/iteration files and
-cutoff parameters for the run you're analyzing, then:
+The molecule list, output directory, Ea / mass cutoffs and processing toggles
+all come from `config.toml`'s `[network_builder]` table — no Python editing.
+Fill that in, then:
 
 ```bash
-cd scripts/Analysis
+cd scripts/Network_Builder
 pixi run python GraphMain.py
 ```
 
-See the many `*.md` guides in `scripts/Analysis/` for details on the graph and
-visualization options.
+See `scripts/Network_Builder/README.md` for the settings and outputs.
+
+### 5. Analyze the network
+
+`scripts/Analysis/analyze_built_graphs.py` reads the graphs the builder wrote
+and produces the centrality, Laplacian, degree and persistence analyses:
+
+```bash
+cd scripts/Analysis
+pixi run python analyze_built_graphs.py
+```
+
+The two steps are separate on purpose — the analysis re-reads the `.graphml`,
+so it can be re-run with different parameters without rebuilding the network.
+See `scripts/Analysis/README.md` for what the metrics mean and what the other
+single-purpose analysis scripts do.
 
 ### Optional: OH branching ratios
 

@@ -136,3 +136,86 @@ def next_iteration_number(cfg: RunConfig) -> int:
                 if suffix.isdigit():
                     existing.append(int(suffix))
     return max(existing, default=0) + 1
+
+
+@dataclass
+class NetworkBuilderConfig:
+    """Settings for the reaction-network builder (scripts/Network_Builder).
+
+    These used to be hardcoded literals in GraphMain.py's __main__ block: the
+    molecule list, the output subdirectory, the Ea/mass cutoffs and the
+    processing toggles. They now live in config.toml's [network_builder]
+    table so a run can be described without editing Python.
+    """
+
+    base_path: Path
+    root_molecules: list[dict]
+    run_label: str = "1"
+    ea_cutoff: float | None = None
+    mass_cutoff: float | None = None
+    max_iterations: int = 3
+    extract_from_combined: bool = True
+    create_individual_graphs: bool = False
+    create_integrated_graphs: bool = False
+
+
+def load_network_builder_config(
+    cfg: RunConfig, config_path: Path | str | None = None
+) -> NetworkBuilderConfig:
+    """Load the [network_builder] table, resolved against cfg.workspace_root.
+
+    Each [[network_builder.molecule]] entry names a products directory holding
+    a parent.pickle plus iteration{N}_products.pickle files; this expands them
+    into the {"name", "root_file", "iteration_files"} dicts the build functions
+    already expect, so no build code needs to know about config.toml.
+    """
+    path = Path(config_path) if config_path is not None else DEFAULT_CONFIG_PATH
+    if not path.exists():
+        raise FileNotFoundError(
+            f"No config file found at {path}. Copy config.example.toml to "
+            "config.toml at the repo root and fill in your setup."
+        )
+
+    with open(path, "rb") as f:
+        data = tomllib.load(f)
+
+    if "network_builder" not in data:
+        raise KeyError(
+            f"No [network_builder] table in {path}. See config.example.toml "
+            "for the settings the network builder needs."
+        )
+    section = data["network_builder"]
+
+    molecules = section.get("molecule", [])
+    if not molecules:
+        raise KeyError(
+            "[network_builder] needs at least one [[network_builder.molecule]] "
+            "entry naming the molecule and its products_dir."
+        )
+
+    max_iterations = section.get("max_iterations", 3)
+    root_molecules = []
+    for entry in molecules:
+        products_dir = cfg.workspace_root / entry["products_dir"]
+        root_molecules.append(
+            {
+                "name": entry["name"],
+                "root_file": str(products_dir / "parent.pickle"),
+                "iteration_files": [
+                    str(products_dir / f"iteration{i}_products.pickle")
+                    for i in range(1, max_iterations + 1)
+                ],
+            }
+        )
+
+    return NetworkBuilderConfig(
+        base_path=cfg.workspace_root / section["output_dir"],
+        root_molecules=root_molecules,
+        run_label=str(section.get("run_label", "1")),
+        ea_cutoff=section.get("ea_cutoff"),
+        mass_cutoff=section.get("mass_cutoff"),
+        max_iterations=max_iterations,
+        extract_from_combined=section.get("extract_from_combined", True),
+        create_individual_graphs=section.get("create_individual_graphs", False),
+        create_integrated_graphs=section.get("create_integrated_graphs", False),
+    )

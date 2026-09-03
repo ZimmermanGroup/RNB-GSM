@@ -15,13 +15,11 @@ from io import BytesIO
 from GraphFormation import(process_combined_graph, process_individual_graph, process_integrated_graphs,
                            extract_individual_graphs_from_combined,debug_cross_connections,
                            analyze_graph_node_statistics)
-from GraphAnalysis import analyze_persistent_centrality, analyze_common_central_elements
-# from GraphVizualizer import ExtractedGraphVisualizer, visualize_extracted_graphs
 from ExportGraphasPickle import export_graph_to_iteration_pickles
-from atmospheric_reactions.run_config import load_config
+from atmospheric_reactions.run_config import load_config, load_network_builder_config
 
-def main(base_path=None, root_molecules=None, create_individual_graphs=True, 
-         create_integrated_graphs=True, perform_persistent_analysis=True,
+def main(base_path=None, root_molecules=None, run_label="1",
+         create_individual_graphs=True, create_integrated_graphs=True,
          extract_from_combined=True, ea_cutoff=None, mass_cutoff=None):
     """Main function to process multiple root molecules."""
     
@@ -38,9 +36,8 @@ def main(base_path=None, root_molecules=None, create_individual_graphs=True,
     logs_dir = base_path / "logs"
     logs_dir.mkdir(exist_ok=True,parents=True)
     
-    # Create a timestamped log file
-    # timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-    timestamp = 1
+    # Suffix on every output directory, from config.toml's run_label.
+    timestamp = run_label
     log_file = logs_dir / f"pathway_creation_{timestamp}.log"
     
     with open(log_file, 'w') as log:
@@ -59,7 +56,6 @@ def main(base_path=None, root_molecules=None, create_individual_graphs=True,
             print(f"  Extract from combined: {extract_from_combined}")
             print(f"  Create individual: {create_individual_graphs}")
             print(f"  Create integrated: {create_integrated_graphs}")
-            print(f"  Perform persistent analysis: {perform_persistent_analysis}")
             print()
             
             # ✅ ADD CUTOFF INFO TO LOG
@@ -165,12 +161,7 @@ def main(base_path=None, root_molecules=None, create_individual_graphs=True,
                         # List what was extracted
                         for mol_name, graph in extracted_graphs.items():
                             print(f"  - {mol_name}: {len(graph.nodes())} nodes, {len(graph.edges())} edges")
-                        
-                        # Add visualization
-                        print("\n=== Creating Enhanced Visualizations for Extracted Graphs ===")
-                        viz_output_dir = graphs_dir / f"visualizations_{timestamp}"
-                        # visualize_extracted_graphs(extracted_graphs, viz_output_dir)
-                        
+
                     else:
                         print("❌ No graphs were extracted!")
                         
@@ -192,46 +183,6 @@ def main(base_path=None, root_molecules=None, create_individual_graphs=True,
                 print("\n=== Processing Integrated Graphs (With Cross-Connections) ===")
                 process_integrated_graphs(base_path, root_molecules, graphs_dir, timestamp)
                     
-            # Perform persistent topology analysis if requested
-            if perform_persistent_analysis and len(root_molecules) > 1:
-                # Determine which graphs to use for analysis
-                if extract_from_combined and not create_individual_graphs:
-                    print("\n=== Performing Persistent Analysis on Extracted Graphs ===")
-                    # For extracted graphs, we need to create temporary directories matching the expected pattern
-                    temp_dirs = []
-                    for mol_name in extracted_graphs.keys():
-                        # Create temporary symlink or copy for analysis
-                        extracted_dir = graphs_dir / f"{mol_name}_extracted_{timestamp}"
-                        analysis_dir = graphs_dir / f"{mol_name}_{timestamp}"
-                        
-                        if extracted_dir.exists() and not analysis_dir.exists():
-                            # Create symlink for analysis compatibility
-                            try:
-                                analysis_dir.symlink_to(extracted_dir)
-                                temp_dirs.append(analysis_dir)
-                                print(f"Created analysis link: {analysis_dir} -> {extracted_dir}")
-                            except OSError:
-                                # If symlink fails, skip this molecule for persistent analysis
-                                print(f"Could not create analysis link for {mol_name}")
-                                continue
-                    
-                    # Run analysis
-                    analyze_persistent_centrality(root_molecules, graphs_dir, timestamp)
-                    analyze_common_central_elements(root_molecules, graphs_dir, timestamp)
-                    
-                    # Clean up temporary links
-                    for temp_dir in temp_dirs:
-                        if temp_dir.is_symlink():
-                            temp_dir.unlink()
-                            print(f"Cleaned up temporary link: {temp_dir}")
-                            
-                elif create_individual_graphs:
-                    print("\n=== Performing Persistent Analysis on Individual Graphs ===")
-                    analyze_persistent_centrality(root_molecules, graphs_dir, timestamp)
-                    analyze_common_central_elements(root_molecules, graphs_dir, timestamp)
-                else:
-                    print("\nSkipping persistent analysis - no individual graphs available")
-                
         finally:
             # Restore original output
             sys.stdout = original_stdout
@@ -265,65 +216,21 @@ def main(base_path=None, root_molecules=None, create_individual_graphs=True,
         for mol_data in root_molecules:
             mol_name = mol_data["name"]
             print(f"  - {mol_name}_integrated_{timestamp}/")
-    
-    if perform_persistent_analysis:
-        print("✓ Persistent topology analysis")
-        print("✓ Common central elements analysis")
 
 if __name__ == '__main__':
-    # Hardcoded processing options
-    create_individual = False
-    create_integrated = False
-    extract_from_combined = True
-    perform_persistent = True
-    
-    # ✅ ADD CUTOFF PARAMETERS
-    ea_cutoff = 30       # Maximum Ea value (kcal/mol) - molecules with Ea <= 30
-    mass_cutoff = 0    # mass tuned to get HCHO and above
-
-    # Set to None to disable filtering
-    # ea_cutoff = None
-    # mass_cutoff = None
-    
-    # Define root molecules to process. Each entry's *_dir should hold a
-    # parent.pickle plus iterationN_products.pickle files exported for that
-    # molecule (see ExportGraphasPickle.py) — adjust the names/molecules
-    # below for the run you're analyzing. This example analyzes two
-    # molecules from the shared workspace_root; a single-molecule config
-    # only needs one entry, built from cfg.parent_name.
+    # Every setting below comes from config.toml's [network_builder] table —
+    # the molecule list, the output directory, the Ea/mass cutoffs and the
+    # processing toggles. See config.example.toml for what each one does.
     cfg = load_config()
-    products_dir2 = str(cfg.workspace_root / "n-Pentane" / "OH_products") + "/"
-    products_dir3 = str(cfg.workspace_root / "iso-Pentane" / "OH_products") + "/"
+    nb = load_network_builder_config(cfg)
 
-    root_molecules = [
-        {
-            "name": "n-Pentane",
-            "root_file": f"{products_dir2}parent.pickle",
-            "iteration_files": [
-                f"{products_dir2}iteration1_products.pickle",
-                f"{products_dir2}iteration2_products.pickle",
-                f"{products_dir2}iteration3_products.pickle"
-            ]
-        },
-        {
-            "name": "isopentane",
-            "root_file": f"{products_dir3}parent.pickle",
-            "iteration_files": [
-                f"{products_dir3}iteration1_products.pickle",
-                f"{products_dir3}iteration2_products.pickle",
-                f"{products_dir3}iteration3_products.pickle"
-            ]
-        }
-    ]
-
-    # Run main function with filtering parameters
     main(
-        base_path=str(cfg.workspace_root / "CCSD(t)" / "OH-graph") + "/",
-        root_molecules=root_molecules,
-        create_individual_graphs=create_individual,
-        create_integrated_graphs=create_integrated,
-        perform_persistent_analysis=perform_persistent,
-        extract_from_combined=extract_from_combined,
-        ea_cutoff=ea_cutoff,
-        mass_cutoff=mass_cutoff
+        base_path=nb.base_path,
+        root_molecules=nb.root_molecules,
+        run_label=nb.run_label,
+        create_individual_graphs=nb.create_individual_graphs,
+        create_integrated_graphs=nb.create_integrated_graphs,
+        extract_from_combined=nb.extract_from_combined,
+        ea_cutoff=nb.ea_cutoff,
+        mass_cutoff=nb.mass_cutoff,
     )

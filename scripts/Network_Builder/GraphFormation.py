@@ -12,11 +12,6 @@ from math import inf
 from rdkit.Chem import Draw, rdDepictor, rdMolDescriptors
 from PIL import Image
 from io import BytesIO
-from GraphAnalysis import save_laplacian_matrix, save_centrality_visualizations, analyze_cross_metric_centrality
-from Graph_analysis_Viz import (create_degree_centrality_connections_bar_graph, create_combined_degree_centrality_comparison,
-                                 create_in_degree_bar_graph, create_out_degree_bar_graph,
-                                 create_in_degree_comparison, create_out_degree_comparison,
-                                 create_betweenness_centrality_bar_graph, create_combined_betweenness_centrality_comparison)
 from ExportGraphasPickle import export_graph_to_iteration_pickles,test_exported_pickle_files
 
 
@@ -698,23 +693,12 @@ def process_combined_graph(base_path, root_molecules, graphs_dir, timestamp, ea_
     combined_dir = graphs_dir / f"combined_{timestamp}"
     combined_dir.mkdir(exist_ok=True)
 
-    # Perform analysis silently
-    if verbose:
-        print("\nPerforming cross-metric analysis for combined graph...")
-    cross_metric_dir = analyze_cross_metric_centrality(nx_graph, combined_dir, "combined")
-    
     graph_file = combined_dir / f"reaction_network_combined.graphml"
     nx.write_graphml(nx_graph, str(graph_file))
     
     # Save Gephi compatible format
     gephi_file = combined_dir / f"reaction_network_combined.gexf"
     nx.write_gexf(nx_graph, str(gephi_file))
-
-    # Calculate and save Laplacian matrix
-    laplacian_matrix = save_laplacian_matrix(nx_graph, combined_dir, "combined")
-    
-    # Save molecule images for centrality analysis
-    centrality_dir = save_centrality_visualizations(nx_graph, combined_dir, "combined")
 
     # Clean up temporary file
     if combined_root_file.exists():
@@ -937,19 +921,6 @@ def process_individual_graph(mol_data, graphs_dir, timestamp, ea_cutoff=None, ma
     gephi_file = mol_dir / f"reaction_network_{mol_name}.gexf"
     nx.write_gexf(nx_graph, str(gephi_file))
     print(f"{mol_name} graph saved in Gephi format to {gephi_file}")
-
-    # Calculate and save Laplacian matrix
-    laplacian_matrix = save_laplacian_matrix(nx_graph, mol_dir, mol_name)
-    
-    # Save molecule images for centrality analysis
-    print(f"\nGenerating centrality visualizations for {mol_name}...")
-    centrality_dir = save_centrality_visualizations(nx_graph, mol_dir, mol_name)
-    print(f"{mol_name} centrality visualizations saved to {centrality_dir}")
-    
-    # Add cross-metric analysis for this individual molecule
-    print(f"\nPerforming cross-metric analysis for {mol_name}...")
-    cross_metric_dir = analyze_cross_metric_centrality(nx_graph, mol_dir, mol_name)
-    print(f"{mol_name} cross-metric analysis saved to {cross_metric_dir}")
     
     return nx_graph
 
@@ -1109,19 +1080,6 @@ def process_integrated_graphs(base_path, root_molecules, graphs_dir, timestamp):
         gephi_file = mol_dir / f"integrated_network_{mol_name}.gexf"
         nx.write_gexf(nx_graph, str(gephi_file))
         print(f"Integrated {mol_name} graph saved in Gephi format to {gephi_file}")
-
-        # Calculate and save Laplacian matrix
-        laplacian_matrix = save_laplacian_matrix(nx_graph, mol_dir, f"{mol_name}_integrated")
-        
-        # Save molecule images for centrality analysis
-        print(f"\nGenerating centrality visualizations for integrated {mol_name}...")
-        centrality_dir = save_centrality_visualizations(nx_graph, mol_dir, f"{mol_name}_integrated")
-        print(f"Integrated {mol_name} centrality visualizations saved to {centrality_dir}")
-        
-        # Add cross-metric analysis for this integrated molecule graph
-        print(f"\nPerforming cross-metric analysis for integrated {mol_name}...")
-        cross_metric_dir = analyze_cross_metric_centrality(nx_graph, mol_dir, f"{mol_name}_integrated")
-        print(f"Integrated {mol_name} cross-metric analysis saved to {cross_metric_dir}")
         
         # Save to dictionary
         integrated_graphs[mol_name] = nx_graph
@@ -1435,14 +1393,11 @@ def extract_individual_graphs_from_combined(combined_graph, root_molecules, grap
         # Export to pickle files
         savedFiles = export_graph_to_iteration_pickles(individual_subgraph, graphs_dir, mol_name=mol_name)
         
-        # Save the extracted graph and get molecule data for comparison
-        mol_dir, molecule_data = save_extracted_graph(individual_subgraph, mol_name, graphs_dir, timestamp)
+        # Save the extracted graph
+        mol_dir = save_extracted_graph(individual_subgraph, mol_name, graphs_dir, timestamp)
         
-        # Store the extracted graph and its data
-        extracted_graphs[mol_name] = {
-            'graph': individual_subgraph,
-            'molecule_data': molecule_data
-        }
+        # Store the extracted graph
+        extracted_graphs[mol_name] = individual_subgraph
         
         # Collect statistics
         num_nodes = len(individual_subgraph.nodes())
@@ -1479,54 +1434,8 @@ def extract_individual_graphs_from_combined(combined_graph, root_molecules, grap
     print(f"Total graphs extracted: {len(extracted_graphs)}")
     print("="*80 + "\n")
     
-    # Create combined comparison graph if we have multiple extracted graphs with data
-    if len(extracted_graphs) > 1:
-        # Prepare data for comparison (extract molecule_data from each graph)
-        degree_centrality_data = {}
-        in_degree_data = {}
-        out_degree_data = {}
-        
-        for mol_name, graph_info in extracted_graphs.items():
-            if isinstance(graph_info, dict) and 'molecule_data' in graph_info:
-                mol_data = graph_info['molecule_data']
-                if mol_data is not None and isinstance(mol_data, dict):
-                    # Extract each type of data
-                    if 'degree_centrality' in mol_data and mol_data['degree_centrality'] is not None:
-                        degree_centrality_data[mol_name] = mol_data['degree_centrality']
-                    if 'in_degree' in mol_data and mol_data['in_degree'] is not None:
-                        in_degree_data[mol_name] = mol_data['in_degree']
-                    if 'out_degree' in mol_data and mol_data['out_degree'] is not None:
-                        out_degree_data[mol_name] = mol_data['out_degree']
-        
-        if len(degree_centrality_data) > 0 or len(in_degree_data) > 0 or len(out_degree_data) > 0:
-            # Create comparison directory
-            comparison_dir = graphs_dir / f"comparison_{timestamp}"
-            comparison_dir.mkdir(exist_ok=True)
-            
-            # Create degree centrality comparison
-            if len(degree_centrality_data) > 0:
-                print("\nCreating combined degree centrality comparison graph...")
-                create_combined_degree_centrality_comparison(degree_centrality_data, comparison_dir, top_n=5)
-            
-            # Create in-degree comparison
-            if len(in_degree_data) > 0:
-                print("\nCreating combined in-degree comparison graph...")
-                create_in_degree_comparison(in_degree_data, comparison_dir, top_n=5)
-            
-            # Create out-degree comparison
-            if len(out_degree_data) > 0:
-                print("\nCreating combined out-degree comparison graph...")
-                create_out_degree_comparison(out_degree_data, comparison_dir, top_n=5)
-    
-    # Return just the graphs (for backward compatibility)
-    return_graphs = {}
-    for mol_name, graph_info in extracted_graphs.items():
-        if isinstance(graph_info, dict) and 'graph' in graph_info:
-            return_graphs[mol_name] = graph_info['graph']
-        else:
-            return_graphs[mol_name] = graph_info
-    
-    return return_graphs
+    return extracted_graphs
+
 def get_all_reachable_nodes(graph, start_node, max_depth=None):
     """
     Find all nodes reachable from a starting node using BFS.
@@ -1604,32 +1513,7 @@ def save_extracted_graph(graph, mol_name, graphs_dir, timestamp):
     
     print(f"Extracted graph for {mol_name} saved to {mol_dir}")
     
-    # Generate analysis files
-    centrality_dir = save_centrality_visualizations(graph, mol_dir, f"{mol_name}_extracted")
-    laplacian_matrix = save_laplacian_matrix(graph, mol_dir, f"{mol_name}_extracted")
-    
-    # Create degree centrality connections bar graph
-    print(f"\nGenerating degree centrality connections bar graph for {mol_name}...")
-    molecule_data = create_degree_centrality_connections_bar_graph(graph, mol_dir, f"{mol_name}_extracted", top_n=5)
-    
-    # Create in-degree bar graph
-    print(f"\nGenerating in-degree bar graph for {mol_name}...")
-    in_degree_data = create_in_degree_bar_graph(graph, mol_dir, f"{mol_name}_extracted", top_n=5)
-    
-    # Create out-degree bar graph
-    print(f"\nGenerating out-degree bar graph for {mol_name}...")
-    out_degree_data = create_out_degree_bar_graph(graph, mol_dir, f"{mol_name}_extracted", top_n=5)
-    
-    # Create betweenness centrality bar graph
-    print(f"\nGenerating betweenness centrality bar graph for {mol_name}...")
-    betweenness_data = create_betweenness_centrality_bar_graph(graph, mol_dir, f"{mol_name}_extracted", top_n=5)
-    
-    return mol_dir, {
-        'degree_centrality': molecule_data,
-        'in_degree': in_degree_data,
-        'out_degree': out_degree_data,
-        'betweenness_centrality': betweenness_data
-    }
+    return mol_dir
 
 def recalculate_iterations_relative_to_roots(subgraph, root_nodes, mol_name, verbose=False):
     """
