@@ -27,3 +27,46 @@ qchem_env_setup_script = "/path/to/your/qchem/env/setup/script"
 # need these if you're keeping SSM/reactant-log files somewhere else.
 # ssm_template_dir = "scripts/templates/ssm"
 # reactants_dir = "Reactants_Directory"
+
+
+# ---------------------------------------------------------------------------
+# Reaction-network builder (scripts/Network_Builder/GraphMain.py)
+# ---------------------------------------------------------------------------
+# The builder assembles the product pickles from finished GSM generations into
+# a reaction-network graph. These settings replace what used to be hardcoded
+# in GraphMain.py's __main__ block.
+
+[network_builder]
+
+# Where the builder writes its Results/ and logs/ directories, relative to
+# workspace_root above.
+output_dir = "CCSD(t)/OH-graph"
+
+# Suffix on the Results/ subdirectories (combined_<run_label>/,
+# <molecule>_extracted_<run_label>/). Bump it to keep runs side by side.
+run_label = "1"
+
+# Filters applied while loading molecules. Comment a line out to disable that
+# filter entirely.
+ea_cutoff   = 30   # keep reactions with Ea <= this, in kcal/mol
+mass_cutoff = 0    # keep molecules with mass >= this, in Da
+
+# How many generations of products to read per molecule.
+max_iterations = 3
+
+# Which graphs to build. The default carves per-molecule subgraphs out of one
+# combined graph, which keeps cross-molecule connections consistent.
+extract_from_combined    = true
+create_individual_graphs = false
+create_integrated_graphs = false
+
+# One block per starting molecule. products_dir is relative to workspace_root
+# and must hold parent.pickle plus iteration1_products.pickle ...
+# iteration<max_iterations>_products.pickle.
+[[network_builder.molecule]]
+name         = "n-Pentane"
+products_dir = "n-Pentane/OH_products"
+
+[[network_builder.molecule]]
+name         = "isopentane"
+products_dir = "iso-Pentane/OH_products"

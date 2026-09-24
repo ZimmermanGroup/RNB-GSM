@@ -167,3 +167,5 @@ cython_debug/
 
 # Per-user run configuration (copy config.example.toml to config.toml and edit)
 /config.toml 
+# macOS Finder metadata
+.DS_Store
