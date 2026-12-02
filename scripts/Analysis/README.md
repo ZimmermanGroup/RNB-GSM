@@ -44,6 +44,53 @@ both frequently present and highly ranked. Rank stability is
 count. They describe the *filtered* graph — the CSVs carry a header recording
 which Ea and mass cutoffs were applied.
 
+## Tracing one species: `findConnectedMolecules.py`
+
+Answers "how does this species form, and what does it go on to form?" for any
+species in a built network. It is a command-line tool, so nothing in the file
+needs editing:
+
+```bash
+cd scripts/Analysis
+# acetic acid, two reaction steps in each direction
+pixi run python findConnectedMolecules.py /path/to/reaction_network_combined.graphml \
+    --smiles "CC(=O)O" --depth 2
+```
+
+Pick the target with `--smiles` (any valid SMILES for the species; it does not
+have to be written the way the graph stores it), `--formula C5H6O3` (every
+isomer, one folder each) or `--top 3 --metric betweenness_centrality` (the
+highest-ranked species). `--help` lists the rest.
+
+The results are plain text, written to `connected_molecules/<species label>/`
+(change with `--outdir`):
+
+| File | Contents |
+|---|---|
+| `report.md` | Readable summary: one line per reaction, grouped by how many steps it is from the target |
+| `pathway_edges.csv` | One row per reaction: reactant, product, generations, Ea, ΔE (kcal/mol), optimal or alternative route |
+| `species.csv` | One row per species involved, with its role (target, precursor, product, starting molecule) |
+
+A line of `report.md` looks like:
+
+```
+- `CCCC(C)=O` (C5H10O, gen 2) -> `CC(=O)O` (C2H4O2, gen 3) | Ea 20.0, dE -50.0 kcal/mol | alternative
+```
+
+Options worth knowing:
+
+- `--compare other.graphml` marks each reaction that also occurs in a second
+  network — for example the Cl network against the OH network.
+- `--draw` adds a left-to-right drawing (`pathway.png`, `pathway.pdf`) with
+  the structures at the nodes and Ea on the arrows; solid arrows are optimal
+  routes, dashed are alternatives. This needs the Graphviz `dot` program
+  (`pixi global install graphviz`). Without it the tool still writes
+  `pathway.dot` and all the text files.
+- `--include-isomers` also traces the precursors of the target's isomers.
+- For depth 2 or more, every generation-1 species found upstream is also shown
+  with its reaction from the starting molecule, so each route is drawn from its
+  origin.
+
 ## The other scripts
 
 These are Paras's single-purpose analysis scripts. Each is run directly, and
@@ -53,8 +100,6 @@ edit those before running.
 | Script | Purpose |
 |---|---|
 | `find_unique_species.py` | Species unique to one network vs. shared across several; functional-group breakdown with formation-pathway statistics |
-| `findConnectedMolecules.py` | Connectivity between species across networks; `rnets`-based network rendering |
-| `find_by_empirical_formula.py` | Locate species in a graph by empirical formula |
 | `centrality_connections_bar.py` | Standalone centrality bar charts across several graphs, independent of `analyze_built_graphs.py` |
 | `GraphVizualize.py` | Renders the network with RDKit molecule images at each node, from the builder's exported pickles (config-driven) |
 
@@ -81,8 +126,7 @@ group", not as a share of a whole.
   original author's machine. They need editing before they will run anywhere
   else; converting them to `config.toml` the way the builder was converted is
   outstanding work.
-- `findConnectedMolecules.py` and `Graph_analysis_Viz.py` are both over 2,000
-  lines and mix several concerns.
+- `Graph_analysis_Viz.py` is over 2,000 lines and mixes several concerns.
 - `GraphVizualize.py` needs the Graphviz `dot` binary on `PATH`, which
   `pyproject.toml` does not currently install — it declares the `graphviz`
   PyPI package, which is only the Python binding. Install Graphviz separately
