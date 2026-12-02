@@ -67,8 +67,7 @@ EDGE_COLUMNS = [
     "reactant_graph_smiles", "product_graph_smiles",
 ]
 SPECIES_COLUMNS = [
-    "smiles", "label", "generation", "is_radical", "role",
-    "source_molecule", "graph_smiles",
+    "smiles", "label", "generation", "is_radical", "role", "graph_smiles",
 ]
 
 
@@ -318,7 +317,6 @@ def species_rows(G: nx.DiGraph, found: Pathways) -> list[dict]:
             "generation": _generation(G, node),
             "is_radical": is_radical(node),
             "role": role,
-            "source_molecule": G.nodes[node].get("source_name", ""),
             "graph_smiles": node,
         }
         for node, role in found.roles.items()
@@ -358,7 +356,9 @@ def write_report(path: Path, G: nx.DiGraph, found: Pathways, graph_file: str,
         f"- Generation first reached: {_generation(G, target)}",
         f"- Radical: {'yes' if is_radical(target) else 'no'}",
         f"- Reactions forming it directly: {G.in_degree(target)}; consuming it directly: {G.out_degree(target)}",
-        f"- Search depth: {found.depth} reaction step(s) in each direction",
+        f"- Search depth: {found.depth} reaction step(s) in each direction"
+        + (", plus the link from the starting molecule to each generation-1 precursor"
+           if found.depth >= 2 else ""),
         f"- Found: {len(found.upstream)} upstream and {len(found.downstream)} downstream reactions "
         f"among {len(found.roles)} species",
         "",
