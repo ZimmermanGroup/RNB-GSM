@@ -566,7 +566,7 @@ def find_connected_molecules(graph_file: str, target_smile: str, depth: int = 1,
     summary = []
     if direction != "consuming":
         summary.append(f"{len(found.upstream)} reactions leading to it, "
-                       f"{len(routes)} complete routes")
+                       f"{len(routes)} complete route{'' if len(routes) == 1 else 's'}")
     if direction != "forming":
         summary.append(f"{len(found.downstream)} reactions coming from it")
     print(f"{_label(G, target)}  {_readable(target)}: " + "; ".join(summary))
