@@ -7,7 +7,7 @@ depth, and writes them as plain text:
 
     <outdir>/<species label>/
         report.md           readable summary: one line per reaction, by step
-        pathway_edges.csv   one row per reaction (reactant, product, Ea, deltaE, ...)
+        pathway_edges.csv   one row per reaction (reactant, product, Ea, ...)
         species.csv         one row per species involved
         pathway.png/.pdf    optional drawing (--draw; needs Graphviz ``dot``)
 
@@ -31,7 +31,9 @@ Examples (run from this directory)::
 Conventions
 -----------
 * A node is one unique species, keyed by its SMILES; an edge runs reactant ->
-  product. ``Ea`` and ``deltaE`` are in kcal/mol, as stored by the builder.
+  product. ``Ea`` is in kcal/mol, as stored by the builder. The graph also
+  stores a reaction energy (``deltaE``), which is deliberately not reported:
+  it is not at the same level of theory as the barriers.
 * "Generation" is the builder's ``iteration`` attribute: 0 for a starting
   molecule, N for a species first reached in generation N.
 * Each species has one ``optimal`` incoming reaction (its lowest-barrier
@@ -63,7 +65,7 @@ CENTRALITY_METRICS = {
 EDGE_COLUMNS = [
     "direction", "step", "reactant", "reactant_label", "reactant_generation",
     "product", "product_label", "product_generation",
-    "Ea_kcal_mol", "deltaE_kcal_mol", "pathway_type",
+    "Ea_kcal_mol", "pathway_type",
     "reactant_graph_smiles", "product_graph_smiles",
 ]
 SPECIES_COLUMNS = [
@@ -104,7 +106,7 @@ def is_radical(smiles: str) -> bool:
 
 
 def _number(value):
-    """Ea / deltaE as a float, or None when the builder stored 'N/A'."""
+    """A stored number (e.g. Ea) as a float, or None when the builder stored 'N/A'."""
     try:
         return float(value)
     except (TypeError, ValueError):
@@ -238,7 +240,6 @@ def collect_pathways(G: nx.DiGraph, target: str, depth: int = 1,
             "product_label": _label(G, product),
             "product_generation": _generation(G, product),
             "Ea_kcal_mol": _number(attrs.get("Ea")),
-            "deltaE_kcal_mol": _number(attrs.get("deltaE")),
             "pathway_type": str(attrs.get("reaction_type", "?")).replace("_pathway", ""),
             "reactant_graph_smiles": reactant,
             "product_graph_smiles": product,
@@ -329,7 +330,7 @@ def _reaction_line(edge: dict, compared: bool) -> str:
     line = (
         f"- `{edge['reactant']}` ({edge['reactant_label']}, gen {edge['reactant_generation']})"
         f" -> `{edge['product']}` ({edge['product_label']}, gen {edge['product_generation']})"
-        f" | Ea {_fmt(edge['Ea_kcal_mol'])}, dE {_fmt(edge['deltaE_kcal_mol'])} kcal/mol"
+        f" | Ea {_fmt(edge['Ea_kcal_mol'])} kcal/mol"
         f" | {edge['pathway_type']}"
     )
     if compared:
@@ -364,7 +365,7 @@ def write_report(path: Path, G: nx.DiGraph, found: Pathways, graph_file: str,
         "",
         "Each line reads reactant -> product, with the builder's label and generation in",
         "brackets. `optimal` marks a product's lowest-barrier formation route; `alternative`",
-        "marks its other routes. Energies are in kcal/mol.",
+        "marks its other routes. Ea is the activation energy.",
         "",
     ]
 

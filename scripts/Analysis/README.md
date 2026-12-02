@@ -68,14 +68,17 @@ The results are plain text, written to `connected_molecules/<species label>/`
 | File | Contents |
 |---|---|
 | `report.md` | Readable summary: one line per reaction, grouped by how many steps it is from the target |
-| `pathway_edges.csv` | One row per reaction: reactant, product, generations, Ea, ΔE (kcal/mol), optimal or alternative route |
+| `pathway_edges.csv` | One row per reaction: reactant, product, generations, Ea (kcal/mol), optimal or alternative route |
 | `species.csv` | One row per species involved, with its role (target, precursor, product, starting molecule) |
 
 A line of `report.md` looks like:
 
 ```
-- `CCCC(C)=O` (C5H10O, gen 2) -> `CC(=O)O` (C2H4O2, gen 3) | Ea 20.0, dE -50.0 kcal/mol | alternative
+- `CCCC(C)=O` (C5H10O, gen 2) -> `CC(=O)O` (C2H4O2, gen 3) | Ea 20.0 kcal/mol | alternative
 ```
+
+Reaction energies (ΔE) are stored in the graph but deliberately left out of
+these files: they are not at the same level of theory as the barriers.
 
 Options worth knowing:
 
