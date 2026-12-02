@@ -159,13 +159,34 @@ class NetworkBuilderConfig:
     create_integrated_graphs: bool = False
 
 
+def _iteration_products_file(products_dir: Path, iteration: int) -> Path:
+    """Locate one generation's products pickle inside a products directory.
+
+    Two layouts are accepted, so the builder can read the pipeline's output
+    in place without a manual copy/rename step:
+
+    * ``iteration<N>_products.pickle``  -- flat, the builder's original input
+    * ``Iteration-<N>/AllProducts.pickle``  -- what the product-picking
+      scripts (e.g. ``Form_OH_Products/pickOHProd_BR.py``) write
+
+    The flat name wins if both exist. If neither exists the flat name is
+    returned, so the "file not found" message names the documented default.
+    """
+    flat = products_dir / f"iteration{iteration}_products.pickle"
+    nested = products_dir / f"Iteration-{iteration}" / "AllProducts.pickle"
+    if not flat.exists() and nested.exists():
+        return nested
+    return flat
+
+
 def load_network_builder_config(
     cfg: RunConfig, config_path: Path | str | None = None
 ) -> NetworkBuilderConfig:
     """Load the [network_builder] table, resolved against cfg.workspace_root.
 
     Each [[network_builder.molecule]] entry names a products directory holding
-    a parent.pickle plus iteration{N}_products.pickle files; this expands them
+    a parent.pickle plus one products pickle per generation (either layout
+    accepted by _iteration_products_file); this expands them
     into the {"name", "root_file", "iteration_files"} dicts the build functions
     already expect, so no build code needs to know about config.toml.
     """
@@ -202,7 +223,7 @@ def load_network_builder_config(
                 "name": entry["name"],
                 "root_file": str(products_dir / "parent.pickle"),
                 "iteration_files": [
-                    str(products_dir / f"iteration{i}_products.pickle")
+                    str(_iteration_products_file(products_dir, i))
                     for i in range(1, max_iterations + 1)
                 ],
             }
