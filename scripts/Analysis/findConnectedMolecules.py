@@ -9,6 +9,7 @@ depth, and writes them as plain text:
         report.md           readable summary: one line per reaction, by step
         pathway_edges.csv   one row per reaction (reactant, product, Ea, ...)
         species.csv         one row per species involved
+        routes.csv          complete routes from a starting molecule to the target
         pathway.png/.pdf    optional drawing (--draw; needs Graphviz ``dot``)
 
 The text files are the primary output. They need nothing beyond the Python
@@ -24,6 +25,10 @@ Examples (run from this directory)::
 
     # the three species with the highest betweenness centrality
     pixi run python findConnectedMolecules.py network.graphml --top 3 --metric betweenness_centrality
+
+    # only the reactions leading to the target, or only those coming from it
+    pixi run python findConnectedMolecules.py network.graphml --smiles "CC(=O)O" --direction forming
+    pixi run python findConnectedMolecules.py network.graphml --smiles "CCCC(C)=O" --direction consuming
 
     # mark which reactions also occur in a second network (e.g. Cl vs OH)
     pixi run python findConnectedMolecules.py cl.graphml --smiles "CC(=O)O" --compare oh.graphml
@@ -68,6 +73,11 @@ EDGE_COLUMNS = [
     "Ea_kcal_mol", "pathway_type",
     "reactant_graph_smiles", "product_graph_smiles",
 ]
+ROUTE_COLUMNS = [
+    "rank", "steps", "highest_Ea_kcal_mol", "all_optimal", "starting_molecule",
+    "route", "Ea_per_step_kcal_mol",
+]
+DIRECTIONS = ("forming", "consuming", "both")
 SPECIES_COLUMNS = [
     "smiles", "label", "generation", "is_radical", "role", "graph_smiles",
 ]
@@ -197,6 +207,7 @@ class Pathways:
     """The reactions found around one target species."""
     target: str
     depth: int
+    direction: str = "both"
     edges: list[dict] = field(default_factory=list)   # rows of pathway_edges.csv
     roles: dict[str, str] = field(default_factory=dict)  # node -> role
 
@@ -210,18 +221,20 @@ class Pathways:
 
 
 def collect_pathways(G: nx.DiGraph, target: str, depth: int = 1,
-                     include_isomers: bool = False) -> Pathways:
-    """Collect reactions within ``depth`` steps of ``target``, both directions.
+                     direction: str = "both") -> Pathways:
+    """Collect reactions within ``depth`` steps of ``target``.
+
+    ``direction`` is ``"forming"`` (reactions leading to the target),
+    ``"consuming"`` (reactions coming from it) or ``"both"``.
 
     Every reaction (edge) is reported once, at the smallest number of steps at
     which it is reached. For depth >= 2, each generation-1 species found
     upstream also gets its reaction from the starting molecule, so a pathway
     is always shown from its origin.
-
-    ``include_isomers`` additionally traces the precursors of every other
-    species with the target's molecular formula (direction ``isomer_upstream``).
     """
-    found = Pathways(target=target, depth=depth)
+    if direction not in DIRECTIONS:
+        raise ValueError(f"direction must be one of {DIRECTIONS}, got {direction!r}")
+    found = Pathways(target=target, depth=depth, direction=direction)
     found.roles[target] = "target"
     seen: set[tuple[str, str]] = set()
 
@@ -259,21 +272,15 @@ def collect_pathways(G: nx.DiGraph, target: str, depth: int = 1,
                         reached.add(other)
             frontier = reached
 
-    walk(target, upstream=True, direction="upstream", role="precursor")
-    walk(target, upstream=False, direction="downstream", role="product")
-
-    if include_isomers:
-        formula = _base_formula(_label(G, target))
-        for node in sorted(G.nodes):
-            if node != target and _base_formula(_label(G, node)) == formula:
-                found.roles.setdefault(node, "isomer of target")
-                walk(node, upstream=True, direction="isomer_upstream",
-                     role="precursor of isomer")
+    if direction in ("forming", "both"):
+        walk(target, upstream=True, direction="upstream", role="precursor")
+    if direction in ("consuming", "both"):
+        walk(target, upstream=False, direction="downstream", role="product")
 
     if depth >= 2:
         first_generation = sorted(
             n for n, role in found.roles.items()
-            if role.startswith("precursor") and _generation(G, n) == 1
+            if role == "precursor" and _generation(G, n) == 1
         )
         for node in first_generation:
             for root in sorted(G.predecessors(node)):
@@ -284,6 +291,46 @@ def collect_pathways(G: nx.DiGraph, target: str, depth: int = 1,
         if role != "target" and _generation(G, node) == 0:
             found.roles[node] = "starting molecule"
     return found
+
+
+def find_routes(G: nx.DiGraph, target: str, max_steps: int = 4,
+                limit: int = 100_000) -> tuple[list[dict], bool]:
+    """Every distinct route from a starting molecule to ``target``.
+
+    A route is a chain of reactions from a generation-0 species to the target
+    that visits no species twice, up to ``max_steps`` reactions long. Routes
+    are ranked by their highest barrier (the bottleneck step), then by length,
+    so rank 1 is the kinetically easiest way to reach the target in this
+    network. Returns ``(routes, truncated)``; ``truncated`` is True if the
+    search stopped at ``limit`` routes.
+    """
+    roots = sorted(n for n in G.nodes if _generation(G, n) == 0 and n != target)
+    routes, truncated = [], False
+    for root in roots:
+        for path in nx.all_simple_paths(G, root, target, cutoff=max_steps):
+            steps = list(zip(path, path[1:]))
+            barriers = [_number(G.edges[e].get("Ea")) for e in steps]
+            known = [b for b in barriers if b is not None]
+            routes.append({
+                "steps": len(steps),
+                "highest_Ea_kcal_mol": max(known) if known else None,
+                "all_optimal": all(
+                    G.edges[e].get("reaction_type") == "optimal_pathway" for e in steps),
+                "starting_molecule": _readable(root),
+                "route": " -> ".join(_readable(n) for n in path),
+                "Ea_per_step_kcal_mol": " | ".join(_fmt(b) for b in barriers),
+            })
+            if len(routes) >= limit:
+                truncated = True
+                break
+        if truncated:
+            break
+    routes.sort(key=lambda r: (
+        r["highest_Ea_kcal_mol"] if r["highest_Ea_kcal_mol"] is not None else float("inf"),
+        r["steps"], r["route"]))
+    for rank, route in enumerate(routes, 1):
+        route["rank"] = rank
+    return routes, truncated
 
 
 def mark_shared(found: Pathways, other: nx.DiGraph, column: str = "in_comparison_graph"):
@@ -326,6 +373,13 @@ def species_rows(G: nx.DiGraph, found: Pathways) -> list[dict]:
     return sorted(rows, key=lambda r: (order.get(r["role"], 2), r["generation"] or 0, r["label"]))
 
 
+_SHOWING = {
+    "forming": "reactions leading to the target",
+    "consuming": "reactions coming from the target",
+    "both": "reactions leading to the target and reactions coming from it",
+}
+
+
 def _reaction_line(edge: dict, compared: bool) -> str:
     line = (
         f"- `{edge['reactant']}` ({edge['reactant_label']}, gen {edge['reactant_generation']})"
@@ -340,7 +394,9 @@ def _reaction_line(edge: dict, compared: bool) -> str:
 
 
 def write_report(path: Path, G: nx.DiGraph, found: Pathways, graph_file: str,
-                 compare_file: str | None = None):
+                 compare_file: str | None = None, routes: list[dict] | None = None,
+                 max_route_steps: int = 4, routes_shown: int = 10,
+                 routes_truncated: bool = False):
     """Write the human-readable summary."""
     target = found.target
     compared = compare_file is not None
@@ -357,11 +413,12 @@ def write_report(path: Path, G: nx.DiGraph, found: Pathways, graph_file: str,
         f"- Generation first reached: {_generation(G, target)}",
         f"- Radical: {'yes' if is_radical(target) else 'no'}",
         f"- Reactions forming it directly: {G.in_degree(target)}; consuming it directly: {G.out_degree(target)}",
-        f"- Search depth: {found.depth} reaction step(s) in each direction"
+        f"- Showing: {_SHOWING[found.direction]}",
+        f"- Search depth: {found.depth} reaction step(s)"
         + (", plus the link from the starting molecule to each generation-1 precursor"
            if found.depth >= 2 else ""),
-        f"- Found: {len(found.upstream)} upstream and {len(found.downstream)} downstream reactions "
-        f"among {len(found.roles)} species",
+        f"- Found: {len(found.upstream)} reactions leading to it and "
+        f"{len(found.downstream)} coming from it, among {len(found.roles)} species",
         "",
         "Each line reads reactant -> product, with the builder's label and generation in",
         "brackets. `optimal` marks a product's lowest-barrier formation route; `alternative`",
@@ -369,15 +426,36 @@ def write_report(path: Path, G: nx.DiGraph, found: Pathways, graph_file: str,
         "",
     ]
 
+    if routes is not None:
+        out += [f"## Complete routes from a starting molecule ({len(routes)})", ""]
+        if not routes:
+            out += [f"None within {max_route_steps} reaction steps.", ""]
+        else:
+            out += [
+                f"Every distinct chain of reactions from a starting molecule to the target, up to",
+                f"{max_route_steps} steps long, easiest first (ranked by the highest barrier along the route).",
+                f"The bracket gives Ea for each step in order. `routes.csv` has the full list.",
+                "",
+            ]
+            if routes_truncated:
+                out += ["The search stopped at its route limit, so this list is incomplete.", ""]
+            for r in routes[:routes_shown]:
+                out.append(
+                    f"{r['rank']}. highest Ea {_fmt(r['highest_Ea_kcal_mol'])} kcal/mol, "
+                    f"{r['steps']} step(s){', all optimal' if r['all_optimal'] else ''}: "
+                    f"`{r['route']}` [{r['Ea_per_step_kcal_mol']}]")
+            if len(routes) > routes_shown:
+                out.append(f"\n... and {len(routes) - routes_shown} more in `routes.csv`.")
+            out.append("")
+
     sections = [
-        ("upstream", "How it forms", "step {n} back from the target"),
-        ("isomer_upstream", "How its isomers form", "step {n} back from an isomer"),
-        ("downstream", "What it goes on to form", "step {n} forward from the target"),
+        ("upstream", "forming", "Reactions leading to it", "step {n} back from the target"),
+        ("downstream", "consuming", "Reactions coming from it", "step {n} forward from the target"),
     ]
-    for direction, title, step_title in sections:
-        edges = [e for e in found.edges if e["direction"] == direction]
-        if not edges and direction == "isomer_upstream":
+    for direction, wanted, title, step_title in sections:
+        if found.direction not in (wanted, "both"):
             continue
+        edges = [e for e in found.edges if e["direction"] == direction]
         out += [f"## {title}", ""]
         if not edges:
             out += ["None in this network.", ""]
@@ -467,28 +545,42 @@ def draw_pathways(G: nx.DiGraph, found: Pathways, outdir: Path, images: bool = T
 
 def find_connected_molecules(graph_file: str, target_smile: str, depth: int = 1,
                              output_dir: str | None = None, compare_file: str | None = None,
-                             include_isomers: bool = False, draw: bool = False,
-                             images: bool = True, graph: nx.DiGraph | None = None) -> Pathways:
+                             direction: str = "both", max_route_steps: int = 4,
+                             draw: bool = False, images: bool = True,
+                             graph: nx.DiGraph | None = None) -> Pathways:
     """Collect the reactions around one species and (optionally) write them out.
 
     Returns the ``Pathways`` found. With ``output_dir``, writes ``report.md``,
-    ``pathway_edges.csv`` and ``species.csv`` into ``<output_dir>/<label>/``.
+    ``pathway_edges.csv`` and ``species.csv`` into ``<output_dir>/<label>/``,
+    plus ``routes.csv`` unless ``direction`` is ``"consuming"``.
     """
     G = graph if graph is not None else load_graph(graph_file)
     target = find_by_smiles(G, target_smile)
-    found = collect_pathways(G, target, depth=depth, include_isomers=include_isomers)
+    found = collect_pathways(G, target, depth=depth, direction=direction)
     if compare_file:
         mark_shared(found, load_graph(compare_file))
+    routes, truncated = (None, False)
+    if direction != "consuming":
+        routes, truncated = find_routes(G, target, max_steps=max_route_steps)
 
-    print(f"{_label(G, target)}  {_readable(target)}: "
-          f"{len(found.upstream)} upstream, {len(found.downstream)} downstream reactions")
+    summary = []
+    if direction != "consuming":
+        summary.append(f"{len(found.upstream)} reactions leading to it, "
+                       f"{len(routes)} complete routes")
+    if direction != "forming":
+        summary.append(f"{len(found.downstream)} reactions coming from it")
+    print(f"{_label(G, target)}  {_readable(target)}: " + "; ".join(summary))
     if output_dir:
         outdir = Path(output_dir) / _label(G, target)
         outdir.mkdir(parents=True, exist_ok=True)
         columns = EDGE_COLUMNS + (["in_comparison_graph"] if compare_file else [])
         _write_csv(outdir / "pathway_edges.csv", columns, found.edges)
         _write_csv(outdir / "species.csv", SPECIES_COLUMNS, species_rows(G, found))
-        write_report(outdir / "report.md", G, found, str(graph_file), compare_file)
+        if routes is not None:
+            _write_csv(outdir / "routes.csv", ROUTE_COLUMNS, routes)
+        write_report(outdir / "report.md", G, found, str(graph_file), compare_file,
+                     routes=routes, max_route_steps=max_route_steps,
+                     routes_truncated=truncated)
         if draw:
             draw_pathways(G, found, outdir, images=images)
         print(f"  wrote {outdir}")
@@ -503,8 +595,8 @@ def main(argv=None):
     parser.add_argument("graph", help="network file written by the builder (.graphml or .gexf)")
     target = parser.add_mutually_exclusive_group(required=True)
     target.add_argument("--smiles", help="target species as SMILES, e.g. 'CC(=O)O'")
-    target.add_argument("--formula", help="molecular formula; all isomers (C5H6O3) "
-                                          "or one builder label (C5H6O3_2)")
+    target.add_argument("--formula", help="molecular formula; every isomer gets its own "
+                                          "results (C5H6O3), or one builder label (C5H6O3_2)")
     target.add_argument("--top", type=int, metavar="N",
                         help="the N highest-ranked species by --metric")
     parser.add_argument("--metric", default="betweenness_centrality",
@@ -515,8 +607,12 @@ def main(argv=None):
                         help="where to write results (default: ./%(default)s)")
     parser.add_argument("--compare", metavar="GRAPH",
                         help="second network; marks reactions that occur in both")
-    parser.add_argument("--include-isomers", action="store_true",
-                        help="also trace the precursors of the target's isomers")
+    parser.add_argument("--direction", choices=DIRECTIONS, default="both",
+                        help="'forming': reactions leading to the target; 'consuming': "
+                             "reactions coming from it (default: %(default)s)")
+    parser.add_argument("--max-route-steps", type=int, default=4, metavar="N",
+                        help="longest complete route from a starting molecule to list "
+                             "(default: %(default)s reactions)")
     parser.add_argument("--draw", action="store_true",
                         help="also draw the pathways (needs Graphviz 'dot')")
     parser.add_argument("--no-images", action="store_true",
@@ -538,7 +634,8 @@ def main(argv=None):
     for node in targets:
         find_connected_molecules(
             args.graph, node, depth=args.depth, output_dir=args.outdir,
-            compare_file=args.compare, include_isomers=args.include_isomers,
+            compare_file=args.compare, direction=args.direction,
+            max_route_steps=args.max_route_steps,
             draw=args.draw, images=not args.no_images, graph=G,
         )
 

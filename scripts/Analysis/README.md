@@ -69,6 +69,7 @@ The results are plain text, written to `connected_molecules/<species label>/`
 |---|---|
 | `report.md` | Readable summary: one line per reaction, grouped by how many steps it is from the target |
 | `pathway_edges.csv` | One row per reaction: reactant, product, generations, Ea (kcal/mol), optimal or alternative route |
+| `routes.csv` | Every complete route from a starting molecule to the target, ranked by its highest barrier |
 | `species.csv` | One row per species involved, with its role (target, precursor, product, starting molecule) |
 
 A line of `report.md` looks like:
@@ -80,7 +81,22 @@ A line of `report.md` looks like:
 Reaction energies (ΔE) are stored in the graph but deliberately left out of
 these files: they are not at the same level of theory as the barriers.
 
+`report.md` opens with the complete routes, easiest first; the bracket is Ea for
+each step in order:
+
+```
+1. highest Ea 12.0 kcal/mol, 3 step(s), all optimal: `CCCCC -> C[CH]CCC -> CCCC(C)O[O] -> CCCC(C)=O` [8.1 | 2.0 | 12.0]
+2. highest Ea 25.0 kcal/mol, 2 step(s): `CCCCC -> C[CH]CCC -> CCCC(C)=O` [8.1 | 25.0]
+```
+
 Options worth knowing:
+
+- `--direction forming` shows only the reactions leading to the target (and the
+  complete routes); `--direction consuming` shows only the reactions coming
+  from it. The default shows both.
+- `--formula C5H6O3` treats each isomer as its own target and writes a separate
+  folder for each (`C5H6O3/`, `C5H6O3_2/`, ...).
+- `--max-route-steps N` sets the longest route listed (default 4 reactions).
 
 - `--compare other.graphml` marks each reaction that also occurs in a second
   network — for example the Cl network against the OH network.
@@ -89,7 +105,6 @@ Options worth knowing:
   routes, dashed are alternatives. This needs the Graphviz `dot` program
   (`pixi global install graphviz`). Without it the tool still writes
   `pathway.dot` and all the text files.
-- `--include-isomers` also traces the precursors of the target's isomers.
 - For depth 2 or more, every generation-1 species found upstream is also shown
   with its reaction from the starting molecule, so each route is drawn from its
   origin.
