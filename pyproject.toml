@@ -16,17 +16,13 @@ dependencies = [
     "networkx",
     "matplotlib",
     #"cantera>=3.1.0,<4",
-    "rnets>=24.6,<25",
     "graphviz",
-    "pydot",
     "pandas",
     #"xtb",
     "requests",
     "beautifulsoup4",
     "lxml", 
     "html5lib",
-    "epam.indigo",
-    "chemdraw"
     
 ]
 

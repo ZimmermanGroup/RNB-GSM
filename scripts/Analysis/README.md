@@ -2,9 +2,9 @@
 
 Analyses of a reaction network that has already been built.
 
-Everything here consumes graphs written by `scripts/Network_Builder/` — most
-scripts read a `.graphml` file, a couple read the per-generation pickles. The
-dependency runs one way: nothing in this folder is imported by the builder.
+Everything here reads the `.graphml` files written by
+`scripts/Network_Builder/`. The dependency runs one way: nothing in this folder
+is imported by the builder.
 
 ## Start here
 
@@ -109,26 +109,6 @@ Options worth knowing:
   with its reaction from the starting molecule, so each route is drawn from its
   origin.
 
-## The other scripts
-
-These are Paras's single-purpose analysis scripts. Each is run directly, and
-each still has its input paths set as constants near the top of the file —
-edit those before running.
-
-| Script | Purpose |
-|---|---|
-| `find_unique_species.py` | Species unique to one network vs. shared across several; functional-group breakdown with formation-pathway statistics |
-| `centrality_connections_bar.py` | Standalone centrality bar charts across several graphs, independent of `analyze_built_graphs.py` |
-| `GraphVizualize.py` | Renders the network with RDKit molecule images at each node, from the builder's exported pickles (config-driven) |
-
-### On functional-group counts
-
-A single molecule can carry several functional groups — `CC(=O)C(O)C(=O)O` is
-counted under carbonyl, hydroxyl *and* carboxylic. The per-group counts
-therefore overlap, and their sum can exceed the total number of non-radical
-species. They are not a partition; read each as "how many species contain this
-group", not as a share of a whole.
-
 ## Supporting modules
 
 | Module | Role |
@@ -136,17 +116,12 @@ group", not as a share of a whole.
 | `GraphAnalysis.py` | Laplacian, centrality visualizations, cross-metric and persistence analyses |
 | `Graph_analysis_Viz.py` | The bar charts, comparison charts and molecule grids |
 | `molecule_renderer.py` | Shared RDKit molecule-image rendering used by the charts |
-| `Visualizer.py` | The `Products` class behind `GraphVizualize.py` |
 
 ## Known rough edges
 
-- The single-purpose scripts above still contain absolute paths from the
-  original author's machine. They need editing before they will run anywhere
-  else; converting them to `config.toml` the way the builder was converted is
-  outstanding work.
-- `Graph_analysis_Viz.py` is over 2,000 lines and mixes several concerns.
-- `GraphVizualize.py` needs the Graphviz `dot` binary on `PATH`, which
-  `pyproject.toml` does not currently install — it declares the `graphviz`
-  PyPI package, which is only the Python binding. Install Graphviz separately
-  (e.g. `pixi global install graphviz`) before running that script; the other
-  scripts here do not need it.
+- `Graph_analysis_Viz.py` is still large (about 1,600 lines) and mixes several
+  concerns.
+- The `--draw` option of `findConnectedMolecules.py` needs the Graphviz `dot`
+  binary on `PATH`. `pyproject.toml` declares the `graphviz` PyPI package,
+  which is only the Python binding, so install Graphviz separately (e.g.
+  `pixi global install graphviz`). Nothing else here needs it.
