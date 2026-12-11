@@ -56,8 +56,19 @@ platforms = ["linux-64"]
 
 [tool.pixi.feature.gsm.dependencies]
 crest = "*"          # conformer search (getConf.py, Reaction_Class_CPP.py)
+# Toolchain for `pixi run -e gsm build-gsm`
+git = "*"
+cmake = "*"
+make = "*"
+cxx-compiler = "*"
+mkl = "*"
+mkl-include = "*"
 
 [tool.pixi.environments]
 gsm = ["gsm"]
 
 [tool.pixi.tasks]
+
+[tool.pixi.feature.gsm.tasks]
+# Build the C++ gsm program with Q-Chem support into the gsm environment.
+build-gsm = "bash scripts/build_gsm.sh"
