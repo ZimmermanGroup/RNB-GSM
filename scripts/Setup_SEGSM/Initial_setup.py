@@ -7,6 +7,7 @@ from atmospheric_reactions.Reaction_Class_CPP import Reaction
 from atmospheric_reactions.MoleculeClass import Molecule
 from atmospheric_reactions.run_config import (
     load_config,
+    resolve_gsm_executable,
     iteration_dir,
     reactant_log_path,
     setup_ssm_template,
@@ -17,6 +18,8 @@ from rdkit.Chem import rdMolDescriptors
 # subprocess.run(['sbatch', f'--array={0-4}', '../../tests/aimnet_degsm.py'])
 
 cfg = load_config()
+# Stop here, before anything is submitted, if there is no gsm to run.
+print(f"Using gsm: {resolve_gsm_executable(cfg)}")
 
 alkane=Chem.AddHs(Chem.MolFromSmiles(cfg.parent_smiles))
 alkane=Molecule(alkane)

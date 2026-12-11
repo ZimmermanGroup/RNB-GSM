@@ -4,7 +4,7 @@
 # on `python3` resolving to the pixi environment's interpreter, which is
 # true as long as the submitting shell has the pixi env active (e.g. run
 # Initial_setup.py / Iteration_setup.py from inside `pixi shell`, or via
-# `pixi run python ...` — sbatch inherits the submitting shell's environment
+# `pixi run -e gsm python ...` — sbatch inherits the submitting shell's environment
 # by default).
 #SBATCH -p your_partition --job-name=gsm_array   # EDIT: your cluster partition/QOS
 #SBATCH -c8                                      # EDIT: cores per task

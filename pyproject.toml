@@ -6,27 +6,34 @@ authors = [{name = "Paras Boruah"}]
 license = {text = "MIT"}
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
+# Default install: everything needed to read the published reaction networks,
+# rebuild them from product pickles (scripts/Network_Builder) and analyse them
+# (scripts/Analysis).
 dependencies = [
-    #"ase",
     "numpy<2",
-    #"openbabel-wheel",
-    # "pyGSM @ git+https://github.com/ZimmermanGroup/pyGSM.git",
     "rdkit",
-    #"setuptools", # necessary for pyGSM to run on python 3.11
-    #"stk",
-    #"crest",
     "networkx",
     "matplotlib",
-    #"cantera>=3.1.0,<4",
     "graphviz",
     "pandas",
-    "scipy",  # networkx needs it for the Laplacian matrix
-    #"xtb",
+    "scipy",  # networkx needs it for the Laplacian matrix and PageRank
+]
+
+[project.optional-dependencies]
+# Extra packages for running the GSM workflow on a new molecule
+# (scripts/Setup_SEGSM, Pick_GSM_products, Setup_SP_freq, Form_OH_Products).
+# With pixi these are the `gsm` environment: `pixi run -e gsm ...`.
+# With pip: `pip install -e ".[gsm]"`.
+gsm = [
+    "ase",
+    "tblite",
+    "stk",
+    "openbabel-wheel",
+    # SAPRC MechGen scraper (scripts/Form_OH_Products)
     "requests",
     "beautifulsoup4",
-    "lxml", 
+    "lxml",
     "html5lib",
-    
 ]
 
 [build-system]
@@ -43,4 +50,27 @@ Atmospheric-Reactions = { path = ".", editable = true }
 [tool.pixi.system-requirements]
 linux = "3.10"
 
+# The GSM workflow needs a SLURM cluster with Q-Chem, so its environment is
+# Linux-only. pixi turns the `gsm` extra above into a feature of the same name;
+# the conda packages below are added to it.
+[tool.pixi.feature.gsm]
+platforms = ["linux-64"]
+
+[tool.pixi.feature.gsm.dependencies]
+crest = "*"          # conformer search (getConf.py, Reaction_Class_CPP.py)
+# Toolchain for `pixi run -e gsm build-gsm`
+git = "*"
+cmake = "*"
+make = "*"
+cxx-compiler = "*"
+mkl = "*"
+mkl-include = "*"
+
+[tool.pixi.environments]
+gsm = ["gsm"]
+
 [tool.pixi.tasks]
+
+[tool.pixi.feature.gsm.tasks]
+# Build the C++ gsm program with Q-Chem support into the gsm environment.
+build-gsm = "bash scripts/build_gsm.sh"

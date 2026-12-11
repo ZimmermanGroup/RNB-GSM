@@ -10,7 +10,7 @@ from atmospheric_reactions.removeOneH import removeOneH
 # from atmospheric_reactions.gsmDE import stk_se_de_gsm
 from atmospheric_reactions.MoleculeClass import Molecule
 from atmospheric_reactions.utils import rdkit_mol_to_stk_mol,load_stk_mol_list
-from atmospheric_reactions.getConf import getConf, getConf4c    
+from atmospheric_reactions.getConf import getConf, getConf4c, find_crest_executable    
 from rdkit.Chem.rdmolfiles import MolToXYZBlock    
 from rdkit import Chem
 from rdkit.Chem import AllChem, rdMolTransforms
@@ -446,12 +446,7 @@ class Reaction:
                 file.write(MolToXYZBlock(inConf))
             file.close()
 
-            conda_env_path = "/home/paraspb/Atmospheric/Atmospheric-Reactions/.conda"
-            crest_path = os.path.join(conda_env_path, "bin", "crest")
-            
-            # Check if crest exists in the specified path
-            if not os.path.exists(crest_path):
-                raise FileNotFoundError(f"crest executable not found at {crest_path}")
+            crest_path = find_crest_executable()
             
             print(f"Using crest from: {crest_path}")
 

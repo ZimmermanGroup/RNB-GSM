@@ -16,26 +16,18 @@ from rdkit.Chem import Draw
 
 
 def find_crest_executable():
-    """Find the full path to crest executable"""
-    # First try shutil.which()
+    """Full path of the crest program, taken from PATH.
+
+    The pixi `gsm` environment provides crest, so running the workflow scripts
+    with `pixi run -e gsm python ...` is enough.
+    """
     crest_path = shutil.which("crest")
     if crest_path:
         return crest_path
-    
-    # If not found, try common conda environment paths
-    conda_prefix = os.environ.get('CONDA_PREFIX')
-    if conda_prefix:
-        potential_path = os.path.join(conda_prefix, 'bin', 'crest')
-        if os.path.exists(potential_path):
-            return potential_path
-    
-    # Try to find in PATH manually
-    for path in os.environ.get("PATH", "").split(":"):
-        potential_path = os.path.join(path, "crest")
-        if os.path.exists(potential_path):
-            return potential_path
-    
-    raise FileNotFoundError("crest executable not found. Make sure it's installed and your conda environment is activated.")
+    raise FileNotFoundError(
+        "No `crest` program found on PATH. It is part of the gsm environment: "
+        "run the workflow scripts with `pixi run -e gsm python ...`."
+    )
 
 def getConf(mol, multiplicity, indexToAttack, reactionType, distance, index2, mol2):
     newDir = Path('conf')
@@ -48,13 +40,7 @@ def getConf(mol, multiplicity, indexToAttack, reactionType, distance, index2, mo
         file.write(MolToXYZBlock(inConf))
     file.close()
 
-    # Use the specific conda environment path
-    conda_env_path = "/home/paraspb/Atmospheric/Atmospheric-Reactions/.conda"
-    crest_path = os.path.join(conda_env_path, "bin", "crest")
-    
-    # Check if crest exists in the specified path
-    # if not os.path.exists(crest_path):
-    #     raise FileNotFoundError(f"crest executable not found at {crest_path}")
+    crest_path = find_crest_executable()
     
     print(f"Using crest from: {crest_path}")
     
@@ -207,13 +193,7 @@ def getConf4c(mol, multiplicity, attackIndex, cutOffDis=3.5):
     with open("optStruc.xyz", "w") as file:
         file.write(MolToXYZBlock(inConf))
 
-    # Use the specific conda environment path
-    conda_env_path = "/home/paraspb/Atmospheric/Atmospheric-Reactions/.conda"
-    crest_path = os.path.join(conda_env_path, "bin", "crest")
-    
-    # Check if crest exists in the specified path
-    if not os.path.exists(crest_path):
-        raise FileNotFoundError(f"crest executable not found at {crest_path}")
+    crest_path = find_crest_executable()
     
     print(f"Using crest from: {crest_path}")
 

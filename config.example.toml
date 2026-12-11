@@ -28,6 +28,11 @@ qchem_env_setup_script = "/path/to/your/qchem/env/setup/script"
 # ssm_template_dir = "scripts/templates/ssm"
 # reactants_dir = "Reactants_Directory"
 
+# The C++ gsm program. Leave this out to use the one that
+# `pixi run -e gsm build-gsm` installs into the gsm environment. Set it only if
+# you built gsm yourself; it must be built with Q-Chem support.
+# gsm_executable = "/path/to/your/gsm"
+
 
 # ---------------------------------------------------------------------------
 # Reaction-network builder (scripts/Network_Builder/GraphMain.py)

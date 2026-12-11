@@ -27,13 +27,15 @@ hostname
 # via config.toml's `qchem_env_setup_script`.
 source __QCHEM_ENV_SETUP_SCRIPT__
 
-# `gsm` comes from molecularGSM (https://github.com/ZimmermanGroup/molecularGSM)
-# and must be on PATH, built with its Q-Chem interface enabled
-# (CMake option -DGSM_ENABLE_QCHEM=1; the default build uses MOPAC).
+# The gsm program comes from molecularGSM
+# (https://github.com/ZimmermanGroup/molecularGSM), built with Q-Chem support
+# by `pixi run -e gsm build-gsm`. The setup scripts replace the placeholder on
+# the gsm line below with its full path (or with config.toml's
+# `gsm_executable`), so this job does not need the pixi environment active.
 
 export QCSCRATCH=$SLURM_LOCAL_SCRATCH
 export OMP_NUM_THREADS=1
 
-gsm $item 14 > scratch/paragsm$ID
+__GSM_EXECUTABLE__ $item 14 > scratch/paragsm$ID
 
 rm $QCSCRATCH
