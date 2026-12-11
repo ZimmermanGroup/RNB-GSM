@@ -1,0 +1,2990 @@
+<?xml version='1.0' encoding='utf-8'?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd"><key id="d22" for="edge" attr.name="deltaE" attr.type="float"/>
+<key id="d21" for="edge" attr.name="Ea" attr.type="float"/>
+<key id="d20" for="edge" attr.name="reaction_type" attr.type="string"/>
+<key id="d19" for="node" attr.name="extraction_method" attr.type="string"/>
+<key id="d18" for="node" attr.name="extracted_for" attr.type="string"/>
+<key id="d17" for="node" attr.name="original_combined_iteration" attr.type="long"/>
+<key id="d16" for="node" attr.name="pagerank" attr.type="double"/>
+<key id="d15" for="node" attr.name="eigenvector_centrality" attr.type="double"/>
+<key id="d14" for="node" attr.name="betweenness_centrality" attr.type="double"/>
+<key id="d13" for="node" attr.name="closeness_centrality" attr.type="double"/>
+<key id="d12" for="node" attr.name="degree_centrality" attr.type="double"/>
+<key id="d11" for="node" attr.name="appears_in_multiple_contexts" attr.type="boolean"/>
+<key id="d10" for="node" attr.name="pathway_count" attr.type="long"/>
+<key id="d9" for="node" attr.name="all_parents" attr.type="string"/>
+<key id="d8" for="node" attr.name="all_iterations" attr.type="string"/>
+<key id="d7" for="node" attr.name="source_name" attr.type="string"/>
+<key id="d6" for="node" attr.name="optimal_parent" attr.type="string"/>
+<key id="d5" for="node" attr.name="molFormula" attr.type="string"/>
+<key id="d4" for="node" attr.name="iteration" attr.type="long"/>
+<key id="d3" for="node" attr.name="smile" attr.type="string"/>
+<key id="d2" for="graph" attr.name="created" attr.type="string"/>
+<key id="d1" for="graph" attr.name="description" attr.type="string"/>
+<key id="d0" for="graph" attr.name="name" attr.type="string"/>
+<graph edgedefault="directed"><data key="d0">Reaction Network</data>
+<data key="d1">Network of molecular reactions and pathways</data>
+<data key="d2">2026-06-17T11:01:18.244702</data>
+<node id="[H]C([H])([H])C([H])([H])C([H])(C([H])([H])[H])C([H])([H])[H]">
+  <data key="d3">[H]C([H])([H])C([H])([H])C([H])(C([H])([H])[H])C([H])([H])[H]</data>
+  <data key="d4">0</data>
+  <data key="d5">C5H12_2</data>
+  <data key="d6">N/A</data>
+  <data key="d7">isopentane</data>
+  <data key="d8">0</data>
+  <data key="d9"></data>
+  <data key="d10">1</data>
+  <data key="d11">False</data>
+  <data key="d12">0.1724137931034483</data>
+  <data key="d13">0.4393939393939394</data>
+  <data key="d14">0.0</data>
+  <data key="d15">7.729344947100446e-20</data>
+  <data key="d16">0.0074731297319450786</data>
+  <data key="d17">0</data>
+  <data key="d18">isopentane</data>
+  <data key="d19">reachability_from_combined</data>
+</node>
+<node id="[H]C(=O)C([H])([H])[H]">
+  <data key="d3">[H]C(=O)C([H])([H])[H]</data>
+  <data key="d4">1</data>
+  <data key="d5">C2H4O</data>
+  <data key="d6">[H]C([H])([H])C([H])([H])C([H])([H])C([H])([H])C([H])([H])[H]</data>
+  <data key="d7">Unknown</data>
+  <data key="d8">1,1,2,2,2,2,2,2,2,2,2,3,3,3,3,3,3,3,3,3,3</data>
+  <data key="d9">[H]C([H])([H])C([H])([H])C([H])([H])C([H])([H])C([H])([H])[H],[H]C([H])([H])C([H])([H])C([H])(C([H])([H])[H])C([H])([H])[H],[H]C(=O)C([H])([H])C([H])([H])[H],[H]C([H])([H])C([H])([H])C(=O)C([H])([H])C([H])([H])[H],[H]C([H])([H])C(=O)C([H])([H])C([H])([H])C([H])([H])[H],[H]OC([H])([H])C([H])([H])C([H])([H])[C]([H])C([H])([H])[H],[H]C(=O)C([H])([H])C([H])([H])C([H])([H])[H],[H]C(=O)C([H])([H])C([H])([H])C([H])([H])C([H])([H])[H],[H]C(=O)C([H])(C([H])([H])[H])C([H])([H])C([H])([H])[H],[H][C](C([H])([H])[H])C([H])([H])C([H])([H])[H],[H]C([H])([H])C(=O)C([H])([H])C([H])([H])[H],[H]C([H])([H])C(=O)C(=O)C([H])([H])C([H])([H])[H],[H]C(=O)C([H])([H])C(=O)C([H])([H])C([H])([H])[H],[H]C(=O)C(=O)C([H])([H])C([H])([H])[H],[H]C(=O)C(=O)C([H])([H])C([H])([H])C([H])([H])[H],[H]OC(=O)C([H])([H])C([H])([H])[C]([H])C([H])([H])[H],[H]C(=O)C([H])(C([H])=O)C([H])([H])C([H])([H])[H],[H][C](C([H])([H])[H])C([H])([H])[H],[H][C](C([H])([H])[H])C([H])([H])[H],[H]C(=O)C(=O)C([H])([H])C([H])([H])[H],[H][C](C([H])([H])[H])C([H])([H])C([H])=O</data>
+  <data key="d10">21</data>
+  <data key="d11">True</data>
+  <data key="d12">0.13793103448275862</data>
+  <data key="d13">0.43283582089552236</data>
+  <data key="d14">0.002243161365053907</data>
+  <data key="d15">3.7803952641234833e-07</data>
+  <data key="d16">0.019347673034421354</data>
+  <data key="d17">1</data>
+  <data key="d18">isopentane</data>
+  <data key="d19">reachability_from_combined</data>
+</node>
+<node id="[H][C]([H])[H]">
+  <data key="d3">[H][C]([H])[H]</data>
+  <data key="d4">1</data>
+  <data key="d5">CH3</data>
+  <data key="d6">[H]C([H])([H])C([H])([H])C([H])([H])C([H])([H])C([H])([H])[H]</data>
+  <data key="d7">Unknown</data>
+  <data key="d8">1,1,1,2,2,2,2,2,2,2,2,2,2,2,2,2,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3</data>
+  <data key="d9">[H]C([H])([H])C([H])([H])C([H])([H])C([H])([H])C([H])([H])[H],[H]C([H])([H])C([H])([H])C([H])(C([H])([H])[H])C([H])([H])[H],[H]C([H])([H])C([H])([H])C([H])(C([H])([H])[H])C([H])([H])[H],[H]C(=O)C([H])([H])C([H])([H])[H],[H]C([H])([H])C([H])([H])C(=O)C([H])([H])C([H])([H])[H],[H]C([H])([H])C(=O)C([H])([H])C([H])([H])C([H])([H])[H],[H]OC([H])([H])C([H])([H])C([H])([H])[C]([H])C([H])([H])[H],[H]C(=O)C([H])([H])C([H])([H])C([H])([H])[H],[H]C(=O)C([H])([H])C([H])([H])C([H])([H])C([H])([H])[H],[H]C(=O)C([H])(C([H])([H])[H])C([H])([H])[H],[H]C(=O)C([H])(C([H])([H])[H])C([H])([H])C([H])([H])[H],[H]C(=O)C([H])(C([H])([H])[H])C([H])([H])C([H])([H])[H],[H][C](C([H])([H])[H])C([H])([H])C([H])([H])[H],[H]C([H])([H])C(=O)C([H])(C([H])([H])[H])C([H])([H])[H],[H]C(=O)C([H])([H])C([H])(C([H])([H])[H])C([H])([H])[H],[H]C([H])([H])C(=O)C([H])([H])C([H])([H])[H],[H]C([H])([H])C(=O)C(=O)C([H])([H])C([H])([H])[H],[H]C(=O)C([H])([H])C(=O)C([H])([H])C([H])([H])[H],[H]C(=O)C(=O)C([H])([H])C([H])([H])[H],[H]OC([H])(C([H])([H])[H])C([H])([H])C([H])([H])C([H])=O,[H]C(=O)C(=O)C([H])([H])C([H])([H])C([H])([H])[H],[H]OC(=O)C([H])([H])C([H])([H])[C]([H])C([H])([H])[H],[H]C(=O)C([H])([H])[H],[H]OC([H])([H])C([H])(C([H])([H])[H])C([H])([H])C([H])=O,[H]C([H])([H])[C]=O,[H]C(=O)C([H])(C([H])=O)C([H])([H])C([H])([H])[H],[H][C](C([H])([H])[H])C([H])([H])[H],[H][C](C([H])([H])[H])C([H])([H])[H],[H]C(=O)C(=O)C([H])(C([H])([H])[H])C([H])([H])[H],[H]C(=O)C(=O)C([H])([H])C([H])([H])[H],[H][C](C([H])([H])[H])C([H])([H])C([H])=O</data>
+  <data key="d10">31</data>
+  <data key="d11">True</data>
+  <data key="d12">0.1839080459770115</data>
+  <data key="d13">0.47540983606557374</data>
+  <data key="d14">0.0</data>
+  <data key="d15">0.6981827092827603</data>
+  <data key="d16">0.03765863098669194</data>
+  <data key="d17">1</data>
+  <data key="d18">isopentane</data>
+  <data key="d19">reachability_from_combined</data>
+</node>
+<node id="[H][C]([H])C([H])([H])[H]">
+  <data key="d3">[H][C]([H])C([H])([H])[H]</data>
+  <data key="d4">1</data>
+  <data key="d5">C2H5</data>
+  <data key="d6">[H]C([H])([H])C([H])([H])C([H])([H])C([H])([H])C([H])([H])[H]</data>
+  <data key="d7">Unknown</data>
+  <data key="d8">1,1,1,2,2,2,2,2,2,3</data>
+  <data key="d9">[H]C([H])([H])C([H])([H])C([H])([H])C([H])([H])C([H])([H])[H],[H]C([H])([H])C([H])([H])C([H])([H])C([H])([H])C([H])([H])[H],[H]C([H])([H])C([H])([H])C([H])(C([H])([H])[H])C([H])([H])[H],[H]C(=O)C([H])([H])C([H])([H])[H],[H]C([H])([H])C(=O)C([H])([H])C([H])([H])C([H])([H])[H],[H][C]([H])C([H])([H])C([H])([H])[H],[H]C(=O)C([H])([H])C([H])([H])C([H])([H])[H],[H]C(=O)C([H])([H])C([H])([H])C([H])([H])C([H])([H])[H],[H][C](C([H])([H])[H])C([H])([H])C([H])([H])[H],[H]C(=O)C(=O)C([H])([H])C([H])([H])C([H])([H])[H]</data>
+  <data key="d10">10</data>
+  <data key="d11">True</data>
+  <data key="d12">0.034482758620689655</data>
+  <data key="d13">0.31985294117647056</data>
+  <data key="d14">0.0</data>
+  <data key="d15">6.906240332486077e-10</data>
+  <data key="d16">0.010061301273006676</data>
+  <data key="d17">1</data>
+  <data key="d18">isopentane</data>
+  <data key="d19">reachability_from_combined</data>
+</node>
+<node id="[H]C(=O)C([H])([H])C([H])([H])[H]">
+  <data key="d3">[H]C(=O)C([H])([H])C([H])([H])[H]</data>
+  <data key="d4">2</data>
+  <data key="d5">C3H6O</data>
+  <data key="d6">[H]C([H])([H])C([H])([H])C([H])([H])C([H])([H])C([H])([H])[H]</data>
+  <data key="d7">Unknown</data>
+  <data key="d8">1,1,2,2,2,2,2,3</data>
+  <data key="d9">[H]C([H])([H])C([H])([H])C([H])([H])C([H])([H])C([H])([H])[H],[H]C([H])([H])C([H])([H])C([H])([H])C([H])([H])C([H])([H])[H],[H]C([H])([H])C(=O)C([H])([H])C([H])([H])C([H])([H])[H],[H][C]([H])C([H])([H])C([H])([H])[H],[H]C(=O)C([H])([H])C([H])([H])C([H])([H])[H],[H]C(=O)C([H])([H])C([H])([H])C([H])([H])C([H])([H])[H],[H][C](C([H])([H])[H])C([H])([H])C([H])([H])[H],[H]C(=O)C(=O)C([H])([H])C([H])([H])C([H])([H])[H]</data>
+  <data key="d10">8</data>
+  <data key="d11">True</data>
+  <data key="d12">0.12643678160919541</data>
+  <data key="d13">0.4182692307692308</data>
+  <data key="d14">0.0008910273545397843</data>
+  <data key="d15">4.050580301380315e-12</data>
+  <data key="d16">0.008882742627894522</data>
+  <data key="d17">1</data>
+  <data key="d18">isopentane</data>
+  <data key="d19">reachability_from_combined</data>
+</node>
+<node id="[H]C([H])=O">
+  <data key="d3">[H]C([H])=O</data>
+  <data key="d4">1</data>
+  <data key="d5">CH2O</data>
+  <data key="d6">[H]C([H])([H])C([H])([H])C([H])([H])C([H])([H])C([H])([H])[H]</data>
+  <data key="d7">Unknown</data>
+  <data key="d8">1,1,1,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3</data>
+  <data key="d9">[H]C([H])([H])C([H])([H])C([H])([H])C([H])([H])C([H])([H])[H],[H]C([H])([H])C([H])([H])C([H])(C([H])([H])[H])C([H])([H])[H],[H]C([H])([H])C([H])([H])C([H])(C([H])([H])[H])C([H])([H])[H],[H]C(=O)C([H])([H])C([H])([H])[H],[H]C([H])([H])C([H])([H])C(=O)C([H])([H])C([H])([H])[H],[H]OC([H])(C([H])([H])[H])C([H])([H])C([H])([H])[C]([H])[H],[H]C([H])([H])C(=O)C([H])([H])C([H])([H])C([H])([H])[H],[H]C([H])([H])C(=O)C([H])([H])C([H])([H])C([H])([H])[H],[H][C]([H])C([H])([H])C([H])([H])[H],[H]C(=O)C([H])([H])C([H])([H])C([H])([H])C([H])([H])[H],[H]OC([H])([H])C([H])([H])C([H])([C]([H])[H])C([H])([H])[H],[H]C(=O)C([H])(C([H])([H])[H])C([H])([H])C([H])([H])[H],[H]C(=O)C([H])(C([H])([H])[H])C([H])([H])C([H])([H])[H],[H]C([H])([H])C(=O)C([H])([H])[H],[H][C]([H])C([H])(C([H])([H])[H])C([H])([H])[H],[H]C([H])([H])C(=O)C([H])(C([H])([H])[H])C([H])([H])[H],[H]C([H])([H])C(=O)C([H])(C([H])([H])[H])C([H])([H])[H],[H]C(=O)C([H])([H])C([H])(C([H])([H])[H])C([H])([H])[H],[H]OC([H])([H])C([H])(C([H])([H])[H])C([H])([H])[C]([H])[H],[H]C([H])([H])C(=O)C([H])([H])C([H])([H])[H],[H]C([H])([H])C(=O)C([H])([H])C([H])([H])[H],[H]OC([H])([H])C([H])([H])[C]([H])[H],[H]C(=O)C([H])([H])C(=O)C([H])([H])[H],[H]C([H])([H])C(=O)C(=O)C([H])([H])C([H])([H])[H],[H]C([H])([H])C(=O)C(=O)C([H])([H])C([H])([H])[H],[H][C]([H])C(=O)C([H])([H])C([H])([H])[H],[H]OC([H])([H])C([H])([H])C([H])([H])C(=O)C([H])([H])[H],[H]OC([H])(C([H])([H])[H])C([H])([H])[C]([H])[H],[H][C]([H])C([H])=O,[H]C(=O)C(=O)C([H])([H])[H],[H]C(=O)C([H])([H])C([H])([H])C(=O)C([H])([H])[H],[H]OC([H])([H])C([H])([H])C(=O)C([H])([H])[C]([H])[H],[H]C(=O)C([H])([H])C(=O)C([H])([H])C([H])([H])[H],[H][C]([H])C(=O)C([H])([H])[H],[H]C(=O)C(=O)C([H])([H])C([H])([H])[H],[H]C([H])([H])C(=O)C([H])([H])C(=O)C([H])([H])[H],[H]OC([H])(C([H])([H])[H])C([H])([H])C(=O)[C]([H])[H],[H]OC([H])(C([H])([H])[H])C([H])([H])C([H])([H])C([H])=O,[H]C(=O)C(=O)C([H])([H])C([H])([H])C([H])([H])[H],[H]OC([H])(C([H])=O)C([H])([H])C([H])([H])[C]([H])[H],[H][C]([H])C([H])([H])C(=O)C([H])([H])[H],[H]OC([H])([H])C([H])(C([H])([H])[H])C([H])([H])C([H])=O,[H]OC(=O)C([H])(C([H])([H])[H])C([H])([H])[C]([H])[H],[H]C(=O)C([H])(C(=O)C([H])([H])[H])C([H])([H])[H],[H]C(=O)C([H])(C(=O)C([H])([H])[H])C([H])([H])[H],[H]OC([H])([H])C([H])(C(=O)[C]([H])[H])C([H])([H])[H],[H]OC(=O)C([H])([H])C([H])([C]([H])[H])C([H])([H])[H],[H]C(=O)C([H])([H])C([H])(C([H])=O)C([H])([H])[H],[H]C(=O)C(=O)C([H])(C([H])([H])[H])C([H])([H])[H],[H]OC([H])([H])C([H])([C]([H])[H])C([H])([H])[H],[H]C(=O)C(=O)C([H])([H])C([H])([H])[H],[H]C(=O)C([H])(C([H])=O)C([H])([H])[H],[H]C([H])([H])C(=O)C(=O)C([H])([H])[H]</data>
+  <data key="d10">54</data>
+  <data key="d11">True</data>
+  <data key="d12">0.28735632183908044</data>
+  <data key="d13">0.564935064935065</data>
+  <data key="d14">0.0</data>
+  <data key="d15">0.00831277605308073</data>
+  <data key="d16">0.04923275756695206</data>
+  <data key="d17">1</data>
+  <data key="d18">isopentane</data>
+  <data key="d19">reachability_from_combined</data>
+</node>
+<node id="[H]OC([H])([H])C([H])(C([H])([H])[H])C([H])([H])[C]([H])[H]">
+  <data key="d3">[H]OC([H])([H])C([H])(C([H])([H])[H])C([H])([H])[C]([H])[H]</data>
+  <data key="d4">1</data>
+  <data key="d5">C5H11O_3</data>
+  <data key="d6">[H]C([H])([H])C([H])([H])C([H])(C([H])([H])[H])C([H])([H])[H]</data>
+  <data key="d7">Unknown</data>
+  <data key="d8">1</data>
+  <data key="d9">[H]C([H])([H])C([H])([H])C([H])(C([H])([H])[H])C([H])([H])[H]</data>
+  <data key="d10">1</data>
+  <data key="d11">False</data>
+  <data key="d12">0.05747126436781609</data>
+  <data key="d13">0.41037735849056606</data>
+  <data key="d14">0.0016261249220351063</data>
+  <data key="d15">5.255954564028297e-17</data>
+  <data key="d16">0.007896616764998376</data>
+  <data key="d17">1</data>
+  <data key="d18">isopentane</data>
+  <data key="d19">reachability_from_combined</data>
+</node>
+<node id="[H][C](C([H])([H])[H])C([H])([H])C([H])([H])[H]">
+  <data key="d3">[H][C](C([H])([H])[H])C([H])([H])C([H])([H])[H]</data>
+  <data key="d4">1</data>
+  <data key="d5">C4H9_2</data>
+  <data key="d6">[H]C([H])([H])C([H])([H])C([H])(C([H])([H])[H])C([H])([H])[H]</data>
+  <data key="d7">Unknown</data>
+  <data key="d8">1,2</data>
+  <data key="d9">[H]C([H])([H])C([H])([H])C([H])(C([H])([H])[H])C([H])([H])[H],[H]C(=O)C([H])(C([H])([H])[H])C([H])([H])C([H])([H])[H]</data>
+  <data key="d10">2</data>
+  <data key="d11">True</data>
+  <data key="d12">0.08045977011494253</data>
+  <data key="d13">0.3918918918918919</data>
+  <data key="d14">0.0005123407288603759</data>
+  <data key="d15">1.7896525290516335e-14</data>
+  <data key="d16">0.008291461902117018</data>
+  <data key="d17">1</data>
+  <data key="d18">isopentane</data>
+  <data key="d19">reachability_from_combined</data>
+</node>
+<node id="[H]C(=O)C([H])(C([H])([H])[H])C([H])([H])C([H])([H])[H]">
+  <data key="d3">[H]C(=O)C([H])(C([H])([H])[H])C([H])([H])C([H])([H])[H]</data>
+  <data key="d4">1</data>
+  <data key="d5">C5H10O_4</data>
+  <data key="d6">[H]C([H])([H])C([H])([H])C([H])(C([H])([H])[H])C([H])([H])[H]</data>
+  <data key="d7">Unknown</data>
+  <data key="d8">1</data>
+  <data key="d9">[H]C([H])([H])C([H])([H])C([H])(C([H])([H])[H])C([H])([H])[H]</data>
+  <data key="d10">1</data>
+  <data key="d11">False</data>
+  <data key="d12">0.20689655172413793</data>
+  <data key="d13">0.48333333333333334</data>
+  <data key="d14">0.002446029200239304</data>
+  <data key="d15">5.255954564028297e-17</data>
+  <data key="d16">0.007896616764998376</data>
+  <data key="d17">1</data>
+  <data key="d18">isopentane</data>
+  <data key="d19">reachability_from_combined</data>
+</node>
+<node id="[H][C]([H])C([H])(C([H])([H])[H])C([H])([H])[H]">
+  <data key="d3">[H][C]([H])C([H])(C([H])([H])[H])C([H])([H])[H]</data>
+  <data key="d4">1</data>
+  <data key="d5">C4H9_3</data>
+  <data key="d6">[H]C([H])([H])C([H])([H])C([H])(C([H])([H])[H])C([H])([H])[H]</data>
+  <data key="d7">Unknown</data>
+  <data key="d8">1,2</data>
+  <data key="d9">[H]C([H])([H])C([H])([H])C([H])(C([H])([H])[H])C([H])([H])[H],[H]C(=O)C([H])([H])C([H])(C([H])([H])[H])C([H])([H])[H]</data>
+  <data key="d10">2</data>
+  <data key="d11">True</data>
+  <data key="d12">0.05747126436781609</data>
+  <data key="d13">0.38839285714285715</data>
+  <data key="d14">0.0</data>
+  <data key="d15">1.7896525290516335e-14</data>
+  <data key="d16">0.008316139723186934</data>
+  <data key="d17">1</data>
+  <data key="d18">isopentane</data>
+  <data key="d19">reachability_from_combined</data>
+</node>
+<node id="[H]C(=O)C([H])([H])C([H])(C([H])([H])[H])C([H])([H])[H]">
+  <data key="d3">[H]C(=O)C([H])([H])C([H])(C([H])([H])[H])C([H])([H])[H]</data>
+  <data key="d4">1</data>
+  <data key="d5">C5H10O_5</data>
+  <data key="d6">[H]C([H])([H])C([H])([H])C([H])(C([H])([H])[H])C([H])([H])[H]</data>
+  <data key="d7">Unknown</data>
+  <data key="d8">1</data>
+  <data key="d9">[H]C([H])([H])C([H])([H])C([H])(C([H])([H])[H])C([H])([H])[H]</data>
+  <data key="d10">1</data>
+  <data key="d11">False</data>
+  <data key="d12">0.1954022988505747</data>
+  <data key="d13">0.45789473684210524</data>
+  <data key="d14">0.0016118048395514317</data>
+  <data key="d15">5.255954564028297e-17</data>
+  <data key="d16">0.007896616764998376</data>
+  <data key="d17">1</data>
+  <data key="d18">isopentane</data>
+  <data key="d19">reachability_from_combined</data>
+</node>
+<node id="[H]OC([H])([H])C([H])([H])C([H])([C]([H])[H])C([H])([H])[H]">
+  <data key="d3">[H]OC([H])([H])C([H])([H])C([H])([C]([H])[H])C([H])([H])[H]</data>
+  <data key="d4">1</data>
+  <data key="d5">C5H11O_4</data>
+  <data key="d6">[H]C([H])([H])C([H])([H])C([H])(C([H])([H])[H])C([H])([H])[H]</data>
+  <data key="d7">Unknown</data>
+  <data key="d8">1</data>
+  <data key="d9">[H]C([H])([H])C([H])([H])C([H])(C([H])([H])[H])C([H])([H])[H]</data>
+  <data key="d10">1</data>
+  <data key="d11">False</data>
+  <data key="d12">0.04597701149425287</data>
+  <data key="d13">0.41037735849056606</data>
+  <data key="d14">0.0009801300899937627</data>
+  <data key="d15">5.255954564028297e-17</data>
+  <data key="d16">0.007896616764998376</data>
+  <data key="d17">1</data>
+  <data key="d18">isopentane</data>
+  <data key="d19">reachability_from_combined</data>
+</node>
+<node id="[H]C([H])([H])C(=O)C([H])([H])[H]">
+  <data key="d3">[H]C([H])([H])C(=O)C([H])([H])[H]</data>
+  <data key="d4">1</data>
+  <data key="d5">C3H6O_2</data>
+  <data key="d6">[H]C([H])([H])C([H])([H])C([H])(C([H])([H])[H])C([H])([H])[H]</data>
+  <data key="d7">Unknown</data>
+  <data key="d8">1,2,2,2,3,3</data>
+  <data key="d9">[H]C([H])([H])C([H])([H])C([H])(C([H])([H])[H])C([H])([H])[H],[H]C(=O)C([H])(C([H])([H])[H])C([H])([H])[H],[H]C([H])([H])C(=O)C([H])(C([H])([H])[H])C([H])([H])[H],[H]C(=O)C([H])([H])C([H])(C([H])([H])[H])C([H])([H])[H],[H][C](C([H])([H])[H])C([H])([H])[H],[H]C(=O)C(=O)C([H])(C([H])([H])[H])C([H])([H])[H]</data>
+  <data key="d10">6</data>
+  <data key="d11">True</data>
+  <data key="d12">0.10344827586206896</data>
+  <data key="d13">0.4182692307692308</data>
+  <data key="d14">0.0023558126805921513</data>
+  <data key="d15">2.8028350854500285e-07</data>
+  <data key="d16">0.015839145067379698</data>
+  <data key="d17">1</data>
+  <data key="d18">isopentane</data>
+  <data key="d19">reachability_from_combined</data>
+</node>
+<node id="[H]C([H])([H])C(=O)C([H])([H])C([H])([H])[H]">
+  <data key="d3">[H]C([H])([H])C(=O)C([H])([H])C([H])([H])[H]</data>
+  <data key="d4">1</data>
+  <data key="d5">C4H8O_2</data>
+  <data key="d6">[H]C([H])([H])C([H])([H])C([H])(C([H])([H])[H])C([H])([H])[H]</data>
+  <data key="d7">Unknown</data>
+  <data key="d8">1,2,2</data>
+  <data key="d9">[H]C([H])([H])C([H])([H])C([H])(C([H])([H])[H])C([H])([H])[H],[H]C(=O)C([H])(C([H])([H])[H])C([H])([H])C([H])([H])[H],[H][C](C([H])([H])[H])C([H])([H])C([H])([H])[H]</data>
+  <data key="d10">3</data>
+  <data key="d11">True</data>
+  <data key="d12">0.14942528735632182</data>
+  <data key="d13">0.4393939393939394</data>
+  <data key="d14">0.0035053970799760695</data>
+  <data key="d15">4.068476749377384e-12</data>
+  <data key="d16">0.009701074798066462</data>
+  <data key="d17">1</data>
+  <data key="d18">isopentane</data>
+  <data key="d19">reachability_from_combined</data>
+</node>
+<node id="[H]C(=O)C([H])(C([H])([H])[H])C([H])([H])[H]">
+  <data key="d3">[H]C(=O)C([H])(C([H])([H])[H])C([H])([H])[H]</data>
+  <data key="d4">1</data>
+  <data key="d5">C4H8O_3</data>
+  <data key="d6">[H]C([H])([H])C([H])([H])C([H])(C([H])([H])[H])C([H])([H])[H]</data>
+  <data key="d7">Unknown</data>
+  <data key="d8">1,2,2</data>
+  <data key="d9">[H]C([H])([H])C([H])([H])C([H])(C([H])([H])[H])C([H])([H])[H],[H][C]([H])C([H])(C([H])([H])[H])C([H])([H])[H],[H]C(=O)C([H])([H])C([H])(C([H])([H])[H])C([H])([H])[H]</data>
+  <data key="d10">3</data>
+  <data key="d11">True</data>
+  <data key="d12">0.10344827586206896</data>
+  <data key="d13">0.4027777777777778</data>
+  <data key="d14">0.0011195122261682005</data>
+  <data key="d15">4.068476749377384e-12</data>
+  <data key="d16">0.010672488240367886</data>
+  <data key="d17">1</data>
+  <data key="d18">isopentane</data>
+  <data key="d19">reachability_from_combined</data>
+</node>
+<node id="[H][C](C([H])([H])[H])C([H])([H])[H]">
+  <data key="d3">[H][C](C([H])([H])[H])C([H])([H])[H]</data>
+  <data key="d4">1</data>
+  <data key="d5">C3H7_2</data>
+  <data key="d6">[H]C([H])([H])C([H])([H])C([H])(C([H])([H])[H])C([H])([H])[H]</data>
+  <data key="d7">Unknown</data>
+  <data key="d8">1,2,2,2,3</data>
+  <data key="d9">[H]C([H])([H])C([H])([H])C([H])(C([H])([H])[H])C([H])([H])[H],[H]C(=O)C([H])(C([H])([H])[H])C([H])([H])[H],[H][C]([H])C([H])(C([H])([H])[H])C([H])([H])[H],[H]C(=O)C([H])([H])C([H])(C([H])([H])[H])C([H])([H])[H],[H]C([H])([H])C([H])([C]=O)C([H])([H])[H]</data>
+  <data key="d10">5</data>
+  <data key="d11">True</data>
+  <data key="d12">0.09195402298850575</data>
+  <data key="d13">0.375</data>
+  <data key="d14">0.002784460482936826</data>
+  <data key="d15">2.063824208629041e-09</data>
+  <data key="d16">0.015989861998811136</data>
+  <data key="d17">1</data>
+  <data key="d18">isopentane</data>
+  <data key="d19">reachability_from_combined</data>
+</node>
+<node id="[H]C([H])([H])C(=O)C([H])(C([H])([H])[H])C([H])([H])[H]">
+  <data key="d3">[H]C([H])([H])C(=O)C([H])(C([H])([H])[H])C([H])([H])[H]</data>
+  <data key="d4">1</data>
+  <data key="d5">C5H10O_6</data>
+  <data key="d6">[H]C([H])([H])C([H])([H])C([H])(C([H])([H])[H])C([H])([H])[H]</data>
+  <data key="d7">Unknown</data>
+  <data key="d8">1</data>
+  <data key="d9">[H]C([H])([H])C([H])([H])C([H])(C([H])([H])[H])C([H])([H])[H]</data>
+  <data key="d10">1</data>
+  <data key="d11">False</data>
+  <data key="d12">0.12643678160919541</data>
+  <data key="d13">0.4223300970873786</data>
+  <data key="d14">0.0013222209493260013</data>
+  <data key="d15">5.255954564028297e-17</data>
+  <data key="d16">0.007896616764998376</data>
+  <data key="d17">1</data>
+  <data key="d18">isopentane</data>
+  <data key="d19">reachability_from_combined</data>
+</node>
+<node id="[H][C]([H])C([H])=O">
+  <data key="d3">[H][C]([H])C([H])=O</data>
+  <data key="d4">2</data>
+  <data key="d5">C2H3O</data>
+  <data key="d6">[H]C(=O)C([H])([H])C([H])([H])[H]</data>
+  <data key="d7">Unknown</data>
+  <data key="d8">2,2,2,2,3,3,3,3,3,3,3,3,3</data>
+  <data key="d9">[H]C(=O)C([H])([H])C([H])([H])[H],[H]C(=O)C([H])([H])C([H])([H])C([H])([H])[H],[H]C(=O)C([H])([H])C([H])([H])C([H])([H])C([H])([H])[H],[H]C(=O)C([H])([H])C([H])(C([H])([H])[H])C([H])([H])[H],[H]C(=O)C([H])([H])C([H])([H])C([H])([H])C([H])=O,[H]C(=O)C([H])([H])C([H])([H])C([H])([H])C([H])=O,[H]C(=O)C([H])([H])C([H])([H])C(=O)C([H])([H])[H],[H]C(=O)C([H])([H])C([H])([H])C([H])=O,[H]OC([H])([H])C([H])([H])C([H])([H])C([H])=O,[H]OC([H])(C([H])([H])[H])C([H])([H])C([H])([H])C([H])=O,[H]C(=O)C([H])([H])C([H])=O,[H]C(=O)C([H])([H])C([H])(C([H])=O)C([H])([H])[H],[H][C](C([H])([H])[H])C([H])([H])C([H])=O</data>
+  <data key="d10">13</data>
+  <data key="d11">True</data>
+  <data key="d12">0.09195402298850575</data>
+  <data key="d13">0.42028985507246375</data>
+  <data key="d14">0.0004232379934063975</data>
+  <data key="d15">4.662035205985015e-07</data>
+  <data key="d16">0.012930779140831674</data>
+  <data key="d17">2</data>
+  <data key="d18">isopentane</data>
+  <data key="d19">reachability_from_combined</data>
+</node>
+<node id="[H]C(=O)C([H])([H])C([H])=O">
+  <data key="d3">[H]C(=O)C([H])([H])C([H])=O</data>
+  <data key="d4">3</data>
+  <data key="d5">C3H4O2</data>
+  <data key="d6">[H]C(=O)C([H])([H])C([H])([H])[H]</data>
+  <data key="d7">Unknown</data>
+  <data key="d8">2,2,2,3,3,3,3,3,3,3</data>
+  <data key="d9">[H]C(=O)C([H])([H])C([H])([H])[H],[H]C(=O)C([H])([H])C([H])([H])C([H])([H])[H],[H]C(=O)C([H])([H])C([H])([H])C([H])([H])C([H])([H])[H],[H]C(=O)C([H])([H])C([H])([H])C([H])([H])C([H])=O,[H]C(=O)C([H])([H])C([H])([H])C([H])([H])C([H])=O,[H]C(=O)C([H])([H])C([H])([H])C(=O)C([H])([H])[H],[H]C(=O)C([H])([H])C([H])([H])C([H])=O,[H]OC([H])([H])C([H])([H])C([H])([H])C([H])=O,[H]OC([H])(C([H])([H])[H])C([H])([H])C([H])([H])C([H])=O,[H][C](C([H])([H])[H])C([H])([H])C([H])=O</data>
+  <data key="d10">10</data>
+  <data key="d11">True</data>
+  <data key="d12">0.08045977011494253</data>
+  <data key="d13">0.37339055793991416</data>
+  <data key="d14">0.0007284148623362736</data>
+  <data key="d15">3.420822010630871e-09</data>
+  <data key="d16">0.010291944569560695</data>
+  <data key="d17">2</data>
+  <data key="d18">isopentane</data>
+  <data key="d19">reachability_from_combined</data>
+</node>
+<node id="O=C=O">
+  <data key="d3">O=C=O</data>
+  <data key="d4">2</data>
+  <data key="d5">CO2</data>
+  <data key="d6">[H]C(=O)C([H])([H])C([H])([H])[H]</data>
+  <data key="d7">Unknown</data>
+  <data key="d8">2,2,2,2,2,2,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3</data>
+  <data key="d9">[H]C(=O)C([H])([H])C([H])([H])[H],[H]C(=O)C([H])([H])C([H])([H])C([H])([H])[H],[H]C(=O)C([H])([H])C([H])([H])C([H])([H])C([H])([H])[H],[H]C(=O)C([H])(C([H])([H])[H])C([H])([H])[H],[H]C(=O)C([H])(C([H])([H])[H])C([H])([H])C([H])([H])[H],[H]C(=O)C([H])([H])C([H])(C([H])([H])[H])C([H])([H])[H],[H]C(=O)C([H])([H])C(=O)C([H])([H])[H],[H]C(=O)C([H])([H])C([H])([H])C([H])([H])C([H])=O,[H]C(=O)C(=O)C([H])([H])[H],[H]C(=O)C([H])=O,[H]C(=O)C([H])([H])C(=O)C([H])([H])C([H])([H])[H],[H]C(=O)C([H])([H])C([H])([H])C([H])=O,[H]C(=O)C(=O)C([H])([H])C([H])([H])[H],[H]OC([H])([H])C([H])([H])C([H])([H])C([H])=O,[H]OC([H])(C([H])([H])[H])C([H])([H])C([H])([H])C([H])=O,[H]C([H])([H])C([H])([H])C([H])([H])[C]=O,[H]C(=O)C(=O)C([H])([H])C([H])([H])C([H])([H])[H],[H]C(=O)C([H])([H])C([H])=O,[H]C(=O)C([H])([H])[H],[H]OC([H])([H])C([H])(C([H])([H])[H])C([H])([H])C([H])=O,[H]C([H])([H])[C]=O,[H]C(=O)C([H])([H])C([H])([C]=O)C([H])([H])[H],[H]C([H])([H])C([H])([C]=O)C([H])([H])[H],[H]C(=O)C([H])(C([H])=O)C([H])([H])C([H])([H])[H],[H]C(=O)C([H])(C(=O)C([H])([H])[H])C([H])([H])[H],[H]OC([H])([H])C([H])([H])C([H])(C([H])=O)C([H])([H])[H],[H]C(=O)C([H])([H])C([H])(C([H])=O)C([H])([H])[H],[H]C(=O)C([H])([H])C([H])(C([H])=O)C([H])([H])[H],[H]C(=O)C(=O)C([H])(C([H])([H])[H])C([H])([H])[H],[H]C(=O)C(=O)C([H])([H])[H],[H]C(=O)C([H])(C([H])=O)C([H])([H])[H]</data>
+  <data key="d10">31</data>
+  <data key="d11">True</data>
+  <data key="d12">0.22988505747126436</data>
+  <data key="d13">0.5337423312883436</data>
+  <data key="d14">0.0</data>
+  <data key="d15">0.7156690523675601</data>
+  <data key="d16">0.05337667292716668</data>
+  <data key="d17">2</data>
+  <data key="d18">isopentane</data>
+  <data key="d19">reachability_from_combined</data>
+</node>
+<node id="[H]C(=O)C(=O)C([H])([H])[H]">
+  <data key="d3">[H]C(=O)C(=O)C([H])([H])[H]</data>
+  <data key="d4">2</data>
+  <data key="d5">C3H4O2_2</data>
+  <data key="d6">[H]C(=O)C([H])([H])C([H])([H])[H]</data>
+  <data key="d7">Unknown</data>
+  <data key="d8">2,2,2,2,2,3,3,3,3,3,3,3,3,3</data>
+  <data key="d9">[H]C(=O)C([H])([H])C([H])([H])[H],[H]C([H])([H])C(=O)C([H])([H])C([H])([H])C([H])([H])[H],[H]C(=O)C([H])(C([H])([H])[H])C([H])([H])[H],[H]C([H])([H])C(=O)C([H])([H])[H],[H]C([H])([H])C(=O)C([H])([H])C([H])([H])[H],[H]C(=O)C([H])([H])C(=O)C([H])([H])[H],[H]OC([H])([H])C([H])([H])C([H])([H])C(=O)C([H])([H])[H],[H]C(=O)C([H])([H])C([H])([H])C(=O)C([H])([H])[H],[H][C]([H])C(=O)C([H])([H])[H],[H]C([H])([H])C(=O)C([H])([H])C(=O)C([H])([H])[H],[H]C([H])([H])C(=O)C([H])([H])C(=O)C([H])([H])[H],[H]C(=O)C([H])(C(=O)C([H])([H])[H])C([H])([H])[H],[H]OC([H])([H])C([H])([H])C([H])(C([H])=O)C([H])([H])[H],[H]C(=O)C([H])([H])C([H])(C([H])=O)C([H])([H])[H]</data>
+  <data key="d10">14</data>
+  <data key="d11">True</data>
+  <data key="d12">0.16091954022988506</data>
+  <data key="d13">0.47802197802197804</data>
+  <data key="d14">0.005750945125443922</data>
+  <data key="d15">8.463675469544648e-05</data>
+  <data key="d16">0.02034224484764707</data>
+  <data key="d17">2</data>
+  <data key="d18">isopentane</data>
+  <data key="d19">reachability_from_combined</data>
+</node>
+<node id="[H][C]=O">
+  <data key="d3">[H][C]=O</data>
+  <data key="d4">2</data>
+  <data key="d5">CHO</data>
+  <data key="d6">[H]C(=O)C([H])([H])C([H])([H])[H]</data>
+  <data key="d7">Unknown</data>
+  <data key="d8">2,2,2,2,2,2,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3</data>
+  <data key="d9">[H]C(=O)C([H])([H])C([H])([H])[H],[H]C(=O)C([H])([H])C([H])([H])C([H])([H])[H],[H]C(=O)C([H])([H])C([H])([H])C([H])([H])C([H])([H])[H],[H]C(=O)C([H])(C([H])([H])[H])C([H])([H])[H],[H]C(=O)C([H])(C([H])([H])[H])C([H])([H])C([H])([H])[H],[H]C(=O)C([H])([H])C([H])(C([H])([H])[H])C([H])([H])[H],[H]C(=O)C([H])([H])C(=O)C([H])([H])[H],[H]C(=O)C([H])([H])C([H])([H])C([H])([H])C([H])=O,[H][C]([H])C([H])=O,[H]C(=O)C([H])([H])C([H])([H])C(=O)C([H])([H])[H],[H]C(=O)C([H])=O,[H]C(=O)C([H])([H])C(=O)C([H])([H])C([H])([H])[H],[H]C(=O)C([H])([H])C([H])([H])C([H])=O,[H]OC([H])([H])C([H])([H])C([H])([H])C([H])=O,[H]OC([H])(C([H])([H])[H])C([H])([H])C([H])([H])C([H])=O,[H]OC([H])([H])C([H])([H])C([H])([H])[C]([H])C([H])=O,[H]C(=O)C([H])([H])C([H])=O,[H]C(=O)C([H])([H])C([H])=O,[H]OC([H])([H])C([H])(C([H])([H])[H])C([H])([H])C([H])=O,[H]C(=O)C([H])(C([H])=O)C([H])([H])C([H])([H])[H],[H]C(=O)C([H])(C([H])=O)C([H])([H])C([H])([H])[H],[H]C(=O)C([H])(C(=O)C([H])([H])[H])C([H])([H])[H],[H]OC([H])([H])C([H])([H])C([H])(C([H])=O)C([H])([H])[H],[H]C(=O)C([H])([H])C([H])(C([H])=O)C([H])([H])[H],[H]C(=O)C([H])([H])C([H])(C([H])=O)C([H])([H])[H]</data>
+  <data key="d10">25</data>
+  <data key="d11">True</data>
+  <data key="d12">0.14942528735632182</data>
+  <data key="d13">0.4943181818181818</data>
+  <data key="d14">0.0</data>
+  <data key="d15">0.009363792105225992</data>
+  <data key="d16">0.028910360418949756</data>
+  <data key="d17">2</data>
+  <data key="d18">isopentane</data>
+  <data key="d19">reachability_from_combined</data>
+</node>
+<node id="[H]C(=O)C([H])=O">
+  <data key="d3">[H]C(=O)C([H])=O</data>
+  <data key="d4">2</data>
+  <data key="d5">C2H2O2</data>
+  <data key="d6">[H]C(=O)C([H])([H])C([H])([H])[H]</data>
+  <data key="d7">Unknown</data>
+  <data key="d8">2,2,2,2,3,3,3,3,3,3,3,3,3,3,3,3,3,3</data>
+  <data key="d9">[H]C(=O)C([H])([H])C([H])([H])[H],[H]C(=O)C([H])([H])C([H])([H])C([H])([H])[H],[H]C(=O)C([H])([H])C([H])([H])C([H])([H])C([H])([H])[H],[H]C(=O)C([H])([H])C([H])(C([H])([H])[H])C([H])([H])[H],[H]C(=O)C([H])([H])C(=O)C([H])([H])[H],[H]C(=O)C([H])([H])C([H])([H])C([H])([H])C([H])=O,[H][C]([H])C([H])=O,[H]C(=O)C([H])([H])C([H])([H])C(=O)C([H])([H])[H],[H]C(=O)C([H])([H])C(=O)C([H])([H])C([H])([H])[H],[H]C(=O)C([H])([H])C([H])([H])C([H])=O,[H]OC([H])([H])C([H])([H])C([H])([H])C([H])=O,[H]OC([H])(C([H])([H])[H])C([H])([H])C([H])([H])C([H])=O,[H]OC([H])([H])C([H])([H])C([H])([H])[C]([H])C([H])=O,[H]C(=O)C([H])([H])C([H])=O,[H]C(=O)C([H])([H])C([H])=O,[H]C(=O)C([H])([H])[H],[H]OC([H])([H])C([H])(C([H])([H])[H])C([H])([H])C([H])=O,[H]C(=O)C([H])([H])C([H])(C([H])=O)C([H])([H])[H]</data>
+  <data key="d10">18</data>
+  <data key="d11">True</data>
+  <data key="d12">0.11494252873563218</data>
+  <data key="d13">0.4393939393939394</data>
+  <data key="d14">0.0008019246190858059</data>
+  <data key="d15">9.622057300396151e-05</data>
+  <data key="d16">0.02143791931600143</data>
+  <data key="d17">2</data>
+  <data key="d18">isopentane</data>
+  <data key="d19">reachability_from_combined</data>
+</node>
+<node id="[H]C(=O)C(=O)C([H])([H])C([H])([H])[H]">
+  <data key="d3">[H]C(=O)C(=O)C([H])([H])C([H])([H])[H]</data>
+  <data key="d4">2</data>
+  <data key="d5">C4H6O2</data>
+  <data key="d6">[H]C([H])([H])C([H])([H])C(=O)C([H])([H])C([H])([H])[H]</data>
+  <data key="d7">Unknown</data>
+  <data key="d8">2,2,2,2,3,3,3,3</data>
+  <data key="d9">[H]C([H])([H])C([H])([H])C(=O)C([H])([H])C([H])([H])[H],[H]C(=O)C([H])([H])C([H])([H])C([H])([H])[H],[H]C(=O)C([H])(C([H])([H])[H])C([H])([H])C([H])([H])[H],[H]C([H])([H])C(=O)C([H])([H])C([H])([H])[H],[H][C]([H])C(=O)C([H])([H])C([H])([H])[H],[H]C(=O)C([H])([H])C(=O)C([H])([H])C([H])([H])[H],[H]C(=O)C([H])(C([H])=O)C([H])([H])C([H])([H])[H],[H]C(=O)C([H])(C([H])=O)C([H])([H])C([H])([H])[H]</data>
+  <data key="d10">8</data>
+  <data key="d11">True</data>
+  <data key="d12">0.16091954022988506</data>
+  <data key="d13">0.4461538461538462</data>
+  <data key="d14">0.003392904876465422</data>
+  <data key="d15">6.946745609904419e-10</data>
+  <data key="d16">0.009435733784465104</data>
+  <data key="d17">2</data>
+  <data key="d18">isopentane</data>
+  <data key="d19">reachability_from_combined</data>
+</node>
+<node id="[H]C([H])([H])C([H])([H])[C]=O">
+  <data key="d3">[H]C([H])([H])C([H])([H])[C]=O</data>
+  <data key="d4">2</data>
+  <data key="d5">C3H5O</data>
+  <data key="d6">[H]C([H])([H])C([H])([H])C(=O)C([H])([H])C([H])([H])[H]</data>
+  <data key="d7">Unknown</data>
+  <data key="d8">2,2,3,3,3</data>
+  <data key="d9">[H]C([H])([H])C([H])([H])C(=O)C([H])([H])C([H])([H])[H],[H]C([H])([H])C(=O)C([H])([H])C([H])([H])[H],[H][C]([H])C(=O)C([H])([H])C([H])([H])[H],[H]C(=O)C([H])([H])C(=O)C([H])([H])C([H])([H])[H],[H]C(=O)C(=O)C([H])([H])C([H])([H])[H]</data>
+  <data key="d10">5</data>
+  <data key="d11">True</data>
+  <data key="d12">0.022988505747126436</data>
+  <data key="d13">0.32222222222222224</data>
+  <data key="d14">0.0</data>
+  <data key="d15">9.502581978507603e-08</data>
+  <data key="d16">0.009026941593347118</data>
+  <data key="d17">2</data>
+  <data key="d18">isopentane</data>
+  <data key="d19">reachability_from_combined</data>
+</node>
+<node id="[H]C([H])([H])[C]=O">
+  <data key="d3">[H]C([H])([H])[C]=O</data>
+  <data key="d4">2</data>
+  <data key="d5">C2H3O_2</data>
+  <data key="d6">[H]C([H])([H])C(=O)C([H])([H])C([H])([H])C([H])([H])[H]</data>
+  <data key="d7">Unknown</data>
+  <data key="d8">2,2,2,2,3,3,3,3,3,3,3,3,3</data>
+  <data key="d9">[H]C([H])([H])C(=O)C([H])([H])C([H])([H])C([H])([H])[H],[H]C([H])([H])C(=O)C([H])([H])[H],[H]C([H])([H])C(=O)C([H])(C([H])([H])[H])C([H])([H])[H],[H]C([H])([H])C(=O)C([H])([H])C([H])([H])[H],[H]C(=O)C([H])([H])C(=O)C([H])([H])[H],[H]OC([H])([H])C([H])([H])C([H])([H])C(=O)C([H])([H])[H],[H]C(=O)C(=O)C([H])([H])[H],[H]C(=O)C([H])([H])C([H])([H])C(=O)C([H])([H])[H],[H][C]([H])C(=O)C([H])([H])[H],[H]C([H])([H])C(=O)C([H])([H])C(=O)C([H])([H])[H],[H]C([H])([H])C(=O)C([H])([H])C(=O)C([H])([H])[H],[H]C(=O)C([H])(C(=O)C([H])([H])[H])C([H])([H])[H],[H]C(=O)C(=O)C([H])([H])[H]</data>
+  <data key="d10">13</data>
+  <data key="d11">True</data>
+  <data key="d12">0.10344827586206896</data>
+  <data key="d13">0.41037735849056606</data>
+  <data key="d14">0.0011293771718791767</data>
+  <data key="d15">0.008260025279034675</data>
+  <data key="d16">0.021145054831378483</data>
+  <data key="d17">2</data>
+  <data key="d18">isopentane</data>
+  <data key="d19">reachability_from_combined</data>
+</node>
+<node id="[H]C(=O)C([H])([H])C(=O)C([H])([H])[H]">
+  <data key="d3">[H]C(=O)C([H])([H])C(=O)C([H])([H])[H]</data>
+  <data key="d4">2</data>
+  <data key="d5">C4H6O2_2</data>
+  <data key="d6">[H]C([H])([H])C(=O)C([H])([H])C([H])([H])C([H])([H])[H]</data>
+  <data key="d7">Unknown</data>
+  <data key="d8">2,2,2,2,3,3,3,3,3,3</data>
+  <data key="d9">[H]C([H])([H])C(=O)C([H])([H])C([H])([H])C([H])([H])[H],[H]C(=O)C([H])([H])C([H])([H])C([H])([H])[H],[H]C(=O)C([H])([H])C([H])(C([H])([H])[H])C([H])([H])[H],[H]C([H])([H])C(=O)C([H])([H])C([H])([H])[H],[H]OC([H])([H])C([H])([H])C([H])([H])C(=O)C([H])([H])[H],[H]C(=O)C([H])([H])C([H])([H])C(=O)C([H])([H])[H],[H][C]([H])C([H])([H])C(=O)C([H])([H])[H],[H]OC([H])([H])C([H])(C([H])([H])[H])C([H])([H])C([H])=O,[H]C(=O)C([H])([H])C([H])(C([H])=O)C([H])([H])[H],[H][C](C([H])([H])[H])C([H])([H])C([H])=O</data>
+  <data key="d10">10</data>
+  <data key="d11">True</data>
+  <data key="d12">0.1724137931034483</data>
+  <data key="d13">0.47282608695652173</data>
+  <data key="d14">0.006491134277822329</data>
+  <data key="d15">3.4369886960779853e-09</data>
+  <data key="d16">0.01168285650480903</data>
+  <data key="d17">2</data>
+  <data key="d18">isopentane</data>
+  <data key="d19">reachability_from_combined</data>
+</node>
+<node id="[H][C]([H])C(=O)C([H])([H])[H]">
+  <data key="d3">[H][C]([H])C(=O)C([H])([H])[H]</data>
+  <data key="d4">2</data>
+  <data key="d5">C3H5O_2</data>
+  <data key="d6">[H]C([H])([H])C(=O)C([H])([H])C([H])([H])C([H])([H])[H]</data>
+  <data key="d7">Unknown</data>
+  <data key="d8">2,2,3,3,3,3</data>
+  <data key="d9">[H]C([H])([H])C(=O)C([H])([H])C([H])([H])C([H])([H])[H],[H]C([H])([H])C(=O)C([H])([H])C([H])([H])[H],[H]C(=O)C([H])([H])C(=O)C([H])([H])[H],[H]OC([H])([H])C([H])([H])C([H])([H])C(=O)C([H])([H])[H],[H]C(=O)C([H])([H])C([H])([H])C(=O)C([H])([H])[H],[H][C]([H])C([H])([H])C(=O)C([H])([H])[H]</data>
+  <data key="d10">6</data>
+  <data key="d11">True</data>
+  <data key="d12">0.05747126436781609</data>
+  <data key="d13">0.4027777777777778</data>
+  <data key="d14">0.0</data>
+  <data key="d15">4.662034848580873e-07</data>
+  <data key="d16">0.009290856216403713</data>
+  <data key="d17">2</data>
+  <data key="d18">isopentane</data>
+  <data key="d19">reachability_from_combined</data>
+</node>
+<node id="[H]OC([H])([H])C([H])([H])[C]([H])C([H])([H])[H]">
+  <data key="d3">[H]OC([H])([H])C([H])([H])[C]([H])C([H])([H])[H]</data>
+  <data key="d4">2</data>
+  <data key="d5">C4H9O_2</data>
+  <data key="d6">[H]OC([H])([H])C([H])([H])C([H])([C]([H])[H])C([H])([H])[H]</data>
+  <data key="d7">Unknown</data>
+  <data key="d8">2,3,3</data>
+  <data key="d9">[H]OC([H])([H])C([H])([H])C([H])([C]([H])[H])C([H])([H])[H],[H]O[C]([H])C([H])(C([H])([H])[H])C([H])([H])C([H])([H])O[H],[H]OC([H])([H])C([H])([H])C([H])(C([H])=O)C([H])([H])[H]</data>
+  <data key="d10">3</data>
+  <data key="d11">True</data>
+  <data key="d12">0.034482758620689655</data>
+  <data key="d13">0.32342007434944237</data>
+  <data key="d14">0.0</data>
+  <data key="d15">8.083421524226696e-12</data>
+  <data key="d16">0.012893205159104491</data>
+  <data key="d17">2</data>
+  <data key="d18">isopentane</data>
+  <data key="d19">reachability_from_combined</data>
+</node>
+<node id="[H]OC([H])([H])C([H])([H])C([H])(C([H])=O)C([H])([H])[H]">
+  <data key="d3">[H]OC([H])([H])C([H])([H])C([H])(C([H])=O)C([H])([H])[H]</data>
+  <data key="d4">2</data>
+  <data key="d5">C5H10O2_3</data>
+  <data key="d6">[H]OC([H])([H])C([H])([H])C([H])([C]([H])[H])C([H])([H])[H]</data>
+  <data key="d7">Unknown</data>
+  <data key="d8">2</data>
+  <data key="d9">[H]OC([H])([H])C([H])([H])C([H])([C]([H])[H])C([H])([H])[H]</data>
+  <data key="d10">1</data>
+  <data key="d11">False</data>
+  <data key="d12">0.1724137931034483</data>
+  <data key="d13">0.424390243902439</data>
+  <data key="d14">0.0032522498440702126</data>
+  <data key="d15">1.784404303832556e-14</data>
+  <data key="d16">0.009710585508950717</data>
+  <data key="d17">2</data>
+  <data key="d18">isopentane</data>
+  <data key="d19">reachability_from_combined</data>
+</node>
+<node id="[H]C(=O)C([H])(C([H])=O)C([H])([H])[H]">
+  <data key="d3">[H]C(=O)C([H])(C([H])=O)C([H])([H])[H]</data>
+  <data key="d4">2</data>
+  <data key="d5">C4H6O2_4</data>
+  <data key="d6">[H]C(=O)C([H])(C([H])([H])[H])C([H])([H])C([H])([H])[H]</data>
+  <data key="d7">Unknown</data>
+  <data key="d8">2,3,3</data>
+  <data key="d9">[H]C(=O)C([H])(C([H])([H])[H])C([H])([H])C([H])([H])[H],[H]OC([H])([H])C([H])([H])C([H])(C([H])=O)C([H])([H])[H],[H]C(=O)C([H])([H])C([H])(C([H])=O)C([H])([H])[H]</data>
+  <data key="d10">3</data>
+  <data key="d11">True</data>
+  <data key="d12">0.09195402298850575</data>
+  <data key="d13">0.4393939393939394</data>
+  <data key="d14">0.0014033680834001604</data>
+  <data key="d15">1.211615778256869e-11</data>
+  <data key="d16">0.008927233784253466</data>
+  <data key="d17">2</data>
+  <data key="d18">isopentane</data>
+  <data key="d19">reachability_from_combined</data>
+</node>
+<node id="[H][C](C([H])=O)C([H])([H])[H]">
+  <data key="d3">[H][C](C([H])=O)C([H])([H])[H]</data>
+  <data key="d4">2</data>
+  <data key="d5">C3H5O_4</data>
+  <data key="d6">[H]C(=O)C([H])(C([H])([H])[H])C([H])([H])C([H])([H])[H]</data>
+  <data key="d7">Unknown</data>
+  <data key="d8">2,3,3,3</data>
+  <data key="d9">[H]C(=O)C([H])(C([H])([H])[H])C([H])([H])C([H])([H])[H],[H]OC([H])([H])C([H])([H])C([H])(C([H])=O)C([H])([H])[H],[H]C(=O)C([H])([H])C([H])(C([H])=O)C([H])([H])[H],[H]C(=O)C([H])(C([H])=O)C([H])([H])[H]</data>
+  <data key="d10">4</data>
+  <data key="d11">True</data>
+  <data key="d12">0.04597701149425287</data>
+  <data key="d13">0.3799126637554585</data>
+  <data key="d14">0.0</data>
+  <data key="d15">2.0638063646633e-09</data>
+  <data key="d16">0.010444933579836214</data>
+  <data key="d17">2</data>
+  <data key="d18">isopentane</data>
+  <data key="d19">reachability_from_combined</data>
+</node>
+<node id="[H]C(=O)C([H])(C(=O)C([H])([H])[H])C([H])([H])[H]">
+  <data key="d3">[H]C(=O)C([H])(C(=O)C([H])([H])[H])C([H])([H])[H]</data>
+  <data key="d4">2</data>
+  <data key="d5">C5H8O2_7</data>
+  <data key="d6">[H]C(=O)C([H])(C([H])([H])[H])C([H])([H])C([H])([H])[H]</data>
+  <data key="d7">Unknown</data>
+  <data key="d8">2,2</data>
+  <data key="d9">[H]C(=O)C([H])(C([H])([H])[H])C([H])([H])C([H])([H])[H],[H]C([H])([H])C(=O)C([H])(C([H])([H])[H])C([H])([H])[H]</data>
+  <data key="d10">2</data>
+  <data key="d11">True</data>
+  <data key="d12">0.16091954022988506</data>
+  <data key="d13">0.4416243654822335</data>
+  <data key="d14">0.002350084647598681</data>
+  <data key="d15">3.568800878320165e-14</data>
+  <data key="d16">0.008539211602165413</data>
+  <data key="d17">2</data>
+  <data key="d18">isopentane</data>
+  <data key="d19">reachability_from_combined</data>
+</node>
+<node id="[H][C](C([H])=O)C([H])([H])C([H])([H])[H]">
+  <data key="d3">[H][C](C([H])=O)C([H])([H])C([H])([H])[H]</data>
+  <data key="d4">2</data>
+  <data key="d5">C4H7O_5</data>
+  <data key="d6">[H]C(=O)C([H])(C([H])([H])[H])C([H])([H])C([H])([H])[H]</data>
+  <data key="d7">Unknown</data>
+  <data key="d8">2,3</data>
+  <data key="d9">[H]C(=O)C([H])(C([H])([H])[H])C([H])([H])C([H])([H])[H],[H]C(=O)C([H])(C([H])=O)C([H])([H])C([H])([H])[H]</data>
+  <data key="d10">2</data>
+  <data key="d11">True</data>
+  <data key="d12">0.022988505747126436</data>
+  <data key="d13">0.3320610687022901</data>
+  <data key="d14">0.0</data>
+  <data key="d15">4.05063278363251e-12</data>
+  <data key="d16">0.00861108627401147</data>
+  <data key="d17">2</data>
+  <data key="d18">isopentane</data>
+  <data key="d19">reachability_from_combined</data>
+</node>
+<node id="[H]C(=O)C([H])(C([H])=O)C([H])([H])C([H])([H])[H]">
+  <data key="d3">[H]C(=O)C([H])(C([H])=O)C([H])([H])C([H])([H])[H]</data>
+  <data key="d4">2</data>
+  <data key="d5">C5H8O2_8</data>
+  <data key="d6">[H]C(=O)C([H])(C([H])([H])[H])C([H])([H])C([H])([H])[H]</data>
+  <data key="d7">Unknown</data>
+  <data key="d8">2</data>
+  <data key="d9">[H]C(=O)C([H])(C([H])([H])[H])C([H])([H])C([H])([H])[H]</data>
+  <data key="d10">1</data>
+  <data key="d11">False</data>
+  <data key="d12">0.11494252873563218</data>
+  <data key="d13">0.4084507042253521</data>
+  <data key="d14">0.00037868662567940833</data>
+  <data key="d15">1.784404303832556e-14</data>
+  <data key="d16">0.00786797486906372</data>
+  <data key="d17">2</data>
+  <data key="d18">isopentane</data>
+  <data key="d19">reachability_from_combined</data>
+</node>
+<node id="[H]OC(=O)C([H])(C([H])([H])[H])C([H])([H])[C]([H])[H]">
+  <data key="d3">[H]OC(=O)C([H])(C([H])([H])[H])C([H])([H])[C]([H])[H]</data>
+  <data key="d4">2</data>
+  <data key="d5">C5H9O2_7</data>
+  <data key="d6">[H]C(=O)C([H])(C([H])([H])[H])C([H])([H])C([H])([H])[H]</data>
+  <data key="d7">Unknown</data>
+  <data key="d8">2</data>
+  <data key="d9">[H]C(=O)C([H])(C([H])([H])[H])C([H])([H])C([H])([H])[H]</data>
+  <data key="d10">1</data>
+  <data key="d11">False</data>
+  <data key="d12">0.04597701149425287</data>
+  <data key="d13">0.38666666666666666</data>
+  <data key="d14">0.0004677893611333868</data>
+  <data key="d15">1.784404303832556e-14</data>
+  <data key="d16">0.00786797486906372</data>
+  <data key="d17">2</data>
+  <data key="d18">isopentane</data>
+  <data key="d19">reachability_from_combined</data>
+</node>
+<node id="[H][C]([H])C([H])(C([H])=O)C([H])([H])[H]">
+  <data key="d3">[H][C]([H])C([H])(C([H])=O)C([H])([H])[H]</data>
+  <data key="d4">2</data>
+  <data key="d5">C4H7O_6</data>
+  <data key="d6">[H]C(=O)C([H])(C([H])([H])[H])C([H])([H])C([H])([H])[H]</data>
+  <data key="d7">Unknown</data>
+  <data key="d8">2,3,3</data>
+  <data key="d9">[H]C(=O)C([H])(C([H])([H])[H])C([H])([H])C([H])([H])[H],[H]OC([H])([H])C([H])([H])C([H])(C([H])=O)C([H])([H])[H],[H]C(=O)C([H])([H])C([H])(C([H])=O)C([H])([H])[H]</data>
+  <data key="d10">3</data>
+  <data key="d11">True</data>
+  <data key="d12">0.034482758620689655</data>
+  <data key="d13">0.375</data>
+  <data key="d14">0.0</data>
+  <data key="d15">1.211615778256869e-11</data>
+  <data key="d16">0.008927233784253466</data>
+  <data key="d17">2</data>
+  <data key="d18">isopentane</data>
+  <data key="d19">reachability_from_combined</data>
+</node>
+<node id="[H]C(=O)C([H])([H])C([H])(C([H])=O)C([H])([H])[H]">
+  <data key="d3">[H]C(=O)C([H])([H])C([H])(C([H])=O)C([H])([H])[H]</data>
+  <data key="d4">2</data>
+  <data key="d5">C5H8O2_9</data>
+  <data key="d6">[H]C(=O)C([H])(C([H])([H])[H])C([H])([H])C([H])([H])[H]</data>
+  <data key="d7">Unknown</data>
+  <data key="d8">2,2</data>
+  <data key="d9">[H]C(=O)C([H])(C([H])([H])[H])C([H])([H])C([H])([H])[H],[H]C(=O)C([H])([H])C([H])(C([H])([H])[H])C([H])([H])[H]</data>
+  <data key="d10">2</data>
+  <data key="d11">True</data>
+  <data key="d12">0.1954022988505747</data>
+  <data key="d13">0.45789473684210524</data>
+  <data key="d14">0.002599572306869821</data>
+  <data key="d15">3.568800878320165e-14</data>
+  <data key="d16">0.008287497827252278</data>
+  <data key="d17">2</data>
+  <data key="d18">isopentane</data>
+  <data key="d19">reachability_from_combined</data>
+</node>
+<node id="[H]C(=O)C([H])([H])C([H])([C]=O)C([H])([H])[H]">
+  <data key="d3">[H]C(=O)C([H])([H])C([H])([C]=O)C([H])([H])[H]</data>
+  <data key="d4">2</data>
+  <data key="d5">C5H7O2</data>
+  <data key="d6">[H]C(=O)C([H])(C([H])([H])[H])C([H])([H])C([H])([H])[H]</data>
+  <data key="d7">Unknown</data>
+  <data key="d8">2</data>
+  <data key="d9">[H]C(=O)C([H])(C([H])([H])[H])C([H])([H])C([H])([H])[H]</data>
+  <data key="d10">1</data>
+  <data key="d11">False</data>
+  <data key="d12">0.034482758620689655</data>
+  <data key="d13">0.375</data>
+  <data key="d14">0.00011137841931747304</data>
+  <data key="d15">1.784404303832556e-14</data>
+  <data key="d16">0.00786797486906372</data>
+  <data key="d17">2</data>
+  <data key="d18">isopentane</data>
+  <data key="d19">reachability_from_combined</data>
+</node>
+<node id="[H]C([H])([H])C(=O)C(=O)C([H])([H])[H]">
+  <data key="d3">[H]C([H])([H])C(=O)C(=O)C([H])([H])[H]</data>
+  <data key="d4">2</data>
+  <data key="d5">C4H6O2_5</data>
+  <data key="d6">[H]C([H])([H])C(=O)C([H])(C([H])([H])[H])C([H])([H])[H]</data>
+  <data key="d7">Unknown</data>
+  <data key="d8">2,2,3</data>
+  <data key="d9">[H]C([H])([H])C(=O)C([H])(C([H])([H])[H])C([H])([H])[H],[H]C([H])([H])C(=O)C([H])([H])C([H])([H])[H],[H]C(=O)C([H])(C(=O)C([H])([H])[H])C([H])([H])[H]</data>
+  <data key="d10">3</data>
+  <data key="d11">True</data>
+  <data key="d12">0.06896551724137931</data>
+  <data key="d13">0.3972602739726027</data>
+  <data key="d14">0.0011249220351064776</data>
+  <data key="d15">6.987072972487842e-10</data>
+  <data key="d16">0.009573904625281342</data>
+  <data key="d17">2</data>
+  <data key="d18">isopentane</data>
+  <data key="d19">reachability_from_combined</data>
+</node>
+<node id="[H]OC([H])([H])C([H])(C(=O)[C]([H])[H])C([H])([H])[H]">
+  <data key="d3">[H]OC([H])([H])C([H])(C(=O)[C]([H])[H])C([H])([H])[H]</data>
+  <data key="d4">2</data>
+  <data key="d5">C5H9O2_8</data>
+  <data key="d6">[H]C([H])([H])C(=O)C([H])(C([H])([H])[H])C([H])([H])[H]</data>
+  <data key="d7">Unknown</data>
+  <data key="d8">2</data>
+  <data key="d9">[H]C([H])([H])C(=O)C([H])(C([H])([H])[H])C([H])([H])[H]</data>
+  <data key="d10">1</data>
+  <data key="d11">False</data>
+  <data key="d12">0.04597701149425287</data>
+  <data key="d13">0.37662337662337664</data>
+  <data key="d14">0.0004677893611333868</data>
+  <data key="d15">1.784404303832556e-14</data>
+  <data key="d16">0.00814436646504677</data>
+  <data key="d17">2</data>
+  <data key="d18">isopentane</data>
+  <data key="d19">reachability_from_combined</data>
+</node>
+<node id="[H][C](C(=O)C([H])([H])[H])C([H])([H])[H]">
+  <data key="d3">[H][C](C(=O)C([H])([H])[H])C([H])([H])[H]</data>
+  <data key="d4">2</data>
+  <data key="d5">C4H7O_7</data>
+  <data key="d6">[H]C([H])([H])C(=O)C([H])(C([H])([H])[H])C([H])([H])[H]</data>
+  <data key="d7">Unknown</data>
+  <data key="d8">2,3</data>
+  <data key="d9">[H]C([H])([H])C(=O)C([H])(C([H])([H])[H])C([H])([H])[H],[H]C(=O)C([H])(C(=O)C([H])([H])[H])C([H])([H])[H]</data>
+  <data key="d10">2</data>
+  <data key="d11">True</data>
+  <data key="d12">0.022988505747126436</data>
+  <data key="d13">0.32222222222222224</data>
+  <data key="d14">0.0</data>
+  <data key="d15">8.083369041974512e-12</data>
+  <data key="d16">0.008749257114827708</data>
+  <data key="d17">2</data>
+  <data key="d18">isopentane</data>
+  <data key="d19">reachability_from_combined</data>
+</node>
+<node id="[H]C([H])([H])C([H])([C]=O)C([H])([H])[H]">
+  <data key="d3">[H]C([H])([H])C([H])([C]=O)C([H])([H])[H]</data>
+  <data key="d4">2</data>
+  <data key="d5">C4H7O_8</data>
+  <data key="d6">[H]C([H])([H])C(=O)C([H])(C([H])([H])[H])C([H])([H])[H]</data>
+  <data key="d7">Unknown</data>
+  <data key="d8">2,3</data>
+  <data key="d9">[H]C([H])([H])C(=O)C([H])(C([H])([H])[H])C([H])([H])[H],[H]C(=O)C(=O)C([H])(C([H])([H])[H])C([H])([H])[H]</data>
+  <data key="d10">2</data>
+  <data key="d11">True</data>
+  <data key="d12">0.04597701149425287</data>
+  <data key="d13">0.3815789473684211</data>
+  <data key="d14">0.0009689922480620155</data>
+  <data key="d15">8.083369041974512e-12</data>
+  <data key="d16">0.00895321856162087</data>
+  <data key="d17">2</data>
+  <data key="d18">isopentane</data>
+  <data key="d19">reachability_from_combined</data>
+</node>
+<node id="[H]C(=O)C(=O)C([H])(C([H])([H])[H])C([H])([H])[H]">
+  <data key="d3">[H]C(=O)C(=O)C([H])(C([H])([H])[H])C([H])([H])[H]</data>
+  <data key="d4">2</data>
+  <data key="d5">C5H8O2_10</data>
+  <data key="d6">[H]C([H])([H])C(=O)C([H])(C([H])([H])[H])C([H])([H])[H]</data>
+  <data key="d7">Unknown</data>
+  <data key="d8">2,2</data>
+  <data key="d9">[H]C([H])([H])C(=O)C([H])(C([H])([H])[H])C([H])([H])[H],[H]C(=O)C([H])([H])C([H])(C([H])([H])[H])C([H])([H])[H]</data>
+  <data key="d10">2</data>
+  <data key="d11">True</data>
+  <data key="d12">0.12643678160919541</data>
+  <data key="d13">0.424390243902439</data>
+  <data key="d14">0.0012187981313883478</data>
+  <data key="d15">3.568800878320165e-14</data>
+  <data key="d16">0.008563889423235327</data>
+  <data key="d17">2</data>
+  <data key="d18">isopentane</data>
+  <data key="d19">reachability_from_combined</data>
+</node>
+<node id="[H][C](C([H])([H])[H])C([H])([H])C([H])=O">
+  <data key="d3">[H][C](C([H])([H])[H])C([H])([H])C([H])=O</data>
+  <data key="d4">2</data>
+  <data key="d5">C4H7O_9</data>
+  <data key="d6">[H]C(=O)C([H])([H])C([H])(C([H])([H])[H])C([H])([H])[H]</data>
+  <data key="d7">Unknown</data>
+  <data key="d8">2,3,3,3</data>
+  <data key="d9">[H]C(=O)C([H])([H])C([H])(C([H])([H])[H])C([H])([H])[H],[H]OC([H])([H])C([H])(C([H])([H])[H])C([H])([H])C([H])=O,[H]C(=O)C([H])([H])C([H])([C]=O)C([H])([H])[H],[H]C(=O)C([H])([H])C([H])(C([H])=O)C([H])([H])[H]</data>
+  <data key="d10">4</data>
+  <data key="d11">True</data>
+  <data key="d12">0.10344827586206896</data>
+  <data key="d13">0.4142857142857143</data>
+  <data key="d14">0.0038581484451572657</data>
+  <data key="d15">1.6148946523162863e-11</data>
+  <data key="d16">0.012138467091063518</data>
+  <data key="d17">2</data>
+  <data key="d18">isopentane</data>
+  <data key="d19">reachability_from_combined</data>
+</node>
+<node id="[H]OC([H])([H])C([H])(C([H])([H])[H])C([H])([H])[C]=O">
+  <data key="d3">[H]OC([H])([H])C([H])(C([H])([H])[H])C([H])([H])[C]=O</data>
+  <data key="d4">2</data>
+  <data key="d5">C5H9O2_9</data>
+  <data key="d6">[H]C(=O)C([H])([H])C([H])(C([H])([H])[H])C([H])([H])[H]</data>
+  <data key="d7">Unknown</data>
+  <data key="d8">2</data>
+  <data key="d9">[H]C(=O)C([H])([H])C([H])(C([H])([H])[H])C([H])([H])[H]</data>
+  <data key="d10">1</data>
+  <data key="d11">False</data>
+  <data key="d12">0.011494252873563218</data>
+  <data key="d13">0.31521739130434784</data>
+  <data key="d14">0.0</data>
+  <data key="d15">1.784404303832556e-14</data>
+  <data key="d16">0.007892652690133636</data>
+  <data key="d17">2</data>
+  <data key="d18">isopentane</data>
+  <data key="d19">reachability_from_combined</data>
+</node>
+<node id="[H]OC(=O)C([H])([H])C([H])([C]([H])[H])C([H])([H])[H]">
+  <data key="d3">[H]OC(=O)C([H])([H])C([H])([C]([H])[H])C([H])([H])[H]</data>
+  <data key="d4">2</data>
+  <data key="d5">C5H9O2_10</data>
+  <data key="d6">[H]C(=O)C([H])([H])C([H])(C([H])([H])[H])C([H])([H])[H]</data>
+  <data key="d7">Unknown</data>
+  <data key="d8">2</data>
+  <data key="d9">[H]C(=O)C([H])([H])C([H])(C([H])([H])[H])C([H])([H])[H]</data>
+  <data key="d10">1</data>
+  <data key="d11">False</data>
+  <data key="d12">0.04597701149425287</data>
+  <data key="d13">0.3918918918918919</data>
+  <data key="d14">0.0004677893611333868</data>
+  <data key="d15">1.784404303832556e-14</data>
+  <data key="d16">0.007892652690133636</data>
+  <data key="d17">2</data>
+  <data key="d18">isopentane</data>
+  <data key="d19">reachability_from_combined</data>
+</node>
+<node id="[H]OC([H])([H])C([H])(C([H])([H])[H])C([H])([H])C([H])=O">
+  <data key="d3">[H]OC([H])([H])C([H])(C([H])([H])[H])C([H])([H])C([H])=O</data>
+  <data key="d4">2</data>
+  <data key="d5">C5H10O2_4</data>
+  <data key="d6">[H]OC([H])([H])C([H])(C([H])([H])[H])C([H])([H])[C]([H])[H]</data>
+  <data key="d7">Unknown</data>
+  <data key="d8">2</data>
+  <data key="d9">[H]OC([H])([H])C([H])(C([H])([H])[H])C([H])([H])[C]([H])[H]</data>
+  <data key="d10">1</data>
+  <data key="d11">False</data>
+  <data key="d12">0.21839080459770116</data>
+  <data key="d13">0.4627659574468085</data>
+  <data key="d14">0.004321482669517955</data>
+  <data key="d15">1.784404303832556e-14</data>
+  <data key="d16">0.009151221564699307</data>
+  <data key="d17">2</data>
+  <data key="d18">isopentane</data>
+  <data key="d19">reachability_from_combined</data>
+</node>
+<node id="[H]OC([H])([H])C([H])([C]([H])[H])C([H])([H])[H]">
+  <data key="d3">[H]OC([H])([H])C([H])([C]([H])[H])C([H])([H])[H]</data>
+  <data key="d4">2</data>
+  <data key="d5">C4H9O_3</data>
+  <data key="d6">[H]OC([H])([H])C([H])(C([H])([H])[H])C([H])([H])[C]([H])[H]</data>
+  <data key="d7">Unknown</data>
+  <data key="d8">2,3</data>
+  <data key="d9">[H]OC([H])([H])C([H])(C([H])([H])[H])C([H])([H])[C]([H])[H],[H]OC([H])([H])C([H])(C([H])([H])[H])C([H])([H])C([H])=O</data>
+  <data key="d10">2</data>
+  <data key="d11">True</data>
+  <data key="d12">0.05747126436781609</data>
+  <data key="d13">0.3972602739726027</data>
+  <data key="d14">0.0002673082063619353</data>
+  <data key="d15">4.05063278363251e-12</data>
+  <data key="d16">0.009583389252360599</data>
+  <data key="d17">2</data>
+  <data key="d18">isopentane</data>
+  <data key="d19">reachability_from_combined</data>
+</node>
+<node id="[H]O[C]([H])C([H])(C([H])([H])[H])C([H])([H])C([H])([H])O[H]">
+  <data key="d3">[H]O[C]([H])C([H])(C([H])([H])[H])C([H])([H])C([H])([H])O[H]</data>
+  <data key="d4">2</data>
+  <data key="d5">C5H11O2</data>
+  <data key="d6">[H]OC([H])([H])C([H])(C([H])([H])[H])C([H])([H])[C]([H])[H]</data>
+  <data key="d7">Unknown</data>
+  <data key="d8">2</data>
+  <data key="d9">[H]OC([H])([H])C([H])(C([H])([H])[H])C([H])([H])[C]([H])[H]</data>
+  <data key="d10">1</data>
+  <data key="d11">False</data>
+  <data key="d12">0.04597701149425287</data>
+  <data key="d13">0.3129496402877698</data>
+  <data key="d14">0.0005123407288603759</data>
+  <data key="d15">1.784404303832556e-14</data>
+  <data key="d16">0.009151221564699307</data>
+  <data key="d17">2</data>
+  <data key="d18">isopentane</data>
+  <data key="d19">reachability_from_combined</data>
+</node>
+<node id="[H]OC([H])([H])[C]([H])[H]">
+  <data key="d3">[H]OC([H])([H])[C]([H])[H]</data>
+  <data key="d4">3</data>
+  <data key="d5">C2H5O</data>
+  <data key="d6">[H]OC([H])([H])C([H])([H])[C]([H])[H]</data>
+  <data key="d7">Unknown</data>
+  <data key="d8">3,3,3,3</data>
+  <data key="d9">[H]OC([H])([H])C([H])([H])[C]([H])[H],[H]OC([H])([H])C([H])([H])C([H])([H])C(=O)C([H])([H])[H],[H]OC([H])([H])C([H])([H])C([H])([H])C([H])=O,[H]OC([H])([H])C([H])([H])C([H])(C([H])=O)C([H])([H])[H]</data>
+  <data key="d10">4</data>
+  <data key="d11">True</data>
+  <data key="d12">0.011494252873563218</data>
+  <data key="d13">0.29896907216494845</data>
+  <data key="d14">0.0</data>
+  <data key="d15">4.0327888178876325e-12</data>
+  <data key="d16">0.008062743256131112</data>
+  <data key="d17">3</data>
+  <data key="d18">isopentane</data>
+  <data key="d19">reachability_from_combined</data>
+</node>
+<node id="[H]C(=O)C(=O)C([H])([H])C([H])=O">
+  <data key="d3">[H]C(=O)C(=O)C([H])([H])C([H])=O</data>
+  <data key="d4">3</data>
+  <data key="d5">C4H4O3</data>
+  <data key="d6">[H]C(=O)C([H])([H])C(=O)C([H])([H])[H]</data>
+  <data key="d7">Unknown</data>
+  <data key="d8">3,3,3,3,3,3</data>
+  <data key="d9">[H]C(=O)C([H])([H])C(=O)C([H])([H])[H],[H]C(=O)C([H])([H])C(=O)C([H])([H])C([H])([H])[H],[H]C(=O)C([H])([H])C([H])([H])C([H])=O,[H]C(=O)C(=O)C([H])([H])C([H])([H])[H],[H]C(=O)C(=O)C([H])([H])C([H])([H])C([H])([H])[H],[H]C(=O)C(=O)C([H])([H])C([H])([H])[H]</data>
+  <data key="d10">6</data>
+  <data key="d11">True</data>
+  <data key="d12">0.022988505747126436</data>
+  <data key="d13">0.3438735177865613</data>
+  <data key="d14">0.0</data>
+  <data key="d15">5.598480567866723e-07</data>
+  <data key="d16">0.009195373056898487</data>
+  <data key="d17">3</data>
+  <data key="d18">isopentane</data>
+  <data key="d19">reachability_from_combined</data>
+</node>
+<node id="[H]C(=O)C([H])([H])[C]=O">
+  <data key="d3">[H]C(=O)C([H])([H])[C]=O</data>
+  <data key="d4">3</data>
+  <data key="d5">C3H3O2</data>
+  <data key="d6">[H]C(=O)C([H])([H])C(=O)C([H])([H])[H]</data>
+  <data key="d7">Unknown</data>
+  <data key="d8">3,3</data>
+  <data key="d9">[H]C(=O)C([H])([H])C(=O)C([H])([H])[H],[H]C(=O)C([H])([H])C(=O)C([H])([H])C([H])([H])[H]</data>
+  <data key="d10">2</data>
+  <data key="d11">True</data>
+  <data key="d12">0.011494252873563218</data>
+  <data key="d13">0.32222222222222224</data>
+  <data key="d14">0.0</data>
+  <data key="d15">4.6551286092988075e-07</data>
+  <data key="d16">0.00846620870595008</data>
+  <data key="d17">3</data>
+  <data key="d18">isopentane</data>
+  <data key="d19">reachability_from_combined</data>
+</node>
+<node id="[H]C(=O)C(=O)C(=O)C([H])([H])[H]">
+  <data key="d3">[H]C(=O)C(=O)C(=O)C([H])([H])[H]</data>
+  <data key="d4">3</data>
+  <data key="d5">C4H4O3_2</data>
+  <data key="d6">[H]C(=O)C([H])([H])C(=O)C([H])([H])[H]</data>
+  <data key="d7">Unknown</data>
+  <data key="d8">3,3,3,3,3,3</data>
+  <data key="d9">[H]C(=O)C([H])([H])C(=O)C([H])([H])[H],[H]C([H])([H])C(=O)C(=O)C([H])([H])C([H])([H])[H],[H]C(=O)C(=O)C([H])([H])C([H])([H])[H],[H]C(=O)C(=O)C([H])(C([H])([H])[H])C([H])([H])[H],[H]C(=O)C(=O)C([H])([H])C([H])([H])[H],[H]C([H])([H])C(=O)C(=O)C([H])([H])[H]</data>
+  <data key="d10">6</data>
+  <data key="d11">True</data>
+  <data key="d12">0.04597701149425287</data>
+  <data key="d13">0.3686440677966102</data>
+  <data key="d14">0.0</data>
+  <data key="d15">6.548738587801879e-07</data>
+  <data key="d16">0.012716975617703942</data>
+  <data key="d17">3</data>
+  <data key="d18">isopentane</data>
+  <data key="d19">reachability_from_combined</data>
+</node>
+<node id="[H]C([H])([H])C(=O)[C]=O">
+  <data key="d3">[H]C([H])([H])C(=O)[C]=O</data>
+  <data key="d4">3</data>
+  <data key="d5">C3H3O2_2</data>
+  <data key="d6">[H]C([H])([H])C(=O)C(=O)C([H])([H])C([H])([H])[H]</data>
+  <data key="d7">Unknown</data>
+  <data key="d8">3,3</data>
+  <data key="d9">[H]C([H])([H])C(=O)C(=O)C([H])([H])C([H])([H])[H],[H]C([H])([H])C(=O)C(=O)C([H])([H])[H]</data>
+  <data key="d10">2</data>
+  <data key="d11">True</data>
+  <data key="d12">0.011494252873563218</data>
+  <data key="d13">0.28524590163934427</data>
+  <data key="d14">0.0</data>
+  <data key="d15">9.501773646859352e-08</data>
+  <data key="d16">0.010185880196176432</data>
+  <data key="d17">3</data>
+  <data key="d18">isopentane</data>
+  <data key="d19">reachability_from_combined</data>
+</node>
+<node id="[H]OC([H])=O">
+  <data key="d3">[H]OC([H])=O</data>
+  <data key="d4">3</data>
+  <data key="d5">CH2O2</data>
+  <data key="d6">[H]OC([H])([H])C([H])([H])C([H])([H])C(=O)C([H])([H])[H]</data>
+  <data key="d7">Unknown</data>
+  <data key="d8">3,3,3,3,3</data>
+  <data key="d9">[H]OC([H])([H])C([H])([H])C([H])([H])C(=O)C([H])([H])[H],[H]OC([H])([H])C([H])([H])C([H])([H])C([H])=O,[H]OC([H])([H])C([H])(C([H])([H])[H])C([H])([H])C([H])=O,[H]O[C]([H])C([H])(C([H])([H])[H])C([H])([H])C([H])([H])O[H],[H]OC([H])([H])C([H])([H])C([H])(C([H])=O)C([H])([H])[H]</data>
+  <data key="d10">5</data>
+  <data key="d11">True</data>
+  <data key="d12">0.034482758620689655</data>
+  <data key="d13">0.3551020408163265</data>
+  <data key="d14">0.0</data>
+  <data key="d15">1.2098366299076016e-11</data>
+  <data key="d16">0.011087917069760141</data>
+  <data key="d17">3</data>
+  <data key="d18">isopentane</data>
+  <data key="d19">reachability_from_combined</data>
+</node>
+<node id="[H]O[C]([H])[H]">
+  <data key="d3">[H]O[C]([H])[H]</data>
+  <data key="d4">3</data>
+  <data key="d5">CH3O</data>
+  <data key="d6">[H]OC([H])([H])C([H])([H])C([H])([H])C(=O)C([H])([H])[H]</data>
+  <data key="d7">Unknown</data>
+  <data key="d8">3,3,3,3</data>
+  <data key="d9">[H]OC([H])([H])C([H])([H])C([H])([H])C(=O)C([H])([H])[H],[H]OC([H])([H])C([H])([H])C([H])([H])C([H])=O,[H]OC([H])([H])C([H])(C([H])([H])[H])C([H])([H])C([H])=O,[H]OC([H])([H])C([H])([H])C([H])(C([H])=O)C([H])([H])[H]</data>
+  <data key="d10">4</data>
+  <data key="d11">True</data>
+  <data key="d12">0.022988505747126436</data>
+  <data key="d13">0.3493975903614458</data>
+  <data key="d14">0.0</data>
+  <data key="d15">8.065577558481833e-12</data>
+  <data key="d16">0.008494910943792401</data>
+  <data key="d17">3</data>
+  <data key="d18">isopentane</data>
+  <data key="d19">reachability_from_combined</data>
+</node>
+<node id="[H]OC([H])([H])C([H])=O">
+  <data key="d3">[H]OC([H])([H])C([H])=O</data>
+  <data key="d4">3</data>
+  <data key="d5">C2H4O2</data>
+  <data key="d6">[H]OC([H])([H])C([H])([H])C([H])([H])C(=O)C([H])([H])[H]</data>
+  <data key="d7">Unknown</data>
+  <data key="d8">3,3,3</data>
+  <data key="d9">[H]OC([H])([H])C([H])([H])C([H])([H])C(=O)C([H])([H])[H],[H]OC([H])([H])C([H])([H])C([H])([H])C([H])=O,[H]OC([H])([H])C([H])([H])C([H])(C([H])=O)C([H])([H])[H]</data>
+  <data key="d10">3</data>
+  <data key="d11">True</data>
+  <data key="d12">0.011494252873563218</data>
+  <data key="d13">0.29896907216494845</data>
+  <data key="d14">0.0</data>
+  <data key="d15">4.0327888178876325e-12</data>
+  <data key="d16">0.008062743256131112</data>
+  <data key="d17">3</data>
+  <data key="d18">isopentane</data>
+  <data key="d19">reachability_from_combined</data>
+</node>
+<node id="[H]C(=O)[C]=O">
+  <data key="d3">[H]C(=O)[C]=O</data>
+  <data key="d4">3</data>
+  <data key="d5">C2HO2</data>
+  <data key="d6">[H]C(=O)C(=O)C([H])([H])[H]</data>
+  <data key="d7">Unknown</data>
+  <data key="d8">3,3,3</data>
+  <data key="d9">[H]C(=O)C(=O)C([H])([H])[H],[H]C(=O)C(=O)C([H])([H])C([H])([H])[H],[H]C(=O)C(=O)C([H])(C([H])([H])[H])C([H])([H])[H]</data>
+  <data key="d10">3</data>
+  <data key="d11">True</data>
+  <data key="d12">0.034482758620689655</data>
+  <data key="d13">0.35802469135802467</data>
+  <data key="d14">0.0</data>
+  <data key="d15">0.008175484256878399</data>
+  <data key="d16">0.012469106339473401</data>
+  <data key="d17">3</data>
+  <data key="d18">isopentane</data>
+  <data key="d19">reachability_from_combined</data>
+</node>
+<node id="[H]C(=O)C(=O)C([H])=O">
+  <data key="d3">[H]C(=O)C(=O)C([H])=O</data>
+  <data key="d4">3</data>
+  <data key="d5">C3H2O3</data>
+  <data key="d6">[H]C(=O)C(=O)C([H])([H])[H]</data>
+  <data key="d7">Unknown</data>
+  <data key="d8">3,3,3,3,3</data>
+  <data key="d9">[H]C(=O)C(=O)C([H])([H])[H],[H]C(=O)C(=O)C([H])([H])C([H])([H])[H],[H]C(=O)C(=O)C([H])([H])C([H])([H])C([H])([H])[H],[H]C(=O)C([H])([H])C([H])=O,[H]C(=O)C(=O)C([H])([H])C([H])([H])[H]</data>
+  <data key="d10">5</data>
+  <data key="d11">True</data>
+  <data key="d12">0.034482758620689655</data>
+  <data key="d13">0.35365853658536583</data>
+  <data key="d14">0.0</data>
+  <data key="d15">0.008175947023428084</data>
+  <data key="d16">0.013409920464978011</data>
+  <data key="d17">3</data>
+  <data key="d18">isopentane</data>
+  <data key="d19">reachability_from_combined</data>
+</node>
+<node id="[H][C]([H])C(=O)C([H])=O">
+  <data key="d3">[H][C]([H])C(=O)C([H])=O</data>
+  <data key="d4">3</data>
+  <data key="d5">C3H3O2_3</data>
+  <data key="d6">[H]C(=O)C(=O)C([H])([H])C([H])([H])[H]</data>
+  <data key="d7">Unknown</data>
+  <data key="d8">3,3,3</data>
+  <data key="d9">[H]C(=O)C(=O)C([H])([H])C([H])([H])[H],[H]C(=O)C(=O)C([H])([H])C([H])([H])C([H])([H])[H],[H]C(=O)C(=O)C([H])([H])C([H])([H])[H]</data>
+  <data key="d10">3</data>
+  <data key="d11">True</data>
+  <data key="d12">0.011494252873563218</data>
+  <data key="d13">0.3096085409252669</data>
+  <data key="d14">0.0</data>
+  <data key="d15">9.433519585686913e-08</data>
+  <data key="d16">0.008202294082893484</data>
+  <data key="d17">3</data>
+  <data key="d18">isopentane</data>
+  <data key="d19">reachability_from_combined</data>
+</node>
+<node id="[H]OC([H])([H])C(=O)C([H])([H])C([H])=O">
+  <data key="d3">[H]OC([H])([H])C(=O)C([H])([H])C([H])=O</data>
+  <data key="d4">3</data>
+  <data key="d5">C4H6O3_2</data>
+  <data key="d6">[H]OC([H])([H])C([H])([H])C([H])([H])C([H])=O</data>
+  <data key="d7">Unknown</data>
+  <data key="d8">3,3</data>
+  <data key="d9">[H]OC([H])([H])C([H])([H])C([H])([H])C([H])=O,[H]OC([H])([H])C([H])(C([H])([H])[H])C([H])([H])C([H])=O</data>
+  <data key="d10">2</data>
+  <data key="d11">True</data>
+  <data key="d12">0.011494252873563218</data>
+  <data key="d13">0.3175182481751825</data>
+  <data key="d14">0.0</data>
+  <data key="d15">4.0327888178876325e-12</data>
+  <data key="d16">0.007905297419606367</data>
+  <data key="d17">3</data>
+  <data key="d18">isopentane</data>
+  <data key="d19">reachability_from_combined</data>
+</node>
+<node id="[H]C([O])=C=O">
+  <data key="d3">[H]C([O])=C=O</data>
+  <data key="d4">3</data>
+  <data key="d5">C2HO2_2</data>
+  <data key="d6">[H]C(=O)C(=O)C([H])([H])C([H])([H])C([H])([H])[H]</data>
+  <data key="d7">Unknown</data>
+  <data key="d8">3,3</data>
+  <data key="d9">[H]C(=O)C(=O)C([H])([H])C([H])([H])C([H])([H])[H],[H]C(=O)C(=O)C([H])([H])C([H])([H])[H]</data>
+  <data key="d10">2</data>
+  <data key="d11">True</data>
+  <data key="d12">0.011494252873563218</data>
+  <data key="d13">0.3096085409252669</data>
+  <data key="d14">0.0</data>
+  <data key="d15">9.433519585686913e-08</data>
+  <data key="d16">0.008202294082893484</data>
+  <data key="d17">3</data>
+  <data key="d18">isopentane</data>
+  <data key="d19">reachability_from_combined</data>
+</node>
+<node id="[H]OC([H])([H])C([H])(C(=O)C([H])=O)C([H])([H])[H]">
+  <data key="d3">[H]OC([H])([H])C([H])(C(=O)C([H])=O)C([H])([H])[H]</data>
+  <data key="d4">3</data>
+  <data key="d5">C5H8O3_9</data>
+  <data key="d6">[H]OC([H])([H])C([H])(C([H])([H])[H])C([H])([H])C([H])=O</data>
+  <data key="d7">Unknown</data>
+  <data key="d8">3,3</data>
+  <data key="d9">[H]OC([H])([H])C([H])(C([H])([H])[H])C([H])([H])C([H])=O,[H]OC([H])([H])C([H])(C(=O)[C]([H])[H])C([H])([H])[H]</data>
+  <data key="d10">2</data>
+  <data key="d11">True</data>
+  <data key="d12">0.022988505747126436</data>
+  <data key="d13">0.3246268656716418</data>
+  <data key="d14">0.0</data>
+  <data key="d15">8.065577558481833e-12</data>
+  <data key="d16">0.010212960969153357</data>
+  <data key="d17">3</data>
+  <data key="d18">isopentane</data>
+  <data key="d19">reachability_from_combined</data>
+</node>
+<node id="[H]OC([H])([H])[C]([H])C([H])([H])[H]">
+  <data key="d3">[H]OC([H])([H])[C]([H])C([H])([H])[H]</data>
+  <data key="d4">3</data>
+  <data key="d5">C3H7O_3</data>
+  <data key="d6">[H]OC([H])([H])C([H])(C([H])([H])[H])C([H])([H])C([H])=O</data>
+  <data key="d7">Unknown</data>
+  <data key="d8">3,3</data>
+  <data key="d9">[H]OC([H])([H])C([H])(C([H])([H])[H])C([H])([H])C([H])=O,[H]OC([H])([H])C([H])([C]([H])[H])C([H])([H])[H]</data>
+  <data key="d10">2</data>
+  <data key="d11">True</data>
+  <data key="d12">0.022988505747126436</data>
+  <data key="d13">0.31868131868131866</data>
+  <data key="d14">0.0</data>
+  <data key="d15">6.906239807663566e-10</data>
+  <data key="d16">0.010620767143893862</data>
+  <data key="d17">3</data>
+  <data key="d18">isopentane</data>
+  <data key="d19">reachability_from_combined</data>
+</node>
+<node id="[H]OC([H])([H])C([H])(C([H])=O)C([H])([H])[H]">
+  <data key="d3">[H]OC([H])([H])C([H])(C([H])=O)C([H])([H])[H]</data>
+  <data key="d4">3</data>
+  <data key="d5">C4H8O2_3</data>
+  <data key="d6">[H]OC([H])([H])C([H])(C([H])([H])[H])C([H])([H])C([H])=O</data>
+  <data key="d7">Unknown</data>
+  <data key="d8">3,3</data>
+  <data key="d9">[H]OC([H])([H])C([H])(C([H])([H])[H])C([H])([H])C([H])=O,[H]OC([H])([H])C([H])([C]([H])[H])C([H])([H])[H]</data>
+  <data key="d10">2</data>
+  <data key="d11">True</data>
+  <data key="d12">0.022988505747126436</data>
+  <data key="d13">0.31868131868131866</data>
+  <data key="d14">0.0</data>
+  <data key="d15">6.906239807663566e-10</data>
+  <data key="d16">0.010620767143893862</data>
+  <data key="d17">3</data>
+  <data key="d18">isopentane</data>
+  <data key="d19">reachability_from_combined</data>
+</node>
+<node id="[H]OC([H])([H])C([H])(C([H])=O)C([H])([H])C([H])=O">
+  <data key="d3">[H]OC([H])([H])C([H])(C([H])=O)C([H])([H])C([H])=O</data>
+  <data key="d4">3</data>
+  <data key="d5">C5H8O3_10</data>
+  <data key="d6">[H]OC([H])([H])C([H])(C([H])([H])[H])C([H])([H])C([H])=O</data>
+  <data key="d7">Unknown</data>
+  <data key="d8">3</data>
+  <data key="d9">[H]OC([H])([H])C([H])(C([H])([H])[H])C([H])([H])C([H])=O</data>
+  <data key="d10">1</data>
+  <data key="d11">False</data>
+  <data key="d12">0.011494252873563218</data>
+  <data key="d13">0.3175182481751825</data>
+  <data key="d14">0.0</data>
+  <data key="d15">4.0327888178876325e-12</data>
+  <data key="d16">0.007905297419606367</data>
+  <data key="d17">3</data>
+  <data key="d18">isopentane</data>
+  <data key="d19">reachability_from_combined</data>
+</node>
+<node id="[H]OC([H])([H])[C]([H])C([H])([H])C([H])=O">
+  <data key="d3">[H]OC([H])([H])[C]([H])C([H])([H])C([H])=O</data>
+  <data key="d4">3</data>
+  <data key="d5">C4H7O2_7</data>
+  <data key="d6">[H]OC([H])([H])C([H])(C([H])([H])[H])C([H])([H])C([H])=O</data>
+  <data key="d7">Unknown</data>
+  <data key="d8">3</data>
+  <data key="d9">[H]OC([H])([H])C([H])(C([H])([H])[H])C([H])([H])C([H])=O</data>
+  <data key="d10">1</data>
+  <data key="d11">False</data>
+  <data key="d12">0.011494252873563218</data>
+  <data key="d13">0.3175182481751825</data>
+  <data key="d14">0.0</data>
+  <data key="d15">4.0327888178876325e-12</data>
+  <data key="d16">0.007905297419606367</data>
+  <data key="d17">3</data>
+  <data key="d18">isopentane</data>
+  <data key="d19">reachability_from_combined</data>
+</node>
+<node id="[H]O[C]([H])C([H])(C([H])([H])[H])C([H])([H])C(=O)O[H]">
+  <data key="d3">[H]O[C]([H])C([H])(C([H])([H])[H])C([H])([H])C(=O)O[H]</data>
+  <data key="d4">3</data>
+  <data key="d5">C5H9O3_2</data>
+  <data key="d6">[H]OC([H])([H])C([H])(C([H])([H])[H])C([H])([H])C([H])=O</data>
+  <data key="d7">Unknown</data>
+  <data key="d8">3</data>
+  <data key="d9">[H]OC([H])([H])C([H])(C([H])([H])[H])C([H])([H])C([H])=O</data>
+  <data key="d10">1</data>
+  <data key="d11">False</data>
+  <data key="d12">0.011494252873563218</data>
+  <data key="d13">0.3175182481751825</data>
+  <data key="d14">0.0</data>
+  <data key="d15">4.0327888178876325e-12</data>
+  <data key="d16">0.007905297419606367</data>
+  <data key="d17">3</data>
+  <data key="d18">isopentane</data>
+  <data key="d19">reachability_from_combined</data>
+</node>
+<node id="[H]OC(=O)C([H])(C([H])([H])[H])C([H])([H])C([H])=O">
+  <data key="d3">[H]OC(=O)C([H])(C([H])([H])[H])C([H])([H])C([H])=O</data>
+  <data key="d4">3</data>
+  <data key="d5">C5H8O3_11</data>
+  <data key="d6">[H]OC([H])([H])C([H])(C([H])([H])[H])C([H])([H])C([H])=O</data>
+  <data key="d7">Unknown</data>
+  <data key="d8">3,3</data>
+  <data key="d9">[H]OC([H])([H])C([H])(C([H])([H])[H])C([H])([H])C([H])=O,[H]OC(=O)C([H])(C([H])([H])[H])C([H])([H])[C]([H])[H]</data>
+  <data key="d10">2</data>
+  <data key="d11">True</data>
+  <data key="d12">0.022988505747126436</data>
+  <data key="d13">0.32706766917293234</data>
+  <data key="d14">0.0</data>
+  <data key="d15">8.065577558481833e-12</data>
+  <data key="d16">0.010134631634449621</data>
+  <data key="d17">3</data>
+  <data key="d18">isopentane</data>
+  <data key="d19">reachability_from_combined</data>
+</node>
+<node id="[H]OC(=O)C([H])(C([H])([H])[H])C([H])([H])C([H])([H])O[H]">
+  <data key="d3">[H]OC(=O)C([H])(C([H])([H])[H])C([H])([H])C([H])([H])O[H]</data>
+  <data key="d4">3</data>
+  <data key="d5">C5H10O3</data>
+  <data key="d6">[H]O[C]([H])C([H])(C([H])([H])[H])C([H])([H])C([H])([H])O[H]</data>
+  <data key="d7">Unknown</data>
+  <data key="d8">3</data>
+  <data key="d9">[H]O[C]([H])C([H])(C([H])([H])[H])C([H])([H])C([H])([H])O[H]</data>
+  <data key="d10">1</data>
+  <data key="d11">False</data>
+  <data key="d12">0.011494252873563218</data>
+  <data key="d13">0.23901098901098902</data>
+  <data key="d14">0.0</data>
+  <data key="d15">4.0327888178876325e-12</data>
+  <data key="d16">0.010066135857912818</data>
+  <data key="d17">3</data>
+  <data key="d18">isopentane</data>
+  <data key="d19">reachability_from_combined</data>
+</node>
+<node id="[H]C(=O)C([H])(C([H])=O)C(=O)C([H])([H])[H]">
+  <data key="d3">[H]C(=O)C([H])(C([H])=O)C(=O)C([H])([H])[H]</data>
+  <data key="d4">3</data>
+  <data key="d5">C5H6O3_7</data>
+  <data key="d6">[H]C(=O)C([H])(C([H])=O)C([H])([H])C([H])([H])[H]</data>
+  <data key="d7">Unknown</data>
+  <data key="d8">3,3</data>
+  <data key="d9">[H]C(=O)C([H])(C([H])=O)C([H])([H])C([H])([H])[H],[H]C(=O)C([H])(C(=O)C([H])([H])[H])C([H])([H])[H]</data>
+  <data key="d10">2</data>
+  <data key="d11">True</data>
+  <data key="d12">0.022988505747126436</data>
+  <data key="d13">0.3258426966292135</data>
+  <data key="d14">0.0</data>
+  <data key="d15">1.2098313816823823e-11</data>
+  <data key="d16">0.008821131786673767</data>
+  <data key="d17">3</data>
+  <data key="d18">isopentane</data>
+  <data key="d19">reachability_from_combined</data>
+</node>
+<node id="[H]C(=O)C([H])(C([H])=O)C([H])=O">
+  <data key="d3">[H]C(=O)C([H])(C([H])=O)C([H])=O</data>
+  <data key="d4">3</data>
+  <data key="d5">C4H4O3_3</data>
+  <data key="d6">[H]C(=O)C([H])(C([H])=O)C([H])([H])C([H])([H])[H]</data>
+  <data key="d7">Unknown</data>
+  <data key="d8">3,3</data>
+  <data key="d9">[H]C(=O)C([H])(C([H])=O)C([H])([H])C([H])([H])[H],[H]C(=O)C([H])(C([H])=O)C([H])([H])[H]</data>
+  <data key="d10">2</data>
+  <data key="d11">True</data>
+  <data key="d12">0.022988505747126436</data>
+  <data key="d13">0.3258426966292135</data>
+  <data key="d14">0.0</data>
+  <data key="d15">2.055722995698617e-09</data>
+  <data key="d16">0.009733940932475578</data>
+  <data key="d17">3</data>
+  <data key="d18">isopentane</data>
+  <data key="d19">reachability_from_combined</data>
+</node>
+<node id="[H][C](C([H])=O)C([H])=O">
+  <data key="d3">[H][C](C([H])=O)C([H])=O</data>
+  <data key="d4">3</data>
+  <data key="d5">C3H3O2_4</data>
+  <data key="d6">[H]C(=O)C([H])(C([H])=O)C([H])([H])C([H])([H])[H]</data>
+  <data key="d7">Unknown</data>
+  <data key="d8">3,3</data>
+  <data key="d9">[H]C(=O)C([H])(C([H])=O)C([H])([H])C([H])([H])[H],[H]C(=O)C([H])(C([H])=O)C([H])([H])[H]</data>
+  <data key="d10">2</data>
+  <data key="d11">True</data>
+  <data key="d12">0.022988505747126436</data>
+  <data key="d13">0.3258426966292135</data>
+  <data key="d14">0.0</data>
+  <data key="d15">2.055722995698617e-09</data>
+  <data key="d16">0.009733940932475578</data>
+  <data key="d17">3</data>
+  <data key="d18">isopentane</data>
+  <data key="d19">reachability_from_combined</data>
+</node>
+<node id="[H]OC(=O)C([H])([C]([H])[H])C([H])([H])[H]">
+  <data key="d3">[H]OC(=O)C([H])([C]([H])[H])C([H])([H])[H]</data>
+  <data key="d4">3</data>
+  <data key="d5">C4H7O2_8</data>
+  <data key="d6">[H]OC(=O)C([H])(C([H])([H])[H])C([H])([H])[C]([H])[H]</data>
+  <data key="d7">Unknown</data>
+  <data key="d8">3</data>
+  <data key="d9">[H]OC(=O)C([H])(C([H])([H])[H])C([H])([H])[C]([H])[H]</data>
+  <data key="d10">1</data>
+  <data key="d11">False</data>
+  <data key="d12">0.011494252873563218</data>
+  <data key="d13">0.2797427652733119</data>
+  <data key="d14">0.0</data>
+  <data key="d15">4.0327888178876325e-12</data>
+  <data key="d16">0.00970246394678833</data>
+  <data key="d17">3</data>
+  <data key="d18">isopentane</data>
+  <data key="d19">reachability_from_combined</data>
+</node>
+<node id="[H]OC([H])([H])C([H])(C([H])=O)C(=O)[C]([H])[H]">
+  <data key="d3">[H]OC([H])([H])C([H])(C([H])=O)C(=O)[C]([H])[H]</data>
+  <data key="d4">3</data>
+  <data key="d5">C5H7O3</data>
+  <data key="d6">[H]C(=O)C([H])(C(=O)C([H])([H])[H])C([H])([H])[H]</data>
+  <data key="d7">Unknown</data>
+  <data key="d8">3</data>
+  <data key="d9">[H]C(=O)C([H])(C(=O)C([H])([H])[H])C([H])([H])[H]</data>
+  <data key="d10">1</data>
+  <data key="d11">False</data>
+  <data key="d12">0.011494252873563218</data>
+  <data key="d13">0.30742049469964666</data>
+  <data key="d14">0.0</data>
+  <data key="d15">8.065525076229628e-12</data>
+  <data key="d16">0.008078020381726017</data>
+  <data key="d17">3</data>
+  <data key="d18">isopentane</data>
+  <data key="d19">reachability_from_combined</data>
+</node>
+<node id="[H][C](C([H])=O)C(=O)C([H])([H])[H]">
+  <data key="d3">[H][C](C([H])=O)C(=O)C([H])([H])[H]</data>
+  <data key="d4">3</data>
+  <data key="d5">C4H5O2_7</data>
+  <data key="d6">[H]C(=O)C([H])(C(=O)C([H])([H])[H])C([H])([H])[H]</data>
+  <data key="d7">Unknown</data>
+  <data key="d8">3</data>
+  <data key="d9">[H]C(=O)C([H])(C(=O)C([H])([H])[H])C([H])([H])[H]</data>
+  <data key="d10">1</data>
+  <data key="d11">False</data>
+  <data key="d12">0.011494252873563218</data>
+  <data key="d13">0.30742049469964666</data>
+  <data key="d14">0.0</data>
+  <data key="d15">8.065525076229628e-12</data>
+  <data key="d16">0.008078020381726017</data>
+  <data key="d17">3</data>
+  <data key="d18">isopentane</data>
+  <data key="d19">reachability_from_combined</data>
+</node>
+<node id="[H]C(=O)C([H])([C]=O)C([H])([H])[H]">
+  <data key="d3">[H]C(=O)C([H])([C]=O)C([H])([H])[H]</data>
+  <data key="d4">3</data>
+  <data key="d5">C4H5O2_8</data>
+  <data key="d6">[H]C(=O)C([H])(C(=O)C([H])([H])[H])C([H])([H])[H]</data>
+  <data key="d7">Unknown</data>
+  <data key="d8">3</data>
+  <data key="d9">[H]C(=O)C([H])(C(=O)C([H])([H])[H])C([H])([H])[H]</data>
+  <data key="d10">1</data>
+  <data key="d11">False</data>
+  <data key="d12">0.011494252873563218</data>
+  <data key="d13">0.30742049469964666</data>
+  <data key="d14">0.0</data>
+  <data key="d15">8.065525076229628e-12</data>
+  <data key="d16">0.008078020381726017</data>
+  <data key="d17">3</data>
+  <data key="d18">isopentane</data>
+  <data key="d19">reachability_from_combined</data>
+</node>
+<node id="[H]C(=O)C(=O)C([H])(C([H])=O)C([H])([H])[H]">
+  <data key="d3">[H]C(=O)C(=O)C([H])(C([H])=O)C([H])([H])[H]</data>
+  <data key="d4">3</data>
+  <data key="d5">C5H6O3_8</data>
+  <data key="d6">[H]C(=O)C([H])(C(=O)C([H])([H])[H])C([H])([H])[H]</data>
+  <data key="d7">Unknown</data>
+  <data key="d8">3,3,3</data>
+  <data key="d9">[H]C(=O)C([H])(C(=O)C([H])([H])[H])C([H])([H])[H],[H]C(=O)C([H])([H])C([H])(C([H])=O)C([H])([H])[H],[H]C(=O)C(=O)C([H])(C([H])([H])[H])C([H])([H])[H]</data>
+  <data key="d10">3</data>
+  <data key="d11">True</data>
+  <data key="d12">0.034482758620689655</data>
+  <data key="d13">0.3466135458167331</data>
+  <data key="d14">0.0</data>
+  <data key="d15">2.419657507410196e-11</data>
+  <data key="d16">0.00935651786930383</data>
+  <data key="d17">3</data>
+  <data key="d18">isopentane</data>
+  <data key="d19">reachability_from_combined</data>
+</node>
+<node id="[H]OC([H])([H])C([H])([C]=O)C([H])([H])[H]">
+  <data key="d3">[H]OC([H])([H])C([H])([C]=O)C([H])([H])[H]</data>
+  <data key="d4">3</data>
+  <data key="d5">C4H7O2_9</data>
+  <data key="d6">[H]OC([H])([H])C([H])(C(=O)[C]([H])[H])C([H])([H])[H]</data>
+  <data key="d7">Unknown</data>
+  <data key="d8">3</data>
+  <data key="d9">[H]OC([H])([H])C([H])(C(=O)[C]([H])[H])C([H])([H])[H]</data>
+  <data key="d10">1</data>
+  <data key="d11">False</data>
+  <data key="d12">0.011494252873563218</data>
+  <data key="d13">0.2744479495268139</data>
+  <data key="d14">0.0</data>
+  <data key="d15">4.0327888178876325e-12</data>
+  <data key="d16">0.009780793281492065</data>
+  <data key="d17">3</data>
+  <data key="d18">isopentane</data>
+  <data key="d19">reachability_from_combined</data>
+</node>
+<node id="[H]OC([H])([H])C([H])([H])C(=O)C([H])([H])[H]">
+  <data key="d3">[H]OC([H])([H])C([H])([H])C(=O)C([H])([H])[H]</data>
+  <data key="d4">3</data>
+  <data key="d5">C4H8O2_4</data>
+  <data key="d6">[H]OC([H])([H])C([H])([H])C([H])(C([H])=O)C([H])([H])[H]</data>
+  <data key="d7">Unknown</data>
+  <data key="d8">3</data>
+  <data key="d9">[H]OC([H])([H])C([H])([H])C([H])(C([H])=O)C([H])([H])[H]</data>
+  <data key="d10">1</data>
+  <data key="d11">False</data>
+  <data key="d12">0.011494252873563218</data>
+  <data key="d13">0.29896907216494845</data>
+  <data key="d14">0.0</data>
+  <data key="d15">4.0327888178876325e-12</data>
+  <data key="d16">0.008062743256131112</data>
+  <data key="d17">3</data>
+  <data key="d18">isopentane</data>
+  <data key="d19">reachability_from_combined</data>
+</node>
+<node id="[H]OC([H])([H])C(=O)C([H])(C([H])=O)C([H])([H])[H]">
+  <data key="d3">[H]OC([H])([H])C(=O)C([H])(C([H])=O)C([H])([H])[H]</data>
+  <data key="d4">3</data>
+  <data key="d5">C5H8O3_12</data>
+  <data key="d6">[H]OC([H])([H])C([H])([H])C([H])(C([H])=O)C([H])([H])[H]</data>
+  <data key="d7">Unknown</data>
+  <data key="d8">3</data>
+  <data key="d9">[H]OC([H])([H])C([H])([H])C([H])(C([H])=O)C([H])([H])[H]</data>
+  <data key="d10">1</data>
+  <data key="d11">False</data>
+  <data key="d12">0.011494252873563218</data>
+  <data key="d13">0.29896907216494845</data>
+  <data key="d14">0.0</data>
+  <data key="d15">4.0327888178876325e-12</data>
+  <data key="d16">0.008062743256131112</data>
+  <data key="d17">3</data>
+  <data key="d18">isopentane</data>
+  <data key="d19">reachability_from_combined</data>
+</node>
+<node id="[H]OC(=O)C([H])([H])C([H])(C([H])=O)C([H])([H])[H]">
+  <data key="d3">[H]OC(=O)C([H])([H])C([H])(C([H])=O)C([H])([H])[H]</data>
+  <data key="d4">3</data>
+  <data key="d5">C5H8O3_13</data>
+  <data key="d6">[H]OC([H])([H])C([H])([H])C([H])(C([H])=O)C([H])([H])[H]</data>
+  <data key="d7">Unknown</data>
+  <data key="d8">3,3</data>
+  <data key="d9">[H]OC([H])([H])C([H])([H])C([H])(C([H])=O)C([H])([H])[H],[H]OC(=O)C([H])([H])C([H])([C]([H])[H])C([H])([H])[H]</data>
+  <data key="d10">2</data>
+  <data key="d11">True</data>
+  <data key="d12">0.022988505747126436</data>
+  <data key="d13">0.3210332103321033</data>
+  <data key="d14">0.0</data>
+  <data key="d15">8.065577558481833e-12</data>
+  <data key="d16">0.010299071161572913</data>
+  <data key="d17">3</data>
+  <data key="d18">isopentane</data>
+  <data key="d19">reachability_from_combined</data>
+</node>
+<node id="[H]OC(=O)C([H])([H])[C]([H])C([H])([H])[H]">
+  <data key="d3">[H]OC(=O)C([H])([H])[C]([H])C([H])([H])[H]</data>
+  <data key="d4">3</data>
+  <data key="d5">C4H7O2_10</data>
+  <data key="d6">[H]OC(=O)C([H])([H])C([H])([C]([H])[H])C([H])([H])[H]</data>
+  <data key="d7">Unknown</data>
+  <data key="d8">3</data>
+  <data key="d9">[H]OC(=O)C([H])([H])C([H])([C]([H])[H])C([H])([H])[H]</data>
+  <data key="d10">1</data>
+  <data key="d11">False</data>
+  <data key="d12">0.011494252873563218</data>
+  <data key="d13">0.2824675324675325</data>
+  <data key="d14">0.0</data>
+  <data key="d15">4.0327888178876325e-12</data>
+  <data key="d16">0.009709457637386879</data>
+  <data key="d17">3</data>
+  <data key="d18">isopentane</data>
+  <data key="d19">reachability_from_combined</data>
+</node>
+<node id="[H]O[C]([H])C([H])([H])C([H])(C([H])=O)C([H])=O">
+  <data key="d3">[H]O[C]([H])C([H])([H])C([H])(C([H])=O)C([H])=O</data>
+  <data key="d4">3</data>
+  <data key="d5">C5H7O3_2</data>
+  <data key="d6">[H]C(=O)C([H])([H])C([H])(C([H])=O)C([H])([H])[H]</data>
+  <data key="d7">Unknown</data>
+  <data key="d8">3</data>
+  <data key="d9">[H]C(=O)C([H])([H])C([H])(C([H])=O)C([H])([H])[H]</data>
+  <data key="d10">1</data>
+  <data key="d11">False</data>
+  <data key="d12">0.011494252873563218</data>
+  <data key="d13">0.31521739130434784</data>
+  <data key="d14">0.0</data>
+  <data key="d15">8.065525076229628e-12</data>
+  <data key="d16">0.007942775122948791</data>
+  <data key="d17">3</data>
+  <data key="d18">isopentane</data>
+  <data key="d19">reachability_from_combined</data>
+</node>
+<node id="[H]C(=O)C([H])([H])C([H])(C([H])=O)C([H])=O">
+  <data key="d3">[H]C(=O)C([H])([H])C([H])(C([H])=O)C([H])=O</data>
+  <data key="d4">3</data>
+  <data key="d5">C5H6O3_9</data>
+  <data key="d6">[H]C(=O)C([H])([H])C([H])(C([H])=O)C([H])([H])[H]</data>
+  <data key="d7">Unknown</data>
+  <data key="d8">3</data>
+  <data key="d9">[H]C(=O)C([H])([H])C([H])(C([H])=O)C([H])([H])[H]</data>
+  <data key="d10">1</data>
+  <data key="d11">False</data>
+  <data key="d12">0.011494252873563218</data>
+  <data key="d13">0.31521739130434784</data>
+  <data key="d14">0.0</data>
+  <data key="d15">8.065525076229628e-12</data>
+  <data key="d16">0.007942775122948791</data>
+  <data key="d17">3</data>
+  <data key="d18">isopentane</data>
+  <data key="d19">reachability_from_combined</data>
+</node>
+<node id="[H][C](C([H])=O)C([H])([H])C([H])=O">
+  <data key="d3">[H][C](C([H])=O)C([H])([H])C([H])=O</data>
+  <data key="d4">3</data>
+  <data key="d5">C4H5O2_9</data>
+  <data key="d6">[H]C(=O)C([H])([H])C([H])(C([H])=O)C([H])([H])[H]</data>
+  <data key="d7">Unknown</data>
+  <data key="d8">3</data>
+  <data key="d9">[H]C(=O)C([H])([H])C([H])(C([H])=O)C([H])([H])[H]</data>
+  <data key="d10">1</data>
+  <data key="d11">False</data>
+  <data key="d12">0.011494252873563218</data>
+  <data key="d13">0.31521739130434784</data>
+  <data key="d14">0.0</data>
+  <data key="d15">8.065525076229628e-12</data>
+  <data key="d16">0.007942775122948791</data>
+  <data key="d17">3</data>
+  <data key="d18">isopentane</data>
+  <data key="d19">reachability_from_combined</data>
+</node>
+<node id="[H][C](C(=O)C([H])=O)C([H])([H])[H]">
+  <data key="d3">[H][C](C(=O)C([H])=O)C([H])([H])[H]</data>
+  <data key="d4">3</data>
+  <data key="d5">C4H5O2_10</data>
+  <data key="d6">[H]C(=O)C(=O)C([H])(C([H])([H])[H])C([H])([H])[H]</data>
+  <data key="d7">Unknown</data>
+  <data key="d8">3</data>
+  <data key="d9">[H]C(=O)C(=O)C([H])(C([H])([H])[H])C([H])([H])[H]</data>
+  <data key="d10">1</data>
+  <data key="d11">False</data>
+  <data key="d12">0.011494252873563218</data>
+  <data key="d13">0.29896907216494845</data>
+  <data key="d14">0.0</data>
+  <data key="d15">8.065525076229628e-12</data>
+  <data key="d16">0.008281981828519178</data>
+  <data key="d17">3</data>
+  <data key="d18">isopentane</data>
+  <data key="d19">reachability_from_combined</data>
+</node>
+<edge source="[H]C([H])([H])C([H])([H])C([H])(C([H])([H])[H])C([H])([H])[H]" target="[H]C(=O)C([H])([H])[H]">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">26.45</data>
+  <data key="d22">-41.93</data>
+</edge>
+<edge source="[H]C([H])([H])C([H])([H])C([H])(C([H])([H])[H])C([H])([H])[H]" target="[H][C]([H])[H]">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">26.45</data>
+  <data key="d22">-33.89</data>
+</edge>
+<edge source="[H]C([H])([H])C([H])([H])C([H])(C([H])([H])[H])C([H])([H])[H]" target="[H][C]([H])C([H])([H])[H]">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">18.57</data>
+  <data key="d22">-41.69</data>
+</edge>
+<edge source="[H]C([H])([H])C([H])([H])C([H])(C([H])([H])[H])C([H])([H])[H]" target="[H]C([H])=O">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">17.22</data>
+  <data key="d22">-30.4</data>
+</edge>
+<edge source="[H]C([H])([H])C([H])([H])C([H])(C([H])([H])[H])C([H])([H])[H]" target="[H]OC([H])([H])C([H])(C([H])([H])[H])C([H])([H])[C]([H])[H]">
+  <data key="d21">19.2</data>
+  <data key="d20">optimal_pathway</data>
+  <data key="d22">-43.91</data>
+</edge>
+<edge source="[H]C([H])([H])C([H])([H])C([H])(C([H])([H])[H])C([H])([H])[H]" target="[H][C](C([H])([H])[H])C([H])([H])C([H])([H])[H]">
+  <data key="d21">19.2</data>
+  <data key="d20">alternative_pathway</data>
+  <data key="d22">-33.42</data>
+</edge>
+<edge source="[H]C([H])([H])C([H])([H])C([H])(C([H])([H])[H])C([H])([H])[H]" target="[H]C(=O)C([H])(C([H])([H])[H])C([H])([H])C([H])([H])[H]">
+  <data key="d21">19.2</data>
+  <data key="d20">optimal_pathway</data>
+  <data key="d22">-78.24</data>
+</edge>
+<edge source="[H]C([H])([H])C([H])([H])C([H])(C([H])([H])[H])C([H])([H])[H]" target="[H][C]([H])C([H])(C([H])([H])[H])C([H])([H])[H]">
+  <data key="d21">17.22</data>
+  <data key="d20">alternative_pathway</data>
+  <data key="d22">-30.4</data>
+</edge>
+<edge source="[H]C([H])([H])C([H])([H])C([H])(C([H])([H])[H])C([H])([H])[H]" target="[H]C(=O)C([H])([H])C([H])(C([H])([H])[H])C([H])([H])[H]">
+  <data key="d21">17.22</data>
+  <data key="d20">optimal_pathway</data>
+  <data key="d22">-76.95</data>
+</edge>
+<edge source="[H]C([H])([H])C([H])([H])C([H])(C([H])([H])[H])C([H])([H])[H]" target="[H]OC([H])([H])C([H])([H])C([H])([C]([H])[H])C([H])([H])[H]">
+  <data key="d21">17.22</data>
+  <data key="d20">optimal_pathway</data>
+  <data key="d22">-42.93</data>
+</edge>
+<edge source="[H]C([H])([H])C([H])([H])C([H])(C([H])([H])[H])C([H])([H])[H]" target="[H]C([H])([H])C(=O)C([H])([H])[H]">
+  <data key="d21">18.57</data>
+  <data key="d20">alternative_pathway</data>
+  <data key="d22">-41.69</data>
+</edge>
+<edge source="[H]C([H])([H])C([H])([H])C([H])(C([H])([H])[H])C([H])([H])[H]" target="[H]C([H])([H])C(=O)C([H])([H])C([H])([H])[H]">
+  <data key="d21">18.57</data>
+  <data key="d20">alternative_pathway</data>
+  <data key="d22">-37.66</data>
+</edge>
+<edge source="[H]C([H])([H])C([H])([H])C([H])(C([H])([H])[H])C([H])([H])[H]" target="[H]C(=O)C([H])(C([H])([H])[H])C([H])([H])[H]">
+  <data key="d21">26.45</data>
+  <data key="d20">alternative_pathway</data>
+  <data key="d22">-33.89</data>
+</edge>
+<edge source="[H]C([H])([H])C([H])([H])C([H])(C([H])([H])[H])C([H])([H])[H]" target="[H][C](C([H])([H])[H])C([H])([H])[H]">
+  <data key="d21">26.45</data>
+  <data key="d20">alternative_pathway</data>
+  <data key="d22">-41.93</data>
+</edge>
+<edge source="[H]C([H])([H])C([H])([H])C([H])(C([H])([H])[H])C([H])([H])[H]" target="[H]C([H])([H])C(=O)C([H])(C([H])([H])[H])C([H])([H])[H]">
+  <data key="d21">26.45</data>
+  <data key="d20">optimal_pathway</data>
+  <data key="d22">-82.73</data>
+</edge>
+<edge source="[H]C(=O)C([H])([H])[H]" target="[H][C]([H])[H]">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">12.48</data>
+  <data key="d22">-88.98</data>
+</edge>
+<edge source="[H]C(=O)C([H])([H])[H]" target="O=C=O">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">12.48</data>
+  <data key="d22">-88.98</data>
+</edge>
+<edge source="[H]C(=O)C([H])([H])[H]" target="[H]C(=O)C([H])=O">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">24.63</data>
+  <data key="d22">-104.0</data>
+</edge>
+<edge source="[H]C(=O)C([H])([H])C([H])([H])[H]" target="[H]C(=O)C([H])([H])[H]">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">25.75</data>
+  <data key="d22">-40.13</data>
+</edge>
+<edge source="[H]C(=O)C([H])([H])C([H])([H])[H]" target="[H][C]([H])[H]">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">25.75</data>
+  <data key="d22">-23.97</data>
+</edge>
+<edge source="[H]C(=O)C([H])([H])C([H])([H])[H]" target="[H][C]([H])C([H])([H])[H]">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">22.87</data>
+  <data key="d22">-81.12</data>
+</edge>
+<edge source="[H]C(=O)C([H])([H])C([H])([H])[H]" target="[H]C([H])=O">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">16.8</data>
+  <data key="d22">-37.94</data>
+</edge>
+<edge source="[H]C(=O)C([H])([H])C([H])([H])[H]" target="[H][C]([H])C([H])=O">
+  <data key="d21">16.8</data>
+  <data key="d20">alternative_pathway</data>
+  <data key="d22">-37.94</data>
+</edge>
+<edge source="[H]C(=O)C([H])([H])C([H])([H])[H]" target="[H]C(=O)C([H])([H])C([H])=O">
+  <data key="d21">16.8</data>
+  <data key="d20">alternative_pathway</data>
+  <data key="d22">-73.08</data>
+</edge>
+<edge source="[H]C(=O)C([H])([H])C([H])([H])[H]" target="O=C=O">
+  <data key="d21">22.87</data>
+  <data key="d20">alternative_pathway</data>
+  <data key="d22">-81.12</data>
+</edge>
+<edge source="[H]C(=O)C([H])([H])C([H])([H])[H]" target="[H]C(=O)C(=O)C([H])([H])[H]">
+  <data key="d21">25.75</data>
+  <data key="d20">alternative_pathway</data>
+  <data key="d22">-82.88</data>
+</edge>
+<edge source="[H]C(=O)C([H])([H])C([H])([H])[H]" target="[H][C]=O">
+  <data key="d21">25.75</data>
+  <data key="d20">alternative_pathway</data>
+  <data key="d22">-40.13</data>
+</edge>
+<edge source="[H]C(=O)C([H])([H])C([H])([H])[H]" target="[H]C(=O)C([H])=O">
+  <data key="d21">25.75</data>
+  <data key="d20">alternative_pathway</data>
+  <data key="d22">-23.97</data>
+</edge>
+<edge source="[H]OC([H])([H])C([H])(C([H])([H])[H])C([H])([H])[C]([H])[H]" target="[H]C([H])=O">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">20.54</data>
+  <data key="d22">-35.2</data>
+</edge>
+<edge source="[H]OC([H])([H])C([H])(C([H])([H])[H])C([H])([H])[C]([H])[H]" target="[H]OC([H])([H])C([H])(C([H])([H])[H])C([H])([H])C([H])=O">
+  <data key="d21">20.54</data>
+  <data key="d20">optimal_pathway</data>
+  <data key="d22">-82.63</data>
+</edge>
+<edge source="[H]OC([H])([H])C([H])(C([H])([H])[H])C([H])([H])[C]([H])[H]" target="[H]OC([H])([H])C([H])([C]([H])[H])C([H])([H])[H]">
+  <data key="d21">20.54</data>
+  <data key="d20">alternative_pathway</data>
+  <data key="d22">-35.2</data>
+</edge>
+<edge source="[H]OC([H])([H])C([H])(C([H])([H])[H])C([H])([H])[C]([H])[H]" target="[H]O[C]([H])C([H])(C([H])([H])[H])C([H])([H])C([H])([H])O[H]">
+  <data key="d21">20.54</data>
+  <data key="d20">optimal_pathway</data>
+  <data key="d22">-54.9</data>
+</edge>
+<edge source="[H][C](C([H])([H])[H])C([H])([H])C([H])([H])[H]" target="[H]C(=O)C([H])([H])[H]">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">25.82</data>
+  <data key="d22">-42.9</data>
+</edge>
+<edge source="[H][C](C([H])([H])[H])C([H])([H])C([H])([H])[H]" target="[H][C]([H])[H]">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">25.82</data>
+  <data key="d22">-38.0</data>
+</edge>
+<edge source="[H][C](C([H])([H])[H])C([H])([H])C([H])([H])[H]" target="[H][C]([H])C([H])([H])[H]">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">25.82</data>
+  <data key="d22">-42.9</data>
+</edge>
+<edge source="[H][C](C([H])([H])[H])C([H])([H])C([H])([H])[H]" target="[H]C(=O)C([H])([H])C([H])([H])[H]">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">25.82</data>
+  <data key="d22">-38.0</data>
+</edge>
+<edge source="[H][C](C([H])([H])[H])C([H])([H])C([H])([H])[H]" target="[H]C([H])([H])C(=O)C([H])([H])C([H])([H])[H]">
+  <data key="d20">optimal_pathway</data>
+  <data key="d21">25.82</data>
+  <data key="d22">-85.74</data>
+</edge>
+<edge source="[H]C(=O)C([H])(C([H])([H])[H])C([H])([H])C([H])([H])[H]" target="[H]C(=O)C([H])([H])[H]">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">8.14</data>
+  <data key="d22">-58.22</data>
+</edge>
+<edge source="[H]C(=O)C([H])(C([H])([H])[H])C([H])([H])C([H])([H])[H]" target="[H][C]([H])[H]">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">12.78</data>
+  <data key="d22">-32.25</data>
+</edge>
+<edge source="[H]C(=O)C([H])(C([H])([H])[H])C([H])([H])C([H])([H])[H]" target="[H]C([H])=O">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">12.53</data>
+  <data key="d22">-22.79</data>
+</edge>
+<edge source="[H]C(=O)C([H])(C([H])([H])[H])C([H])([H])C([H])([H])[H]" target="[H][C](C([H])([H])[H])C([H])([H])C([H])([H])[H]">
+  <data key="d20">optimal_pathway</data>
+  <data key="d21">26.21</data>
+  <data key="d22">-69.69</data>
+</edge>
+<edge source="[H]C(=O)C([H])(C([H])([H])[H])C([H])([H])C([H])([H])[H]" target="[H]C([H])([H])C(=O)C([H])([H])C([H])([H])[H]">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">11.46</data>
+  <data key="d22">-49.12</data>
+</edge>
+<edge source="[H]C(=O)C([H])(C([H])([H])[H])C([H])([H])C([H])([H])[H]" target="O=C=O">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">26.21</data>
+  <data key="d22">-69.69</data>
+</edge>
+<edge source="[H]C(=O)C([H])(C([H])([H])[H])C([H])([H])C([H])([H])[H]" target="[H][C]=O">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">11.46</data>
+  <data key="d22">-49.12</data>
+</edge>
+<edge source="[H]C(=O)C([H])(C([H])([H])[H])C([H])([H])C([H])([H])[H]" target="[H]C(=O)C(=O)C([H])([H])C([H])([H])[H]">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">12.78</data>
+  <data key="d22">-32.25</data>
+</edge>
+<edge source="[H]C(=O)C([H])(C([H])([H])[H])C([H])([H])C([H])([H])[H]" target="[H]C(=O)C([H])(C([H])=O)C([H])([H])[H]">
+  <data key="d21">12.76</data>
+  <data key="d20">alternative_pathway</data>
+  <data key="d22">-37.64</data>
+</edge>
+<edge source="[H]C(=O)C([H])(C([H])([H])[H])C([H])([H])C([H])([H])[H]" target="[H][C](C([H])=O)C([H])([H])[H]">
+  <data key="d21">8.14</data>
+  <data key="d20">alternative_pathway</data>
+  <data key="d22">-58.22</data>
+</edge>
+<edge source="[H]C(=O)C([H])(C([H])([H])[H])C([H])([H])C([H])([H])[H]" target="[H]C(=O)C([H])(C(=O)C([H])([H])[H])C([H])([H])[H]">
+  <data key="d21">8.14</data>
+  <data key="d20">alternative_pathway</data>
+  <data key="d22">-84.75</data>
+</edge>
+<edge source="[H]C(=O)C([H])(C([H])([H])[H])C([H])([H])C([H])([H])[H]" target="[H][C](C([H])=O)C([H])([H])C([H])([H])[H]">
+  <data key="d21">29.67</data>
+  <data key="d20">alternative_pathway</data>
+  <data key="d22">-47.26</data>
+</edge>
+<edge source="[H]C(=O)C([H])(C([H])([H])[H])C([H])([H])C([H])([H])[H]" target="[H]C(=O)C([H])(C([H])=O)C([H])([H])C([H])([H])[H]">
+  <data key="d21">29.67</data>
+  <data key="d20">optimal_pathway</data>
+  <data key="d22">-77.62</data>
+</edge>
+<edge source="[H]C(=O)C([H])(C([H])([H])[H])C([H])([H])C([H])([H])[H]" target="[H]OC(=O)C([H])(C([H])([H])[H])C([H])([H])[C]([H])[H]">
+  <data key="d21">26.21</data>
+  <data key="d20">optimal_pathway</data>
+  <data key="d22">-52.87</data>
+</edge>
+<edge source="[H]C(=O)C([H])(C([H])([H])[H])C([H])([H])C([H])([H])[H]" target="[H][C]([H])C([H])(C([H])=O)C([H])([H])[H]">
+  <data key="d21">12.53</data>
+  <data key="d20">alternative_pathway</data>
+  <data key="d22">-22.79</data>
+</edge>
+<edge source="[H]C(=O)C([H])(C([H])([H])[H])C([H])([H])C([H])([H])[H]" target="[H]C(=O)C([H])([H])C([H])(C([H])=O)C([H])([H])[H]">
+  <data key="d21">12.53</data>
+  <data key="d20">alternative_pathway</data>
+  <data key="d22">-78.79</data>
+</edge>
+<edge source="[H]C(=O)C([H])(C([H])([H])[H])C([H])([H])C([H])([H])[H]" target="[H]C(=O)C([H])([H])C([H])([C]=O)C([H])([H])[H]">
+  <data key="d21">20.7</data>
+  <data key="d20">optimal_pathway</data>
+  <data key="d22">-27.37</data>
+</edge>
+<edge source="[H][C]([H])C([H])(C([H])([H])[H])C([H])([H])[H]" target="[H]C([H])=O">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">18.24</data>
+  <data key="d22">-38.57</data>
+</edge>
+<edge source="[H][C]([H])C([H])(C([H])([H])[H])C([H])([H])[H]" target="[H]C(=O)C([H])(C([H])([H])[H])C([H])([H])[H]">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">18.24</data>
+  <data key="d22">-80.97</data>
+</edge>
+<edge source="[H][C]([H])C([H])(C([H])([H])[H])C([H])([H])[H]" target="[H][C](C([H])([H])[H])C([H])([H])[H]">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">18.24</data>
+  <data key="d22">-38.57</data>
+</edge>
+<edge source="[H]C(=O)C([H])([H])C([H])(C([H])([H])[H])C([H])([H])[H]" target="[H][C]([H])[H]">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">26.3</data>
+  <data key="d22">-39.63</data>
+</edge>
+<edge source="[H]C(=O)C([H])([H])C([H])(C([H])([H])[H])C([H])([H])[H]" target="[H]C([H])=O">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">23.28</data>
+  <data key="d22">-32.37</data>
+</edge>
+<edge source="[H]C(=O)C([H])([H])C([H])(C([H])([H])[H])C([H])([H])[H]" target="[H][C]([H])C([H])(C([H])([H])[H])C([H])([H])[H]">
+  <data key="d20">optimal_pathway</data>
+  <data key="d21">21.75</data>
+  <data key="d22">-75.76</data>
+</edge>
+<edge source="[H]C(=O)C([H])([H])C([H])(C([H])([H])[H])C([H])([H])[H]" target="[H]C([H])([H])C(=O)C([H])([H])[H]">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">26.3</data>
+  <data key="d22">-54.73</data>
+</edge>
+<edge source="[H]C(=O)C([H])([H])C([H])(C([H])([H])[H])C([H])([H])[H]" target="[H]C(=O)C([H])(C([H])([H])[H])C([H])([H])[H]">
+  <data key="d20">optimal_pathway</data>
+  <data key="d21">16.18</data>
+  <data key="d22">-48.2</data>
+</edge>
+<edge source="[H]C(=O)C([H])([H])C([H])(C([H])([H])[H])C([H])([H])[H]" target="[H][C](C([H])([H])[H])C([H])([H])[H]">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">16.18</data>
+  <data key="d22">-41.12</data>
+</edge>
+<edge source="[H]C(=O)C([H])([H])C([H])(C([H])([H])[H])C([H])([H])[H]" target="[H][C]([H])C([H])=O">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">26.3</data>
+  <data key="d22">-54.73</data>
+</edge>
+<edge source="[H]C(=O)C([H])([H])C([H])(C([H])([H])[H])C([H])([H])[H]" target="O=C=O">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">21.75</data>
+  <data key="d22">-75.76</data>
+</edge>
+<edge source="[H]C(=O)C([H])([H])C([H])(C([H])([H])[H])C([H])([H])[H]" target="[H][C]=O">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">16.18</data>
+  <data key="d22">-48.2</data>
+</edge>
+<edge source="[H]C(=O)C([H])([H])C([H])(C([H])([H])[H])C([H])([H])[H]" target="[H]C(=O)C([H])=O">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">16.18</data>
+  <data key="d22">-41.12</data>
+</edge>
+<edge source="[H]C(=O)C([H])([H])C([H])(C([H])([H])[H])C([H])([H])[H]" target="[H]C(=O)C([H])([H])C(=O)C([H])([H])[H]">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">26.3</data>
+  <data key="d22">-39.63</data>
+</edge>
+<edge source="[H]C(=O)C([H])([H])C([H])(C([H])([H])[H])C([H])([H])[H]" target="[H]C(=O)C([H])([H])C([H])(C([H])=O)C([H])([H])[H]">
+  <data key="d20">optimal_pathway</data>
+  <data key="d21">23.28</data>
+  <data key="d22">-76.09</data>
+</edge>
+<edge source="[H]C(=O)C([H])([H])C([H])(C([H])([H])[H])C([H])([H])[H]" target="[H]C(=O)C(=O)C([H])(C([H])([H])[H])C([H])([H])[H]">
+  <data key="d20">optimal_pathway</data>
+  <data key="d21">16.18</data>
+  <data key="d22">-70.6</data>
+</edge>
+<edge source="[H]C(=O)C([H])([H])C([H])(C([H])([H])[H])C([H])([H])[H]" target="[H][C](C([H])([H])[H])C([H])([H])C([H])=O">
+  <data key="d21">23.28</data>
+  <data key="d20">alternative_pathway</data>
+  <data key="d22">-32.37</data>
+</edge>
+<edge source="[H]C(=O)C([H])([H])C([H])(C([H])([H])[H])C([H])([H])[H]" target="[H]OC([H])([H])C([H])(C([H])([H])[H])C([H])([H])[C]=O">
+  <data key="d21">23.28</data>
+  <data key="d20">optimal_pathway</data>
+  <data key="d22">-57.0</data>
+</edge>
+<edge source="[H]C(=O)C([H])([H])C([H])(C([H])([H])[H])C([H])([H])[H]" target="[H]OC(=O)C([H])([H])C([H])([C]([H])[H])C([H])([H])[H]">
+  <data key="d21">21.75</data>
+  <data key="d20">optimal_pathway</data>
+  <data key="d22">-61.4</data>
+</edge>
+<edge source="[H]OC([H])([H])C([H])([H])C([H])([C]([H])[H])C([H])([H])[H]" target="[H]C([H])=O">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">17.97</data>
+  <data key="d22">-40.22</data>
+</edge>
+<edge source="[H]OC([H])([H])C([H])([H])C([H])([C]([H])[H])C([H])([H])[H]" target="[H]OC([H])([H])C([H])([H])[C]([H])C([H])([H])[H]">
+  <data key="d21">17.97</data>
+  <data key="d20">alternative_pathway</data>
+  <data key="d22">-40.22</data>
+</edge>
+<edge source="[H]OC([H])([H])C([H])([H])C([H])([C]([H])[H])C([H])([H])[H]" target="[H]OC([H])([H])C([H])([H])C([H])(C([H])=O)C([H])([H])[H]">
+  <data key="d21">17.97</data>
+  <data key="d20">optimal_pathway</data>
+  <data key="d22">-79.81</data>
+</edge>
+<edge source="[H]C([H])([H])C(=O)C([H])([H])[H]" target="[H]C([H])=O">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">26.82</data>
+  <data key="d22">-43.41</data>
+</edge>
+<edge source="[H]C([H])([H])C(=O)C([H])([H])[H]" target="[H]C(=O)C(=O)C([H])([H])[H]">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">26.82</data>
+  <data key="d22">-80.02</data>
+</edge>
+<edge source="[H]C([H])([H])C(=O)C([H])([H])[H]" target="[H]C([H])([H])[C]=O">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">26.82</data>
+  <data key="d22">-43.41</data>
+</edge>
+<edge source="[H]C([H])([H])C(=O)C([H])([H])C([H])([H])[H]" target="[H]C(=O)C([H])([H])[H]">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">12.89</data>
+  <data key="d22">-46.55</data>
+</edge>
+<edge source="[H]C([H])([H])C(=O)C([H])([H])C([H])([H])[H]" target="[H][C]([H])[H]">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">12.89</data>
+  <data key="d22">-30.32</data>
+</edge>
+<edge source="[H]C([H])([H])C(=O)C([H])([H])C([H])([H])[H]" target="[H]C([H])=O">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">17.67</data>
+  <data key="d22">-27.87</data>
+</edge>
+<edge source="[H]C([H])([H])C(=O)C([H])([H])C([H])([H])[H]" target="[H]C(=O)C(=O)C([H])([H])[H]">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">12.89</data>
+  <data key="d22">-30.32</data>
+</edge>
+<edge source="[H]C([H])([H])C(=O)C([H])([H])C([H])([H])[H]" target="[H]C(=O)C(=O)C([H])([H])C([H])([H])[H]">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">14.08</data>
+  <data key="d22">-77.85</data>
+</edge>
+<edge source="[H]C([H])([H])C(=O)C([H])([H])C([H])([H])[H]" target="[H]C([H])([H])C([H])([H])[C]=O">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">14.08</data>
+  <data key="d22">-42.21</data>
+</edge>
+<edge source="[H]C([H])([H])C(=O)C([H])([H])C([H])([H])[H]" target="[H]C([H])([H])[C]=O">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">12.89</data>
+  <data key="d22">-46.55</data>
+</edge>
+<edge source="[H]C([H])([H])C(=O)C([H])([H])C([H])([H])[H]" target="[H]C(=O)C([H])([H])C(=O)C([H])([H])[H]">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">17.67</data>
+  <data key="d22">-77.33</data>
+</edge>
+<edge source="[H]C([H])([H])C(=O)C([H])([H])C([H])([H])[H]" target="[H][C]([H])C(=O)C([H])([H])[H]">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">17.67</data>
+  <data key="d22">-27.87</data>
+</edge>
+<edge source="[H]C([H])([H])C(=O)C([H])([H])C([H])([H])[H]" target="[H]C([H])([H])C(=O)C(=O)C([H])([H])[H]">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">12.89</data>
+  <data key="d22">-71.83</data>
+</edge>
+<edge source="[H]C(=O)C([H])(C([H])([H])[H])C([H])([H])[H]" target="[H][C]([H])[H]">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">29.66</data>
+  <data key="d22">-92.35</data>
+</edge>
+<edge source="[H]C(=O)C([H])(C([H])([H])[H])C([H])([H])[H]" target="[H]C([H])([H])C(=O)C([H])([H])[H]">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">29.66</data>
+  <data key="d22">-104.84</data>
+</edge>
+<edge source="[H]C(=O)C([H])(C([H])([H])[H])C([H])([H])[H]" target="[H][C](C([H])([H])[H])C([H])([H])[H]">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">28.34</data>
+  <data key="d22">-76.76</data>
+</edge>
+<edge source="[H]C(=O)C([H])(C([H])([H])[H])C([H])([H])[H]" target="O=C=O">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">28.34</data>
+  <data key="d22">-76.76</data>
+</edge>
+<edge source="[H]C(=O)C([H])(C([H])([H])[H])C([H])([H])[H]" target="[H]C(=O)C(=O)C([H])([H])[H]">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">29.66</data>
+  <data key="d22">-92.35</data>
+</edge>
+<edge source="[H]C(=O)C([H])(C([H])([H])[H])C([H])([H])[H]" target="[H][C]=O">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">29.66</data>
+  <data key="d22">-104.84</data>
+</edge>
+<edge source="[H][C](C([H])([H])[H])C([H])([H])[H]" target="[H]C(=O)C([H])([H])[H]">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">15.14</data>
+  <data key="d22">-35.13</data>
+</edge>
+<edge source="[H][C](C([H])([H])[H])C([H])([H])[H]" target="[H][C]([H])[H]">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">15.06</data>
+  <data key="d22">-35.8</data>
+</edge>
+<edge source="[H][C](C([H])([H])[H])C([H])([H])[H]" target="[H]C([H])([H])C(=O)C([H])([H])[H]">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">9.37</data>
+  <data key="d22">-86.52</data>
+</edge>
+<edge source="[H]C([H])([H])C(=O)C([H])(C([H])([H])[H])C([H])([H])[H]" target="[H][C]([H])[H]">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">23.3</data>
+  <data key="d22">-41.82</data>
+</edge>
+<edge source="[H]C([H])([H])C(=O)C([H])(C([H])([H])[H])C([H])([H])[H]" target="[H]C([H])=O">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">14.65</data>
+  <data key="d22">-38.68</data>
+</edge>
+<edge source="[H]C([H])([H])C(=O)C([H])(C([H])([H])[H])C([H])([H])[H]" target="[H]C([H])([H])C(=O)C([H])([H])[H]">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">23.3</data>
+  <data key="d22">-56.56</data>
+</edge>
+<edge source="[H]C([H])([H])C(=O)C([H])(C([H])([H])[H])C([H])([H])[H]" target="[H]C([H])([H])[C]=O">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">23.3</data>
+  <data key="d22">-56.56</data>
+</edge>
+<edge source="[H]C([H])([H])C(=O)C([H])(C([H])([H])[H])C([H])([H])[H]" target="[H]C(=O)C([H])(C(=O)C([H])([H])[H])C([H])([H])[H]">
+  <data key="d20">optimal_pathway</data>
+  <data key="d21">27.14</data>
+  <data key="d22">-62.8</data>
+</edge>
+<edge source="[H]C([H])([H])C(=O)C([H])(C([H])([H])[H])C([H])([H])[H]" target="[H]C([H])([H])C(=O)C(=O)C([H])([H])[H]">
+  <data key="d21">23.3</data>
+  <data key="d20">alternative_pathway</data>
+  <data key="d22">-41.82</data>
+</edge>
+<edge source="[H]C([H])([H])C(=O)C([H])(C([H])([H])[H])C([H])([H])[H]" target="[H]OC([H])([H])C([H])(C(=O)[C]([H])[H])C([H])([H])[H]">
+  <data key="d21">27.14</data>
+  <data key="d20">optimal_pathway</data>
+  <data key="d22">-43.26</data>
+</edge>
+<edge source="[H]C([H])([H])C(=O)C([H])(C([H])([H])[H])C([H])([H])[H]" target="[H][C](C(=O)C([H])([H])[H])C([H])([H])[H]">
+  <data key="d21">27.14</data>
+  <data key="d20">alternative_pathway</data>
+  <data key="d22">-40.12</data>
+</edge>
+<edge source="[H]C([H])([H])C(=O)C([H])(C([H])([H])[H])C([H])([H])[H]" target="[H]C([H])([H])C([H])([C]=O)C([H])([H])[H]">
+  <data key="d21">14.65</data>
+  <data key="d20">alternative_pathway</data>
+  <data key="d22">-38.68</data>
+</edge>
+<edge source="[H]C([H])([H])C(=O)C([H])(C([H])([H])[H])C([H])([H])[H]" target="[H]C(=O)C(=O)C([H])(C([H])([H])[H])C([H])([H])[H]">
+  <data key="d21">14.65</data>
+  <data key="d20">alternative_pathway</data>
+  <data key="d22">-69.16</data>
+</edge>
+<edge source="[H][C]([H])C([H])=O" target="[H]C([H])=O">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">28.61</data>
+  <data key="d22">-46.71</data>
+</edge>
+<edge source="[H][C]([H])C([H])=O" target="[H][C]=O">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">28.61</data>
+  <data key="d22">-46.71</data>
+</edge>
+<edge source="[H][C]([H])C([H])=O" target="[H]C(=O)C([H])=O">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">28.61</data>
+  <data key="d22">-85.48</data>
+</edge>
+<edge source="[H]C(=O)C([H])([H])C([H])=O" target="[H][C]([H])C([H])=O">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">10.45</data>
+  <data key="d22">-73.61</data>
+</edge>
+<edge source="[H]C(=O)C([H])([H])C([H])=O" target="O=C=O">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">10.45</data>
+  <data key="d22">-73.61</data>
+</edge>
+<edge source="[H]C(=O)C([H])([H])C([H])=O" target="[H][C]=O">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">26.81</data>
+  <data key="d22">-40.3</data>
+</edge>
+<edge source="[H]C(=O)C([H])([H])C([H])=O" target="[H]C(=O)C([H])=O">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">26.81</data>
+  <data key="d22">-40.08</data>
+</edge>
+<edge source="[H]C(=O)C([H])([H])C([H])=O" target="[H]C(=O)C(=O)C([H])=O">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">26.81</data>
+  <data key="d22">-61.35</data>
+</edge>
+<edge source="[H]C(=O)C(=O)C([H])([H])[H]" target="[H]C([H])=O">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">17.09</data>
+  <data key="d22">-36.03</data>
+</edge>
+<edge source="[H]C(=O)C(=O)C([H])([H])[H]" target="O=C=O">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">8.85</data>
+  <data key="d22">-132.47</data>
+</edge>
+<edge source="[H]C(=O)C(=O)C([H])([H])[H]" target="[H]C([H])([H])[C]=O">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">8.85</data>
+  <data key="d22">-132.47</data>
+</edge>
+<edge source="[H]C(=O)C(=O)C([H])([H])[H]" target="[H]C(=O)[C]=O">
+  <data key="d21">17.09</data>
+  <data key="d20">alternative_pathway</data>
+  <data key="d22">-36.03</data>
+</edge>
+<edge source="[H]C(=O)C(=O)C([H])([H])[H]" target="[H]C(=O)C(=O)C([H])=O">
+  <data key="d21">17.09</data>
+  <data key="d20">alternative_pathway</data>
+  <data key="d22">-74.43</data>
+</edge>
+<edge source="[H]C(=O)C([H])=O" target="O=C=O">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">7.32</data>
+  <data key="d22">-80.28</data>
+</edge>
+<edge source="[H]C(=O)C([H])=O" target="[H][C]=O">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">7.32</data>
+  <data key="d22">-80.28</data>
+</edge>
+<edge source="[H]C(=O)C(=O)C([H])([H])C([H])([H])[H]" target="[H]C(=O)C([H])([H])[H]">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">28.34</data>
+  <data key="d22">-60.4</data>
+</edge>
+<edge source="[H]C(=O)C(=O)C([H])([H])C([H])([H])[H]" target="[H][C]([H])[H]">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">28.34</data>
+  <data key="d22">-33.48</data>
+</edge>
+<edge source="[H]C(=O)C(=O)C([H])([H])C([H])([H])[H]" target="[H]C([H])=O">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">16.47</data>
+  <data key="d22">-54.01</data>
+</edge>
+<edge source="[H]C(=O)C(=O)C([H])([H])C([H])([H])[H]" target="O=C=O">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">8.52</data>
+  <data key="d22">-81.61</data>
+</edge>
+<edge source="[H]C(=O)C(=O)C([H])([H])C([H])([H])[H]" target="[H]C([H])([H])C([H])([H])[C]=O">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">8.52</data>
+  <data key="d22">-81.61</data>
+</edge>
+<edge source="[H]C(=O)C(=O)C([H])([H])C([H])([H])[H]" target="[H]C(=O)C(=O)C([H])([H])C([H])=O">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">16.47</data>
+  <data key="d22">-101.3</data>
+</edge>
+<edge source="[H]C(=O)C(=O)C([H])([H])C([H])([H])[H]" target="[H]C(=O)C(=O)C(=O)C([H])([H])[H]">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">28.34</data>
+  <data key="d22">-86.0</data>
+</edge>
+<edge source="[H]C(=O)C(=O)C([H])([H])C([H])([H])[H]" target="[H]C(=O)[C]=O">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">27.38</data>
+  <data key="d22">-42.2</data>
+</edge>
+<edge source="[H]C(=O)C(=O)C([H])([H])C([H])([H])[H]" target="[H]C(=O)C(=O)C([H])=O">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">28.34</data>
+  <data key="d22">-33.48</data>
+</edge>
+<edge source="[H]C(=O)C(=O)C([H])([H])C([H])([H])[H]" target="[H][C]([H])C(=O)C([H])=O">
+  <data key="d21">16.47</data>
+  <data key="d20">alternative_pathway</data>
+  <data key="d22">-54.01</data>
+</edge>
+<edge source="[H]C(=O)C(=O)C([H])([H])C([H])([H])[H]" target="[H]C([O])=C=O">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">28.34</data>
+  <data key="d22">-60.4</data>
+</edge>
+<edge source="[H]C([H])([H])[C]=O" target="[H][C]([H])[H]">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">11.91</data>
+  <data key="d22">817292.14</data>
+</edge>
+<edge source="[H]C([H])([H])[C]=O" target="O=C=O">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">11.91</data>
+  <data key="d22">817292.14</data>
+</edge>
+<edge source="[H]C(=O)C([H])([H])C(=O)C([H])([H])[H]" target="[H]C([H])=O">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">16.43</data>
+  <data key="d22">-33.66</data>
+</edge>
+<edge source="[H]C(=O)C([H])([H])C(=O)C([H])([H])[H]" target="O=C=O">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">25.55</data>
+  <data key="d22">-43.86</data>
+</edge>
+<edge source="[H]C(=O)C([H])([H])C(=O)C([H])([H])[H]" target="[H]C(=O)C(=O)C([H])([H])[H]">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">26.56</data>
+  <data key="d22">-33.13</data>
+</edge>
+<edge source="[H]C(=O)C([H])([H])C(=O)C([H])([H])[H]" target="[H][C]=O">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">26.56</data>
+  <data key="d22">-33.13</data>
+</edge>
+<edge source="[H]C(=O)C([H])([H])C(=O)C([H])([H])[H]" target="[H]C(=O)C([H])=O">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">26.56</data>
+  <data key="d22">-31.98</data>
+</edge>
+<edge source="[H]C(=O)C([H])([H])C(=O)C([H])([H])[H]" target="[H]C([H])([H])[C]=O">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">26.56</data>
+  <data key="d22">-31.98</data>
+</edge>
+<edge source="[H]C(=O)C([H])([H])C(=O)C([H])([H])[H]" target="[H][C]([H])C(=O)C([H])([H])[H]">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">25.55</data>
+  <data key="d22">-43.86</data>
+</edge>
+<edge source="[H]C(=O)C([H])([H])C(=O)C([H])([H])[H]" target="[H]C(=O)C(=O)C([H])([H])C([H])=O">
+  <data key="d21">16.43</data>
+  <data key="d20">alternative_pathway</data>
+  <data key="d22">-56.14</data>
+</edge>
+<edge source="[H]C(=O)C([H])([H])C(=O)C([H])([H])[H]" target="[H]C(=O)C([H])([H])[C]=O">
+  <data key="d21">16.43</data>
+  <data key="d20">alternative_pathway</data>
+  <data key="d22">-33.66</data>
+</edge>
+<edge source="[H]C(=O)C([H])([H])C(=O)C([H])([H])[H]" target="[H]C(=O)C(=O)C(=O)C([H])([H])[H]">
+  <data key="d21">26.56</data>
+  <data key="d20">alternative_pathway</data>
+  <data key="d22">-66.83</data>
+</edge>
+<edge source="[H][C]([H])C(=O)C([H])([H])[H]" target="[H]C([H])=O">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">26.54</data>
+  <data key="d22">-29.88</data>
+</edge>
+<edge source="[H][C]([H])C(=O)C([H])([H])[H]" target="[H]C(=O)C(=O)C([H])([H])[H]">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">26.54</data>
+  <data key="d22">-56.33</data>
+</edge>
+<edge source="[H][C]([H])C(=O)C([H])([H])[H]" target="[H]C([H])([H])[C]=O">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">26.54</data>
+  <data key="d22">-29.88</data>
+</edge>
+<edge source="[H]OC([H])([H])C([H])([H])C([H])(C([H])=O)C([H])([H])[H]" target="O=C=O">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">24.94</data>
+  <data key="d22">-75.99</data>
+</edge>
+<edge source="[H]OC([H])([H])C([H])([H])C([H])(C([H])=O)C([H])([H])[H]" target="[H]C(=O)C(=O)C([H])([H])[H]">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">22.31</data>
+  <data key="d22">-56.25</data>
+</edge>
+<edge source="[H]OC([H])([H])C([H])([H])C([H])(C([H])=O)C([H])([H])[H]" target="[H][C]=O">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">22.31</data>
+  <data key="d22">-63.54</data>
+</edge>
+<edge source="[H]OC([H])([H])C([H])([H])C([H])(C([H])=O)C([H])([H])[H]" target="[H]OC([H])([H])C([H])([H])[C]([H])C([H])([H])[H]">
+  <data key="d20">optimal_pathway</data>
+  <data key="d21">24.94</data>
+  <data key="d22">-75.99</data>
+</edge>
+<edge source="[H]OC([H])([H])C([H])([H])C([H])(C([H])=O)C([H])([H])[H]" target="[H]C(=O)C([H])(C([H])=O)C([H])([H])[H]">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">20.99</data>
+  <data key="d22">-44.42</data>
+</edge>
+<edge source="[H]OC([H])([H])C([H])([H])C([H])(C([H])=O)C([H])([H])[H]" target="[H][C](C([H])=O)C([H])([H])[H]">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">20.99</data>
+  <data key="d22">-53.13</data>
+</edge>
+<edge source="[H]OC([H])([H])C([H])([H])C([H])(C([H])=O)C([H])([H])[H]" target="[H][C]([H])C([H])(C([H])=O)C([H])([H])[H]">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">22.59</data>
+  <data key="d22">-64.26</data>
+</edge>
+<edge source="[H]OC([H])([H])C([H])([H])C([H])(C([H])=O)C([H])([H])[H]" target="[H]OC([H])([H])[C]([H])[H]">
+  <data key="d20">optimal_pathway</data>
+  <data key="d21">22.31</data>
+  <data key="d22">-56.25</data>
+</edge>
+<edge source="[H]OC([H])([H])C([H])([H])C([H])(C([H])=O)C([H])([H])[H]" target="[H]OC([H])=O">
+  <data key="d20">optimal_pathway</data>
+  <data key="d21">22.59</data>
+  <data key="d22">-64.26</data>
+</edge>
+<edge source="[H]OC([H])([H])C([H])([H])C([H])(C([H])=O)C([H])([H])[H]" target="[H]O[C]([H])[H]">
+  <data key="d20">optimal_pathway</data>
+  <data key="d21">20.99</data>
+  <data key="d22">-44.42</data>
+</edge>
+<edge source="[H]OC([H])([H])C([H])([H])C([H])(C([H])=O)C([H])([H])[H]" target="[H]OC([H])([H])C([H])=O">
+  <data key="d20">optimal_pathway</data>
+  <data key="d21">20.99</data>
+  <data key="d22">-53.13</data>
+</edge>
+<edge source="[H]OC([H])([H])C([H])([H])C([H])(C([H])=O)C([H])([H])[H]" target="[H]OC([H])([H])C([H])([H])C(=O)C([H])([H])[H]">
+  <data key="d21">22.31</data>
+  <data key="d20">optimal_pathway</data>
+  <data key="d22">-63.54</data>
+</edge>
+<edge source="[H]OC([H])([H])C([H])([H])C([H])(C([H])=O)C([H])([H])[H]" target="[H]OC([H])([H])C(=O)C([H])(C([H])=O)C([H])([H])[H]">
+  <data key="d21">20.99</data>
+  <data key="d20">optimal_pathway</data>
+  <data key="d22">-81.9</data>
+</edge>
+<edge source="[H]OC([H])([H])C([H])([H])C([H])(C([H])=O)C([H])([H])[H]" target="[H]OC(=O)C([H])([H])C([H])(C([H])=O)C([H])([H])[H]">
+  <data key="d21">22.59</data>
+  <data key="d20">alternative_pathway</data>
+  <data key="d22">-116.06</data>
+</edge>
+<edge source="[H]C(=O)C([H])(C([H])=O)C([H])([H])[H]" target="[H]C([H])=O">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">11.48</data>
+  <data key="d22">-42.97</data>
+</edge>
+<edge source="[H]C(=O)C([H])(C([H])=O)C([H])([H])[H]" target="O=C=O">
+  <data key="d20">optimal_pathway</data>
+  <data key="d21">11.02</data>
+  <data key="d22">-113.24</data>
+</edge>
+<edge source="[H]C(=O)C([H])(C([H])=O)C([H])([H])[H]" target="[H][C](C([H])=O)C([H])([H])[H]">
+  <data key="d20">optimal_pathway</data>
+  <data key="d21">11.02</data>
+  <data key="d22">-113.24</data>
+</edge>
+<edge source="[H]C(=O)C([H])(C([H])=O)C([H])([H])[H]" target="[H]C(=O)C([H])(C([H])=O)C([H])=O">
+  <data key="d20">optimal_pathway</data>
+  <data key="d21">11.48</data>
+  <data key="d22">-62.83</data>
+</edge>
+<edge source="[H]C(=O)C([H])(C([H])=O)C([H])([H])[H]" target="[H][C](C([H])=O)C([H])=O">
+  <data key="d20">optimal_pathway</data>
+  <data key="d21">11.48</data>
+  <data key="d22">-42.97</data>
+</edge>
+<edge source="[H]C(=O)C([H])(C(=O)C([H])([H])[H])C([H])([H])[H]" target="[H]C([H])=O">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">12.26</data>
+  <data key="d22">-47.17</data>
+</edge>
+<edge source="[H]C(=O)C([H])(C(=O)C([H])([H])[H])C([H])([H])[H]" target="O=C=O">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">12.89</data>
+  <data key="d22">-95.81</data>
+</edge>
+<edge source="[H]C(=O)C([H])(C(=O)C([H])([H])[H])C([H])([H])[H]" target="[H]C(=O)C(=O)C([H])([H])[H]">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">13.58</data>
+  <data key="d22">-34.09</data>
+</edge>
+<edge source="[H]C(=O)C([H])(C(=O)C([H])([H])[H])C([H])([H])[H]" target="[H][C]=O">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">13.58</data>
+  <data key="d22">-32.93</data>
+</edge>
+<edge source="[H]C(=O)C([H])(C(=O)C([H])([H])[H])C([H])([H])[H]" target="[H]C([H])([H])[C]=O">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">13.58</data>
+  <data key="d22">-34.09</data>
+</edge>
+<edge source="[H]C(=O)C([H])(C(=O)C([H])([H])[H])C([H])([H])[H]" target="[H]C([H])([H])C(=O)C(=O)C([H])([H])[H]">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">13.58</data>
+  <data key="d22">-32.93</data>
+</edge>
+<edge source="[H]C(=O)C([H])(C(=O)C([H])([H])[H])C([H])([H])[H]" target="[H][C](C(=O)C([H])([H])[H])C([H])([H])[H]">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">12.89</data>
+  <data key="d22">-95.81</data>
+</edge>
+<edge source="[H]C(=O)C([H])(C(=O)C([H])([H])[H])C([H])([H])[H]" target="[H]C(=O)C([H])(C([H])=O)C(=O)C([H])([H])[H]">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">27.46</data>
+  <data key="d22">-71.78</data>
+</edge>
+<edge source="[H]C(=O)C([H])(C(=O)C([H])([H])[H])C([H])([H])[H]" target="[H]OC([H])([H])C([H])(C([H])=O)C(=O)[C]([H])[H]">
+  <data key="d21">27.46</data>
+  <data key="d20">alternative_pathway</data>
+  <data key="d22">-52.94</data>
+</edge>
+<edge source="[H]C(=O)C([H])(C(=O)C([H])([H])[H])C([H])([H])[H]" target="[H][C](C([H])=O)C(=O)C([H])([H])[H]">
+  <data key="d21">27.46</data>
+  <data key="d20">alternative_pathway</data>
+  <data key="d22">-47.97</data>
+</edge>
+<edge source="[H]C(=O)C([H])(C(=O)C([H])([H])[H])C([H])([H])[H]" target="[H]C(=O)C([H])([C]=O)C([H])([H])[H]">
+  <data key="d21">12.26</data>
+  <data key="d20">alternative_pathway</data>
+  <data key="d22">-47.17</data>
+</edge>
+<edge source="[H]C(=O)C([H])(C(=O)C([H])([H])[H])C([H])([H])[H]" target="[H]C(=O)C(=O)C([H])(C([H])=O)C([H])([H])[H]">
+  <data key="d21">12.26</data>
+  <data key="d20">alternative_pathway</data>
+  <data key="d22">-81.37</data>
+</edge>
+<edge source="[H]C(=O)C([H])(C([H])=O)C([H])([H])C([H])([H])[H]" target="[H]C(=O)C([H])([H])[H]">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">21.34</data>
+  <data key="d22">-53.66</data>
+</edge>
+<edge source="[H]C(=O)C([H])(C([H])=O)C([H])([H])C([H])([H])[H]" target="[H][C]([H])[H]">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">21.34</data>
+  <data key="d22">-33.16</data>
+</edge>
+<edge source="[H]C(=O)C([H])(C([H])=O)C([H])([H])C([H])([H])[H]" target="O=C=O">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">5.76</data>
+  <data key="d22">-85.82</data>
+</edge>
+<edge source="[H]C(=O)C([H])(C([H])=O)C([H])([H])C([H])([H])[H]" target="[H][C]=O">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">13.67</data>
+  <data key="d22">-41.69</data>
+</edge>
+<edge source="[H]C(=O)C([H])(C([H])=O)C([H])([H])C([H])([H])[H]" target="[H]C(=O)C(=O)C([H])([H])C([H])([H])[H]">
+  <data key="d20">optimal_pathway</data>
+  <data key="d21">13.67</data>
+  <data key="d22">-36.93</data>
+</edge>
+<edge source="[H]C(=O)C([H])(C([H])=O)C([H])([H])C([H])([H])[H]" target="[H][C](C([H])=O)C([H])([H])C([H])([H])[H]">
+  <data key="d20">optimal_pathway</data>
+  <data key="d21">5.76</data>
+  <data key="d22">-85.82</data>
+</edge>
+<edge source="[H]C(=O)C([H])(C([H])=O)C([H])([H])C([H])([H])[H]" target="[H]C(=O)C([H])(C([H])=O)C(=O)C([H])([H])[H]">
+  <data key="d21">21.34</data>
+  <data key="d20">alternative_pathway</data>
+  <data key="d22">-81.74</data>
+</edge>
+<edge source="[H]C(=O)C([H])(C([H])=O)C([H])([H])C([H])([H])[H]" target="[H]C(=O)C([H])(C([H])=O)C([H])=O">
+  <data key="d21">21.34</data>
+  <data key="d20">alternative_pathway</data>
+  <data key="d22">-33.16</data>
+</edge>
+<edge source="[H]C(=O)C([H])(C([H])=O)C([H])([H])C([H])([H])[H]" target="[H][C](C([H])=O)C([H])=O">
+  <data key="d21">21.34</data>
+  <data key="d20">alternative_pathway</data>
+  <data key="d22">-53.66</data>
+</edge>
+<edge source="[H]OC(=O)C([H])(C([H])([H])[H])C([H])([H])[C]([H])[H]" target="[H]C([H])=O">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">23.35</data>
+  <data key="d22">-35.59</data>
+</edge>
+<edge source="[H]OC(=O)C([H])(C([H])([H])[H])C([H])([H])[C]([H])[H]" target="[H]OC(=O)C([H])(C([H])([H])[H])C([H])([H])C([H])=O">
+  <data key="d20">optimal_pathway</data>
+  <data key="d21">23.35</data>
+  <data key="d22">-86.71</data>
+</edge>
+<edge source="[H]OC(=O)C([H])(C([H])([H])[H])C([H])([H])[C]([H])[H]" target="[H]OC(=O)C([H])([C]([H])[H])C([H])([H])[H]">
+  <data key="d21">23.35</data>
+  <data key="d20">optimal_pathway</data>
+  <data key="d22">-35.59</data>
+</edge>
+<edge source="[H]C(=O)C([H])([H])C([H])(C([H])=O)C([H])([H])[H]" target="[H]C([H])=O">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">27.88</data>
+  <data key="d22">-52.96</data>
+</edge>
+<edge source="[H]C(=O)C([H])([H])C([H])(C([H])=O)C([H])([H])[H]" target="[H][C]([H])C([H])=O">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">28.6</data>
+  <data key="d22">-33.89</data>
+</edge>
+<edge source="[H]C(=O)C([H])([H])C([H])(C([H])=O)C([H])([H])[H]" target="O=C=O">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">21.77</data>
+  <data key="d22">-73.78</data>
+</edge>
+<edge source="[H]C(=O)C([H])([H])C([H])(C([H])=O)C([H])([H])[H]" target="[H]C(=O)C(=O)C([H])([H])[H]">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">28.6</data>
+  <data key="d22">-33.89</data>
+</edge>
+<edge source="[H]C(=O)C([H])([H])C([H])(C([H])=O)C([H])([H])[H]" target="[H][C]=O">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">10.17</data>
+  <data key="d22">-39.83</data>
+</edge>
+<edge source="[H]C(=O)C([H])([H])C([H])(C([H])=O)C([H])([H])[H]" target="[H]C(=O)C([H])=O">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">10.17</data>
+  <data key="d22">-46.72</data>
+</edge>
+<edge source="[H]C(=O)C([H])([H])C([H])(C([H])=O)C([H])([H])[H]" target="[H]C(=O)C([H])([H])C(=O)C([H])([H])[H]">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">28.6</data>
+  <data key="d22">-35.06</data>
+</edge>
+<edge source="[H]C(=O)C([H])([H])C([H])(C([H])=O)C([H])([H])[H]" target="[H]C(=O)C([H])(C([H])=O)C([H])([H])[H]">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">10.17</data>
+  <data key="d22">-39.83</data>
+</edge>
+<edge source="[H]C(=O)C([H])([H])C([H])(C([H])=O)C([H])([H])[H]" target="[H][C](C([H])=O)C([H])([H])[H]">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">10.17</data>
+  <data key="d22">-46.72</data>
+</edge>
+<edge source="[H]C(=O)C([H])([H])C([H])(C([H])=O)C([H])([H])[H]" target="[H][C]([H])C([H])(C([H])=O)C([H])([H])[H]">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">11.78</data>
+  <data key="d22">-72.72</data>
+</edge>
+<edge source="[H]C(=O)C([H])([H])C([H])(C([H])=O)C([H])([H])[H]" target="[H][C](C([H])([H])[H])C([H])([H])C([H])=O">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">21.77</data>
+  <data key="d22">-73.78</data>
+</edge>
+<edge source="[H]C(=O)C([H])([H])C([H])(C([H])=O)C([H])([H])[H]" target="[H]C(=O)C(=O)C([H])(C([H])=O)C([H])([H])[H]">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">10.17</data>
+  <data key="d22">-62.32</data>
+</edge>
+<edge source="[H]C(=O)C([H])([H])C([H])(C([H])=O)C([H])([H])[H]" target="[H]O[C]([H])C([H])([H])C([H])(C([H])=O)C([H])=O">
+  <data key="d21">27.88</data>
+  <data key="d20">alternative_pathway</data>
+  <data key="d22">-57.64</data>
+</edge>
+<edge source="[H]C(=O)C([H])([H])C([H])(C([H])=O)C([H])([H])[H]" target="[H]C(=O)C([H])([H])C([H])(C([H])=O)C([H])=O">
+  <data key="d21">27.88</data>
+  <data key="d20">alternative_pathway</data>
+  <data key="d22">-76.15</data>
+</edge>
+<edge source="[H]C(=O)C([H])([H])C([H])(C([H])=O)C([H])([H])[H]" target="[H][C](C([H])=O)C([H])([H])C([H])=O">
+  <data key="d21">27.88</data>
+  <data key="d20">alternative_pathway</data>
+  <data key="d22">-52.96</data>
+</edge>
+<edge source="[H]C(=O)C([H])([H])C([H])([C]=O)C([H])([H])[H]" target="O=C=O">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">0.99</data>
+  <data key="d22">-74.07</data>
+</edge>
+<edge source="[H]C(=O)C([H])([H])C([H])([C]=O)C([H])([H])[H]" target="[H][C](C([H])([H])[H])C([H])([H])C([H])=O">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">0.99</data>
+  <data key="d22">-74.07</data>
+</edge>
+<edge source="[H]C([H])([H])C(=O)C(=O)C([H])([H])[H]" target="[H]C([H])=O">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">14.88</data>
+  <data key="d22">-32.59</data>
+</edge>
+<edge source="[H]C([H])([H])C(=O)C(=O)C([H])([H])[H]" target="[H]C(=O)C(=O)C(=O)C([H])([H])[H]">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">14.88</data>
+  <data key="d22">-58.72</data>
+</edge>
+<edge source="[H]C([H])([H])C(=O)C(=O)C([H])([H])[H]" target="[H]C([H])([H])C(=O)[C]=O">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">14.88</data>
+  <data key="d22">-32.59</data>
+</edge>
+<edge source="[H]OC([H])([H])C([H])(C(=O)[C]([H])[H])C([H])([H])[H]" target="[H]C([H])=O">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">17.82</data>
+  <data key="d22">-39.97</data>
+</edge>
+<edge source="[H]OC([H])([H])C([H])(C(=O)[C]([H])[H])C([H])([H])[H]" target="[H]OC([H])([H])C([H])(C(=O)C([H])=O)C([H])([H])[H]">
+  <data key="d20">optimal_pathway</data>
+  <data key="d21">17.82</data>
+  <data key="d22">-68.35</data>
+</edge>
+<edge source="[H]OC([H])([H])C([H])(C(=O)[C]([H])[H])C([H])([H])[H]" target="[H]OC([H])([H])C([H])([C]=O)C([H])([H])[H]">
+  <data key="d21">17.82</data>
+  <data key="d20">optimal_pathway</data>
+  <data key="d22">-39.97</data>
+</edge>
+<edge source="[H]C([H])([H])C([H])([C]=O)C([H])([H])[H]" target="[H][C](C([H])([H])[H])C([H])([H])[H]">
+  <data key="d20">optimal_pathway</data>
+  <data key="d21">28.23</data>
+  <data key="d22">-77.87</data>
+</edge>
+<edge source="[H]C([H])([H])C([H])([C]=O)C([H])([H])[H]" target="O=C=O">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">28.23</data>
+  <data key="d22">-77.87</data>
+</edge>
+<edge source="[H]C(=O)C(=O)C([H])(C([H])([H])[H])C([H])([H])[H]" target="[H][C]([H])[H]">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">27.3</data>
+  <data key="d22">-52.7</data>
+</edge>
+<edge source="[H]C(=O)C(=O)C([H])(C([H])([H])[H])C([H])([H])[H]" target="[H]C([H])=O">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">27.31</data>
+  <data key="d22">-44.06</data>
+</edge>
+<edge source="[H]C(=O)C(=O)C([H])(C([H])([H])[H])C([H])([H])[H]" target="[H]C([H])([H])C(=O)C([H])([H])[H]">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">27.3</data>
+  <data key="d22">-66.16</data>
+</edge>
+<edge source="[H]C(=O)C(=O)C([H])(C([H])([H])[H])C([H])([H])[H]" target="O=C=O">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">17.1</data>
+  <data key="d22">-114.67</data>
+</edge>
+<edge source="[H]C(=O)C(=O)C([H])(C([H])([H])[H])C([H])([H])[H]" target="[H]C([H])([H])C([H])([C]=O)C([H])([H])[H]">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">17.1</data>
+  <data key="d22">-114.67</data>
+</edge>
+<edge source="[H]C(=O)C(=O)C([H])(C([H])([H])[H])C([H])([H])[H]" target="[H]C(=O)C(=O)C(=O)C([H])([H])[H]">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">27.3</data>
+  <data key="d22">-52.7</data>
+</edge>
+<edge source="[H]C(=O)C(=O)C([H])(C([H])([H])[H])C([H])([H])[H]" target="[H]C(=O)[C]=O">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">27.3</data>
+  <data key="d22">-66.16</data>
+</edge>
+<edge source="[H]C(=O)C(=O)C([H])(C([H])([H])[H])C([H])([H])[H]" target="[H]C(=O)C(=O)C([H])(C([H])=O)C([H])([H])[H]">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">27.31</data>
+  <data key="d22">-67.9</data>
+</edge>
+<edge source="[H]C(=O)C(=O)C([H])(C([H])([H])[H])C([H])([H])[H]" target="[H][C](C(=O)C([H])=O)C([H])([H])[H]">
+  <data key="d21">27.31</data>
+  <data key="d20">alternative_pathway</data>
+  <data key="d22">-44.06</data>
+</edge>
+<edge source="[H][C](C([H])([H])[H])C([H])([H])C([H])=O" target="[H]C(=O)C([H])([H])[H]">
+  <data key="d20">optimal_pathway</data>
+  <data key="d21">12.15</data>
+  <data key="d22">-51.71</data>
+</edge>
+<edge source="[H][C](C([H])([H])[H])C([H])([H])C([H])=O" target="[H][C]([H])[H]">
+  <data key="d20">optimal_pathway</data>
+  <data key="d21">12.15</data>
+  <data key="d22">-38.75</data>
+</edge>
+<edge source="[H][C](C([H])([H])[H])C([H])([H])C([H])=O" target="[H][C]([H])C([H])=O">
+  <data key="d20">optimal_pathway</data>
+  <data key="d21">12.15</data>
+  <data key="d22">-51.71</data>
+</edge>
+<edge source="[H][C](C([H])([H])[H])C([H])([H])C([H])=O" target="[H]C(=O)C([H])([H])C([H])=O">
+  <data key="d20">optimal_pathway</data>
+  <data key="d21">12.15</data>
+  <data key="d22">-38.75</data>
+</edge>
+<edge source="[H][C](C([H])([H])[H])C([H])([H])C([H])=O" target="[H]C(=O)C([H])([H])C(=O)C([H])([H])[H]">
+  <data key="d20">optimal_pathway</data>
+  <data key="d21">12.15</data>
+  <data key="d22">-83.35</data>
+</edge>
+<edge source="[H]OC(=O)C([H])([H])C([H])([C]([H])[H])C([H])([H])[H]" target="[H]C([H])=O">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">26.68</data>
+  <data key="d22">-8.29</data>
+</edge>
+<edge source="[H]OC(=O)C([H])([H])C([H])([C]([H])[H])C([H])([H])[H]" target="[H]OC(=O)C([H])([H])C([H])(C([H])=O)C([H])([H])[H]">
+  <data key="d20">optimal_pathway</data>
+  <data key="d21">26.68</data>
+  <data key="d22">-45.82</data>
+</edge>
+<edge source="[H]OC(=O)C([H])([H])C([H])([C]([H])[H])C([H])([H])[H]" target="[H]OC(=O)C([H])([H])[C]([H])C([H])([H])[H]">
+  <data key="d21">26.68</data>
+  <data key="d20">optimal_pathway</data>
+  <data key="d22">-8.29</data>
+</edge>
+<edge source="[H]OC([H])([H])C([H])(C([H])([H])[H])C([H])([H])C([H])=O" target="[H][C]([H])[H]">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">24.19</data>
+  <data key="d22">-38.62</data>
+</edge>
+<edge source="[H]OC([H])([H])C([H])(C([H])([H])[H])C([H])([H])C([H])=O" target="[H]C([H])=O">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">28.74</data>
+  <data key="d22">-31.74</data>
+</edge>
+<edge source="[H]OC([H])([H])C([H])(C([H])([H])[H])C([H])([H])C([H])=O" target="O=C=O">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">12.65</data>
+  <data key="d22">-0.12</data>
+</edge>
+<edge source="[H]OC([H])([H])C([H])(C([H])([H])[H])C([H])([H])C([H])=O" target="[H][C]=O">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">23.92</data>
+  <data key="d22">-39.66</data>
+</edge>
+<edge source="[H]OC([H])([H])C([H])(C([H])([H])[H])C([H])([H])C([H])=O" target="[H]C(=O)C([H])=O">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">23.92</data>
+  <data key="d22">-28.82</data>
+</edge>
+<edge source="[H]OC([H])([H])C([H])(C([H])([H])[H])C([H])([H])C([H])=O" target="[H]C(=O)C([H])([H])C(=O)C([H])([H])[H]">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">24.19</data>
+  <data key="d22">-47.99</data>
+</edge>
+<edge source="[H]OC([H])([H])C([H])(C([H])([H])[H])C([H])([H])C([H])=O" target="[H][C](C([H])([H])[H])C([H])([H])C([H])=O">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">23.4</data>
+  <data key="d22">-60.49</data>
+</edge>
+<edge source="[H]OC([H])([H])C([H])(C([H])([H])[H])C([H])([H])C([H])=O" target="[H]OC([H])([H])C([H])([C]([H])[H])C([H])([H])[H]">
+  <data key="d20">optimal_pathway</data>
+  <data key="d21">12.65</data>
+  <data key="d22">-0.12</data>
+</edge>
+<edge source="[H]OC([H])([H])C([H])(C([H])([H])[H])C([H])([H])C([H])=O" target="[H]OC([H])=O">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">23.4</data>
+  <data key="d22">-60.49</data>
+</edge>
+<edge source="[H]OC([H])([H])C([H])(C([H])([H])[H])C([H])([H])C([H])=O" target="[H]O[C]([H])[H]">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">24.19</data>
+  <data key="d22">-47.99</data>
+</edge>
+<edge source="[H]OC([H])([H])C([H])(C([H])([H])[H])C([H])([H])C([H])=O" target="[H]OC([H])([H])C(=O)C([H])([H])C([H])=O">
+  <data key="d20">optimal_pathway</data>
+  <data key="d21">24.19</data>
+  <data key="d22">-38.62</data>
+</edge>
+<edge source="[H]OC([H])([H])C([H])(C([H])([H])[H])C([H])([H])C([H])=O" target="[H]OC([H])([H])C([H])(C(=O)C([H])=O)C([H])([H])[H]">
+  <data key="d21">23.92</data>
+  <data key="d20">alternative_pathway</data>
+  <data key="d22">-64.91</data>
+</edge>
+<edge source="[H]OC([H])([H])C([H])(C([H])([H])[H])C([H])([H])C([H])=O" target="[H]OC([H])([H])[C]([H])C([H])([H])[H]">
+  <data key="d21">23.92</data>
+  <data key="d20">alternative_pathway</data>
+  <data key="d22">-28.82</data>
+</edge>
+<edge source="[H]OC([H])([H])C([H])(C([H])([H])[H])C([H])([H])C([H])=O" target="[H]OC([H])([H])C([H])(C([H])=O)C([H])([H])[H]">
+  <data key="d21">23.92</data>
+  <data key="d20">alternative_pathway</data>
+  <data key="d22">-39.66</data>
+</edge>
+<edge source="[H]OC([H])([H])C([H])(C([H])([H])[H])C([H])([H])C([H])=O" target="[H]OC([H])([H])C([H])(C([H])=O)C([H])([H])C([H])=O">
+  <data key="d21">28.74</data>
+  <data key="d20">optimal_pathway</data>
+  <data key="d22">-73.94</data>
+</edge>
+<edge source="[H]OC([H])([H])C([H])(C([H])([H])[H])C([H])([H])C([H])=O" target="[H]OC([H])([H])[C]([H])C([H])([H])C([H])=O">
+  <data key="d21">28.74</data>
+  <data key="d20">optimal_pathway</data>
+  <data key="d22">-31.74</data>
+</edge>
+<edge source="[H]OC([H])([H])C([H])(C([H])([H])[H])C([H])([H])C([H])=O" target="[H]O[C]([H])C([H])(C([H])([H])[H])C([H])([H])C(=O)O[H]">
+  <data key="d21">6.78</data>
+  <data key="d20">optimal_pathway</data>
+  <data key="d22">6.28</data>
+</edge>
+<edge source="[H]OC([H])([H])C([H])(C([H])([H])[H])C([H])([H])C([H])=O" target="[H]OC(=O)C([H])(C([H])([H])[H])C([H])([H])C([H])=O">
+  <data key="d21">23.4</data>
+  <data key="d20">alternative_pathway</data>
+  <data key="d22">-107.26</data>
+</edge>
+<edge source="[H]OC([H])([H])C([H])([C]([H])[H])C([H])([H])[H]" target="[H]C([H])=O">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">13.2</data>
+  <data key="d22">-33.22</data>
+</edge>
+<edge source="[H]OC([H])([H])C([H])([C]([H])[H])C([H])([H])[H]" target="[H]OC([H])([H])[C]([H])C([H])([H])[H]">
+  <data key="d20">optimal_pathway</data>
+  <data key="d21">13.2</data>
+  <data key="d22">-33.22</data>
+</edge>
+<edge source="[H]OC([H])([H])C([H])([C]([H])[H])C([H])([H])[H]" target="[H]OC([H])([H])C([H])(C([H])=O)C([H])([H])[H]">
+  <data key="d20">optimal_pathway</data>
+  <data key="d21">13.2</data>
+  <data key="d22">-70.04</data>
+</edge>
+<edge source="[H]O[C]([H])C([H])(C([H])([H])[H])C([H])([H])C([H])([H])O[H]" target="[H]OC([H])([H])C([H])([H])[C]([H])C([H])([H])[H]">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">13.23</data>
+  <data key="d22">-30.8</data>
+</edge>
+<edge source="[H]O[C]([H])C([H])(C([H])([H])[H])C([H])([H])C([H])([H])O[H]" target="[H]OC([H])=O">
+  <data key="d20">alternative_pathway</data>
+  <data key="d21">13.23</data>
+  <data key="d22">-30.8</data>
+</edge>
+<edge source="[H]O[C]([H])C([H])(C([H])([H])[H])C([H])([H])C([H])([H])O[H]" target="[H]OC(=O)C([H])(C([H])([H])[H])C([H])([H])C([H])([H])O[H]">
+  <data key="d21">13.23</data>
+  <data key="d20">optimal_pathway</data>
+  <data key="d22">-84.57</data>
+</edge>
+</graph></graphml>
