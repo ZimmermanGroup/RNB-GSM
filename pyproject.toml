@@ -1,8 +1,10 @@
 [project]
 name = "Atmospheric-Reactions"
 version = "0.1.0"
-description = "Add a short description here"
+description = "Reaction Network Builder via Growing String Method: builds and analyses atmospheric VOC oxidation reaction networks"
 authors = [{name = "Paras Boruah"}]
+license = {text = "MIT"}
+readme = "README.md"
 requires-python = ">=3.12,<3.13"
 dependencies = [
     #"ase",
