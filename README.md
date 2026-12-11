@@ -96,6 +96,9 @@ pixi run python findConnectedMolecules.py \
     --smiles "CC(=O)O" --depth 2
 ```
 
+This writes a readable `report.md` and CSV files to
+`connected_molecules/C2H4O2_2/`.
+
 Compare two networks species by species and reaction by reaction:
 
 ```bash

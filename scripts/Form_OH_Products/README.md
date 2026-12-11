@@ -14,7 +14,7 @@ This script automatically extracts H abstraction branching ratios from the SAPRC
 
 ### Step 1: Navigate to the Script Directory
 ```bash
-cd "/Users/paras/Desktop/Atmospheric Project/Repository/Atmospheric-Reactions/scripts/MechGen_Access"
+cd scripts/Form_OH_Products
 ```
 
 ### Step 2: Install Required Python Packages
@@ -51,7 +51,7 @@ python extract_branching_ratios.py
 
 Or if using the pixi environment:
 ```bash
-"/Users/paras/Desktop/Atmospheric Project/Repository/Atmospheric-Reactions/.pixi/envs/default/bin/python" extract_branching_ratios.py
+pixi run python extract_branching_ratios.py
 ```
 
 ### Step 5: Wait for Completion
