@@ -8,6 +8,7 @@ own setup; config.toml itself is gitignored.
 
 from __future__ import annotations
 
+import shutil
 import subprocess
 import tomllib
 from dataclasses import dataclass, field
@@ -34,6 +35,9 @@ class RunConfig:
     goreaction_script: Path = field(
         default=REPO_ROOT / "scripts" / "templates" / "goReactions.py"
     )
+    # The C++ gsm program. None means "whichever gsm is on PATH", which is the
+    # one `pixi run -e gsm build-gsm` installs when run inside that environment.
+    gsm_executable: Path | None = None
 
     @property
     def molecule_root(self) -> Path:
@@ -63,6 +67,8 @@ def load_config(config_path: Path | str | None = None) -> RunConfig:
         kwargs["ssm_template_dir"] = Path(data["ssm_template_dir"]).expanduser()
     if "reactants_dir" in data:
         kwargs["reactants_dir"] = Path(data["reactants_dir"]).expanduser()
+    if "gsm_executable" in data:
+        kwargs["gsm_executable"] = Path(data["gsm_executable"]).expanduser()
 
     return RunConfig(**kwargs)
 
@@ -100,12 +106,56 @@ def rxn_dir(
 QCHEM_ENV_SETUP_SCRIPT_PLACEHOLDER = "__QCHEM_ENV_SETUP_SCRIPT__"
 
 
+GSM_EXECUTABLE_PLACEHOLDER = "__GSM_EXECUTABLE__"
+
+GSM_INSTALL_HINT = (
+    "Build it once with `pixi run -e gsm build-gsm` and run the setup scripts "
+    "through the same environment (`pixi run -e gsm python ...`), or set "
+    "`gsm_executable` in config.toml to the full path of a gsm built with "
+    "Q-Chem support. See the README section 'Running the GSM workflow'."
+)
+
+
+def resolve_gsm_executable(cfg: RunConfig) -> Path:
+    """Absolute path of the C++ gsm program, or a clear error if there is none.
+
+    Called before any job is submitted, so a missing gsm stops the run at
+    setup time instead of inside every SLURM task.
+    """
+    if cfg.gsm_executable is not None:
+        path = cfg.gsm_executable
+        if not path.is_file():
+            raise FileNotFoundError(
+                f"config.toml sets gsm_executable = {path}, but there is no "
+                f"such file. {GSM_INSTALL_HINT}"
+            )
+        return path.resolve()
+
+    found = shutil.which("gsm")
+    if found is None:
+        raise FileNotFoundError(
+            f"No `gsm` program found on PATH. {GSM_INSTALL_HINT}"
+        )
+    return Path(found).resolve()
+
+
 def render_slurm_template(cfg: RunConfig) -> str:
-    """Read cfg.slurm_template, substituting the Q-Chem env setup placeholder."""
+    """Read cfg.slurm_template, filling in the Q-Chem env setup script and the
+    full path of the gsm program.
+
+    The full path matters because the SLURM job does not necessarily run with
+    the pixi environment active. A template without the gsm placeholder (for
+    example one that calls a bare `gsm`) is left as it is.
+    """
     text = cfg.slurm_template.read_text()
-    return text.replace(
+    text = text.replace(
         QCHEM_ENV_SETUP_SCRIPT_PLACEHOLDER, str(cfg.qchem_env_setup_script)
     )
+    if GSM_EXECUTABLE_PLACEHOLDER in text:
+        text = text.replace(
+            GSM_EXECUTABLE_PLACEHOLDER, str(resolve_gsm_executable(cfg))
+        )
+    return text
 
 
 def setup_ssm_template(cfg: RunConfig, dest_dir: Path) -> None:

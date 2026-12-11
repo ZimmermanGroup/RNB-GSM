@@ -6,6 +6,7 @@ from atmospheric_reactions.Reaction_Class_CPP import Reaction
 from atmospheric_reactions.MoleculeClass import Molecule
 from atmospheric_reactions.run_config import (
     load_config,
+    resolve_gsm_executable,
     iteration_dir,
     reactant_log_path,
     setup_ssm_template,
@@ -23,6 +24,8 @@ import fnmatch
 # subprocess.run(['sbatch', f'--array={0-len(alkaneIndex)}', '../../tests/aimnet_degsm.py'])
 
 cfg = load_config()
+# Stop here, before anything is submitted, if there is no gsm to run.
+print(f"Using gsm: {resolve_gsm_executable(cfg)}")
 
 arrayPath=str(cfg.job_array_script)
 goreaction_path=str(cfg.goreaction_script)

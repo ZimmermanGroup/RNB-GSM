@@ -17,15 +17,16 @@ reaction network that can be analyzed and visualized as a graph.
 
 ---
 
-## Prerequisites
+## Two ways to use this repository
 
-- **[pixi](https://pixi.sh)** for environment and dependency management.
-- **An HPC cluster with [SLURM](https://slurm.schedmd.com/) and
-  [Q-Chem](https://www.q-chem.com/)** for the GSM transition-state searches.
-  The setup scripts submit SLURM job arrays and the GSM jobs call Q-Chem, so
-  the core network-building steps are intended to run on a cluster, not a
-  laptop. The lightweight steps (molecule setup, product parsing, graph
-  analysis) can run anywhere the pixi environment is installed.
+| You want to... | You need | Environment |
+|---|---|---|
+| **Explore the published reaction networks**: look at the data in `Reaction Networks/`, reproduce the analysis, or run your own | [pixi](https://pixi.sh) on Linux or an Apple-silicon Mac. No cluster, no Q-Chem | the default environment: `pixi run ...` |
+| **Run the GSM workflow on your own molecule** | pixi on a Linux cluster with [SLURM](https://slurm.schedmd.com/) and [Q-Chem](https://www.q-chem.com/) (developed with Q-Chem 6.2) | the `gsm` environment: `pixi run -e gsm ...` |
+
+The default environment is deliberately small. The `gsm` environment adds what
+the workflow needs on top of it: `ase`, `tblite`, `stk`, Open Babel, CREST, and
+the toolchain that builds the C++ `gsm` program.
 
 ---
 
@@ -48,27 +49,66 @@ reaction network that can be analyzed and visualized as a graph.
    ```
 
 3. **Install the environment.** This reads `pyproject.toml` / `pixi.lock`,
-   creates the environment, and installs the `atmospheric_reactions` package in
-   editable mode:
+   creates the default (analysis) environment, and installs the
+   `atmospheric_reactions` package in editable mode:
 
    ```bash
    pixi install
    ```
 
-4. **Use the environment** either by opening a shell inside it:
+   That is all the first kind of user needs. Go to
+   [Exploring the published networks](#exploring-the-published-networks).
+
+4. **Only for the GSM workflow:** install the `gsm` environment and build the
+   `gsm` program into it (about a minute; Linux only):
 
    ```bash
-   pixi shell
-   python -c "import atmospheric_reactions; print('ok')"
+   pixi install -e gsm
+   pixi run -e gsm build-gsm
    ```
 
-   or by prefixing individual commands:
+   `build-gsm` compiles [molecularGSM](https://github.com/ZimmermanGroup/molecularGSM)
+   at a pinned commit with its Q-Chem interface, using the compiler and MKL
+   from the environment, so no HPC modules are needed. Run it again if pixi
+   ever recreates the environment (for example after `pixi clean`). Then
+   continue with
+   [Running the GSM workflow](#running-the-gsm-workflow).
 
-   ```bash
-   pixi run python scripts/Setup_SEGSM/Initial_setup.py
-   ```
+Not using pixi? `pip install -e .` gives the analysis dependencies and
+`pip install -e ".[gsm]"` adds the workflow's Python packages; you then have
+to provide `crest` and a Q-Chem-enabled `gsm` yourself.
 
-Supported platforms are `linux-64` and `osx-arm64` (Python 3.12).
+---
+
+## Exploring the published networks
+
+`Reaction Networks/` holds the networks from the paper as `.graphml` files:
+n-pentane, isopentane and the two combined, for Cl- and OH-initiated oxidation.
+Each node is a species (SMILES) and each edge a reaction with its activation
+energy.
+
+Trace how one species forms and what it goes on to form:
+
+```bash
+cd scripts/Analysis
+pixi run python findConnectedMolecules.py \
+    "../../Reaction Networks/Cl- initiated/reaction_network_combined.graphml" \
+    --smiles "CC(=O)O" --depth 2
+```
+
+Compare two networks species by species and reaction by reaction:
+
+```bash
+cd scripts/Network_Builder
+pixi run python compare_graphs.py \
+    "../../Reaction Networks/Cl- initiated/reaction_network_n-Pentane.graphml" \
+    "../../Reaction Networks/OH initiated/reaction_network_n-Pentane.graphml"
+```
+
+[scripts/Analysis/README.md](scripts/Analysis/README.md) describes the
+centrality and persistence analyses and every option of the tracing tool. The
+files load directly with `networkx.read_graphml` if you would rather write your
+own analysis.
 
 ---
 
@@ -96,7 +136,7 @@ RNB-GSM/
 
 ---
 
-## Basic usage
+## Running the GSM workflow
 
 The typical workflow builds a reaction network one generation at a time. A new
 user running an existing workflow would follow these steps.
@@ -120,15 +160,12 @@ read a `config.toml` at the repo root instead.
    gitignored `/codes` directory). `config.toml` itself is gitignored —
    it's per-user/per-project.
 
-2. Install `gsm`, built with Q-Chem support via
-   [molecularGSM](https://github.com/ZimmermanGroup/molecularGSM)'s pixi
-   packaging (MKL/OpenBLAS come from conda-forge — no HPC module needed).
-   This is a one-time step that puts `gsm` on your `PATH`:
-
-   ```bash
-   GSM_ENABLE_QCHEM=1 pixi global install \
-       --git https://github.com/ZimmermanGroup/molecularGSM.git
-   ```
+2. Make sure `gsm` is built (`pixi run -e gsm build-gsm`, from
+   [Installation](#installation)). The setup scripts look for `gsm` in the
+   environment, write its full path into each SLURM script, and stop with an
+   explanation before submitting anything if it is missing. To use a `gsm` you
+   built yourself, set `gsm_executable` in `config.toml`; it must be built with
+   Q-Chem support.
 
 3. Copy the bundled SLURM template and edit it for your cluster:
 
@@ -143,7 +180,13 @@ read a `config.toml` at the repo root instead.
    script path in) into each reaction directory's `scratch/slurm.sbatch`,
    replacing the repo's bundled default.
 
-Every step below assumes `config.toml` is filled in and `gsm` is on `PATH`.
+Every step below assumes `config.toml` is filled in and `gsm` is built. Steps
+1 to 3 use the `gsm` environment; steps 4 and 5 run in the default one.
+
+> ⚠️ Setting up each reaction includes a GFN2-xTB pre-optimization (through
+> `tblite`) and a CREST conformer search. Both are still part of the workflow,
+> and both can crash on some species. If a setup job dies at that stage, check
+> `job.err` in the reaction's directory before assuming the GSM step failed.
 
 ### 1. Set up the first generation of reactions
 
@@ -157,7 +200,7 @@ Run it on the cluster login node:
 
 ```bash
 cd scripts/Setup_SEGSM
-pixi run python Initial_setup.py
+pixi run -e gsm python Initial_setup.py
 ```
 
 Each submitted job runs `templates/job_array_ver1.py`, which builds a
@@ -189,7 +232,7 @@ script if you need to target an older generation. Then:
 
 ```bash
 cd scripts/Pick_GSM_products
-pixi run python pickeProducts_latest.py
+pixi run -e gsm python pickeProducts_latest.py
 ```
 
 ### 3. Iterate to the next generation
@@ -205,7 +248,7 @@ Run:
 
 ```bash
 cd scripts/Setup_SEGSM
-pixi run python Iteration_setup.py
+pixi run -e gsm python Iteration_setup.py
 ```
 
 Repeat steps 2–3 for as many generations as desired.
@@ -249,6 +292,8 @@ single-purpose analysis scripts do.
 `scripts/Form_OH_Products/` contains a scraper that extracts H-abstraction
 branching ratios from the SAPRC MechGen web tool for a list of VOCs. See
 `scripts/Form_OH_Products/README.md` for usage.
+Its extra packages (`requests`, `beautifulsoup4`, `lxml`, `html5lib`) are in the
+`gsm` environment, so run it with `pixi run -e gsm python ...`.
 
 ---
 
@@ -270,7 +315,6 @@ This is an early, research-oriented codebase. A few rough edges to be aware of:
 - **Package name.** The importable package is `atmospheric_reactions` and
   `pyproject.toml` still declares `name = "Atmospheric-Reactions"`, pending a
   future rename to match RNB-GSM.
-- **Dependencies.** Several dependencies are commented out in `pyproject.toml`
-  (e.g. `ase`, `xtb`, `pyGSM`), while some modules (e.g. `config.py`) still
-  import them. Not every module will import cleanly in a fresh environment;
-  install the extra packages you need for the specific step you're running.
+- **GSM build.** `build-gsm` pins one molecularGSM commit and the Q-Chem
+  interface. Other back ends (`GSM_BACKEND=ORCA pixi run -e gsm build-gsm`)
+  compile, but the workflow's templates and parsers are written for Q-Chem.
