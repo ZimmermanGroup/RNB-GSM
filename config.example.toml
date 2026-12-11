@@ -61,8 +61,9 @@ create_individual_graphs = false
 create_integrated_graphs = false
 
 # One block per starting molecule. products_dir is relative to workspace_root
-# and must hold parent.pickle plus iteration1_products.pickle ...
-# iteration<max_iterations>_products.pickle.
+# and must hold parent.pickle plus one products pickle per generation, either
+# iteration<N>_products.pickle or Iteration-<N>/AllProducts.pickle (the layout
+# the product-picking scripts write).
 [[network_builder.molecule]]
 name         = "n-Pentane"
 products_dir = "n-Pentane/OH_products"

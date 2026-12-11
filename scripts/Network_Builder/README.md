@@ -41,6 +41,7 @@ consistent across the whole network.
 | `GraphMain.py` | Entry point. Reads config, drives the build, writes the log and summary CSVs. |
 | `GraphFormation.py` | The build itself — loading, deduplication, parent selection, graph construction, subgraph extraction. |
 | `ExportGraphasPickle.py` | Exports the built graph back to per-generation pickles, one `EnhancedMolecule` per formation event. |
+| `compare_graphs.py` | Checks that two built graphs describe the same network (see below). |
 
 ## Configuring a run
 
@@ -60,8 +61,19 @@ name         = "n-Pentane"
 products_dir = "n-Pentane/OH_products"   # relative to workspace_root
 ```
 
-Each `products_dir` must hold `parent.pickle` plus
-`iteration1_products.pickle` … `iteration<max_iterations>_products.pickle`.
+Each `products_dir` must hold `parent.pickle` plus one products pickle per
+generation, in either of two layouts:
+
+```
+products_dir/                         products_dir/
+├── parent.pickle                     ├── parent.pickle
+├── iteration1_products.pickle        ├── Iteration-1/AllProducts.pickle
+├── iteration2_products.pickle   or   ├── Iteration-2/AllProducts.pickle
+└── iteration3_products.pickle        └── Iteration-3/AllProducts.pickle
+```
+
+The right-hand layout is what the product-picking scripts write, so their
+output directory can be used as `products_dir` directly.
 Add one `[[network_builder.molecule]]` block per starting molecule; a
 single-molecule network needs just one.
 
@@ -92,6 +104,19 @@ Everything lands under `<workspace_root>/<output_dir>/Results/`:
 
 The CSVs carry a header noting which cutoffs were applied, since the
 statistics describe the *filtered* graph.
+
+## Checking a rebuilt network against a reference
+
+```bash
+pixi run python compare_graphs.py rebuilt.graphml reference.graphml
+```
+
+Two builds of the same data are never byte-identical — each file records its
+creation time and species can be added in a different order — so
+`compare_graphs.py` compares content instead: the same species (matched by
+chemical identity), the same generation and lowest-barrier parent for each, and
+the same reactions with the same Ea and ΔE. It prints any differences and exits
+non-zero if the networks differ.
 
 ## Next step
 
