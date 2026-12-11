@@ -17,15 +17,12 @@ reaction network that can be analyzed and visualized as a graph.
 
 ---
 
-## Prerequisites
+## Two ways to use this repository
 
-- **[pixi](https://pixi.sh)** for environment and dependency management.
-- **An HPC cluster with [SLURM](https://slurm.schedmd.com/) and
-  [Q-Chem](https://www.q-chem.com/)** for the GSM transition-state searches.
-  The setup scripts submit SLURM job arrays and the GSM jobs call Q-Chem, so
-  the core network-building steps are intended to run on a cluster, not a
-  laptop. The lightweight steps (molecule setup, product parsing, graph
-  analysis) can run anywhere the pixi environment is installed.
+| You want to... | You need |
+|---|---|
+| **Explore the published reaction networks**: look at the data in `Reaction Networks/`, reproduce the analysis, or run your own | [pixi](https://pixi.sh) on Linux or an Apple-silicon Mac. No cluster and no Q-Chem. Follow [Installation](#installation), then [Exploring the published networks](#exploring-the-published-networks) |
+| **Run the GSM workflow on your own molecule** | A Linux cluster with [SLURM](https://slurm.schedmd.com/) and [Q-Chem](https://www.q-chem.com/) (developed with Q-Chem 6.2), plus extra packages that the default environment does not install. See the status note under [Running the GSM workflow](#running-the-gsm-workflow) |
 
 ---
 
@@ -62,13 +59,45 @@ reaction network that can be analyzed and visualized as a graph.
    python -c "import atmospheric_reactions; print('ok')"
    ```
 
-   or by prefixing individual commands:
-
-   ```bash
-   pixi run python scripts/Setup_SEGSM/Initial_setup.py
-   ```
+   or by prefixing individual commands with `pixi run`, as in the examples
+   below.
 
 Supported platforms are `linux-64` and `osx-arm64` (Python 3.12).
+
+---
+
+## Exploring the published networks
+
+`Reaction Networks/` holds the networks from the paper as `.graphml` files:
+n-pentane, isopentane and the two combined, for Cl- and OH-initiated oxidation.
+Each node is a species (SMILES) and each edge a reaction with its activation
+energy.
+
+Trace how one species forms and what it goes on to form:
+
+```bash
+cd scripts/Analysis
+pixi run python findConnectedMolecules.py \
+    "../../Reaction Networks/Cl- initiated/reaction_network_combined.graphml" \
+    --smiles "CC(=O)O" --depth 2
+```
+
+This writes a readable `report.md` and CSV files to
+`connected_molecules/C2H4O2_2/`.
+
+Compare two networks species by species and reaction by reaction:
+
+```bash
+cd scripts/Network_Builder
+pixi run python compare_graphs.py \
+    "../../Reaction Networks/Cl- initiated/reaction_network_n-Pentane.graphml" \
+    "../../Reaction Networks/OH initiated/reaction_network_n-Pentane.graphml"
+```
+
+[scripts/Analysis/README.md](scripts/Analysis/README.md) describes the
+centrality and persistence analyses and every option of the tracing tool. The
+files also load directly with `networkx.read_graphml` if you would rather write
+your own analysis.
 
 ---
 
@@ -90,12 +119,22 @@ RNB-GSM/
 │   ├── Network_Builder/         # Assemble the reaction-network graph
 │   ├── Analysis/                # Analyze + visualize a built graph
 │   └── templates/               # SLURM job array + Q-Chem / SSM templates
-└── Reactants_Directory/         # Logs of molecules already processed
+├── Reactants_Directory/         # Logs of molecules already processed
+└── Reaction Networks/           # Built networks (.graphml): n-pentane and isopentane, Cl- and OH-initiated
 ```
 
 ---
 
-## Basic usage
+## Running the GSM workflow
+
+> 🚧 **Status: the installation for this part is being updated.** The default
+> `pixi install` covers analysis only. The steps below also need `ase`,
+> `tblite`, `stk`, Open Babel and CREST, which are not installed by default
+> yet, and a `gsm` program from
+> [molecularGSM](https://github.com/ZimmermanGroup/molecularGSM) built with its
+> Q-Chem interface. A one-command setup for all of this is in progress
+> ([#6](https://github.com/ZimmermanGroup/RNB-GSM/pull/6)). Until it lands,
+> treat this section as a description of the workflow, not a tested recipe.
 
 The typical workflow builds a reaction network one generation at a time. A new
 user running an existing workflow would follow these steps.
@@ -119,15 +158,11 @@ read a `config.toml` at the repo root instead.
    gitignored `/codes` directory). `config.toml` itself is gitignored —
    it's per-user/per-project.
 
-2. Install `gsm`, built with Q-Chem support via
-   [molecularGSM](https://github.com/ZimmermanGroup/molecularGSM)'s pixi
-   packaging (MKL/OpenBLAS come from conda-forge — no HPC module needed).
-   This is a one-time step that puts `gsm` on your `PATH`:
-
-   ```bash
-   GSM_ENABLE_QCHEM=1 pixi global install \
-       --git https://github.com/ZimmermanGroup/molecularGSM.git
-   ```
+2. Have a `gsm` program on your `PATH`, built from
+   [molecularGSM](https://github.com/ZimmermanGroup/molecularGSM) **with its
+   Q-Chem interface enabled** (CMake option `-DGSM_ENABLE_QCHEM=1`). Check
+   which back end your build uses before relying on it: molecularGSM's default
+   build uses MOPAC.
 
 3. Copy the bundled SLURM template and edit it for your cluster:
 
@@ -269,7 +304,6 @@ This is an early, research-oriented codebase. A few rough edges to be aware of:
 - **Package name.** The importable package is `atmospheric_reactions` and
   `pyproject.toml` still declares `name = "Atmospheric-Reactions"`, pending a
   future rename to match RNB-GSM.
-- **Dependencies.** Several dependencies are commented out in `pyproject.toml`
-  (e.g. `ase`, `xtb`, `pyGSM`), while some modules (e.g. `config.py`) still
-  import them. Not every module will import cleanly in a fresh environment;
-  install the extra packages you need for the specific step you're running.
+- **Dependencies.** The default environment covers the network builder and
+  the analysis. The GSM workflow's extra packages are not installed by default
+  yet (see the status note under "Running the GSM workflow").

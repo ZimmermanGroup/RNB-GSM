@@ -27,12 +27,9 @@ hostname
 # via config.toml's `qchem_env_setup_script`.
 source __QCHEM_ENV_SETUP_SCRIPT__
 
-# `gsm` comes from molecularGSM (https://github.com/ZimmermanGroup/molecularGSM),
-# installed once with:
-#   GSM_ENABLE_QCHEM=1 pixi global install --git https://github.com/ZimmermanGroup/molecularGSM.git
-# That builds a portable gsm (conda-forge MKL/OpenBLAS, no HPC module
-# needed) and puts it on PATH — replacing the old
-# `module load intel/oneapi/mkl/2021.1.1` + checked-in ./gsm binary.
+# `gsm` comes from molecularGSM (https://github.com/ZimmermanGroup/molecularGSM)
+# and must be on PATH, built with its Q-Chem interface enabled
+# (CMake option -DGSM_ENABLE_QCHEM=1; the default build uses MOPAC).
 
 export QCSCRATCH=$SLURM_LOCAL_SCRATCH
 export OMP_NUM_THREADS=1

@@ -1463,40 +1463,6 @@ def get_all_reachable_nodes(graph, start_node, max_depth=None):
     
     return visited
 
-def analyze_extracted_graph(graph, mol_name):
-    """Analyze the properties of an extracted individual graph"""
-    print(f"\n--- Analysis for {mol_name} Extracted Graph ---")
-    
-    # Count nodes by iteration
-    iteration_counts = {}
-    source_counts = {}
-    
-    for node in graph.nodes():
-        node_data = graph.nodes[node]
-        
-        # Count by iteration
-        iteration = node_data.get('iteration', 0)
-        if iteration not in iteration_counts:
-            iteration_counts[iteration] = 0
-        iteration_counts[iteration] += 1
-        
-        # Count by source (if available)
-        source = node_data.get('source_name', 'unknown')
-        if source not in source_counts:
-            source_counts[source] = 0
-        source_counts[source] += 1
-    
-    print("Nodes by iteration:")
-    for iteration in sorted(iteration_counts.keys()):
-        print(f"  Iteration {iteration}: {iteration_counts[iteration]} nodes")
-    
-    print("Nodes by source:")
-    for source in sorted(source_counts.keys()):
-        print(f"  {source}: {source_counts[source]} nodes")
-    
-    print(f"Total nodes: {len(graph.nodes())}")
-    print(f"Total edges: {len(graph.edges())}")
-
 def save_extracted_graph(graph, mol_name, graphs_dir, timestamp):
     """Save the extracted individual graph with proper naming"""
     
@@ -1611,36 +1577,3 @@ def debug_cross_connections(combined_graph, root_molecules):
                 print(f"    → Product sources: {successor_sources}")
     
     return shared_molecules
-
-def check_specific_molecule_connections(combined_graph, target_smile):
-    """Check connections for a specific molecule"""
-    print(f"\n=== Checking connections for: {target_smile[:50]} ===")
-    
-    if target_smile not in combined_graph:
-        print("Molecule not found in combined graph")
-        return
-    
-    node_data = combined_graph.nodes[target_smile]
-    print(f"Source: {node_data.get('source_name', 'Unknown')}")
-    print(f"Iteration: {node_data.get('iteration', 'Unknown')}")
-    
-    # Check predecessors (parents)
-    if hasattr(combined_graph, 'predecessors'):
-        preds = list(combined_graph.predecessors(target_smile))
-        print(f"Parents: {len(preds)}")
-        for pred in preds:
-            pred_source = combined_graph.nodes[pred].get('source_name', 'Unknown')
-            pred_iter = combined_graph.nodes[pred].get('iteration', 'Unknown')
-            print(f"  ← {pred[:30]} (source: {pred_source}, iter: {pred_iter})")
-    
-    # Check successors (products)
-    if hasattr(combined_graph, 'successors'):
-        succs = list(combined_graph.successors(target_smile))
-        print(f"Products: {len(succs)}")
-        for succ in succs:
-            succ_source = combined_graph.nodes[succ].get('source_name', 'Unknown')
-            succ_iter = combined_graph.nodes[succ].get('iteration', 'Unknown')
-            print(f"  → {succ[:30]} (source: {succ_source}, iter: {succ_iter})")
-
-
-
