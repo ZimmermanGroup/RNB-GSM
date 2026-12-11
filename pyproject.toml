@@ -18,6 +18,7 @@ dependencies = [
     #"cantera>=3.1.0,<4",
     "graphviz",
     "pandas",
+    "scipy",  # networkx needs it for the Laplacian matrix
     #"xtb",
     "requests",
     "beautifulsoup4",

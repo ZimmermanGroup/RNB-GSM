@@ -90,7 +90,8 @@ RNB-GSM/
 │   ├── Network_Builder/         # Assemble the reaction-network graph
 │   ├── Analysis/                # Analyze + visualize a built graph
 │   └── templates/               # SLURM job array + Q-Chem / SSM templates
-└── Reactants_Directory/         # Logs of molecules already processed
+├── Reactants_Directory/         # Logs of molecules already processed
+└── Reaction Networks/           # Built networks (.graphml): n-pentane and isopentane, Cl- and OH-initiated
 ```
 
 ---
